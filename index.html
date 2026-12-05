@@ -175,7 +175,7 @@ const PATS=[
  {k:'progressio',n:'Progressió',min:4,m:5,ex:'1 4 7 10',d:'salt fix de 2 o més'},
  {k:'escala',n:'Escala',min:4,m:4,ex:'3 4 5 6',d:'seguits, d’un en un'},
  {k:'primers',n:'Primers',min:4,m:4,ex:'2 3 5 7',d:'tots primers'},
- {k:'quadrats',n:'Quadrats',min:4,m:4,ex:'1 4 4 9',d:'tots quadrats perfectes'},
+ {k:'quadrats',n:'Quadrats',min:4,m:4,ex:'1 4 4 9',d:'tots quadrats: 1, 4, 9, 16, 25, 36, 49, 64, 81'},
  {k:'paritat',n:'Parells o senars',min:5,m:2,ex:'1 3 5 7 9',d:'5 fitxes, tots iguals de paritat'}];
 const PAT=Object.fromEntries(PATS.map(p=>[p.k,p]));
 const THEOS=[
@@ -251,7 +251,7 @@ function render(){
     $('eHint').textContent=e.p?'':'Mira la llista de patrons: amb 3, 4 o 5 fitxes multipliques.'}
   $('playBtn').disabled=!vals.length;$('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;
   $('theos').innerHTML=S.owned.length?S.owned.map(k=>{const t=THEOS.find(x=>x.k===k);
-    return `<div class="th"><b>${k}</b> · ${t.g?t.d:`${PAT[t.p].n} +${S.bonus[t.p]||0}, potència ×${fm(1+0.2*(S.uses[t.p]||0))}`}</div>`}).join(''):'<div class="empty">Encara no en tens cap. En guanyaràs en superar cada tram.</div>';
+    return `<div class="th"><b>${k}</b> · ${t.g?t.d:`${PAT[t.p].n} (${PAT[t.p].ex}) +${S.bonus[t.p]||0}, potència ×${fm(1+0.2*(S.uses[t.p]||0))}`}</div>`}).join(''):'<div class="empty">Encara no en tens cap. En guanyaràs en superar cada tram.</div>';
   $('bagInfo').textContent=`Bossa: ${S.bag.length} fitxes · en queden ${S.pile.length} per robar`;
 }
 
@@ -289,7 +289,7 @@ function shop(){
     for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0&&w[i]){opts.push(pool[i]);break}}}
   S.opts=opts;shopPick=null;forgeSel=[];forged=false;show('sShop');renderShop();
 }
-function tDesc(t){return t.g?t.d:`${PAT[t.p].n}: +2 al multiplicador. Cada cop que el jugues, +1 i un 20% més de potència.`}
+function tDesc(t){if(t.g)return t.d;const P=PAT[t.p];return `Potencia el patró ${P.n} (${P.ex}…: ${P.d}). +2 al multiplicador, i cada cop que el jugues, +1 i un 20% més de potència.`}
 function renderShop(){
   const full=S.owned.length>=SLOTS;
   $('shopCards').innerHTML=full?'<div class="empty">Ja tens 5 teoremes, el màxim.</div>':
@@ -344,7 +344,7 @@ $('howBtn').addEventListener('click',()=>{tutI=0;tutAfter=null;tutShow()});
 let back='sStart';
 $('helpBtn').addEventListener('click',()=>{back=document.querySelector('.screen.on').id;if(back!=='sHelp')show('sHelp')});
 $('helpBack').addEventListener('click',()=>{show(back);if(back==='sPlay')render()});
-const pl=PATS.map(p=>`<b>${p.n}</b><i>${p.ex} · ${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</i><span>×${p.m}</span>`).join('');
+const pl=PATS.map(p=>`<b>${p.n}</b><i>${p.ex} · ${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`} · teorema: ${THEOS.find(t=>t.p===p.k).k}</i><span>×${p.m}</span>`).join('');
 $('patList').innerHTML=pl;$('patList2').innerHTML=pl;
 }
 </script>
