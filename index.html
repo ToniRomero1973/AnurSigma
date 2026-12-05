@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnurSigma · prototip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joc de taula numèric, sobri i amb un sol moment d'eufòria (el número que salta).
+   IDEA: un tauler de fitxes gravades en pedra; la puntuació com una suma escrita a la pissarra.
+   PICTURE: la mà de 7 fitxes grans i, a sobre, l'equació viva suma × mult = punts.
+   COLOUR and TYPE: pedra, negre i maó (ANUR); Schibsted Grotesk 900 per als números.
+   LAYOUT: una sola columna de mòbil: capçalera del tram, equació, mà, botons, teoremes. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#121110,#eeeae4);--panel:light-dark(#fff,#24211e);--mute:light-dark(#6d6862,#a39d95);--line:light-dark(#cfcac2,#3a3631);--acc:#c8371e;--tile:light-dark(#fbfaf7,#2d2a26);--ok:#2f7d4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.seal{width:34px;height:34px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:20px;border-radius:6px}
+.lock b{display:block;font-size:22px;font-weight:900;line-height:1;letter-spacing:-.01em}
+.lock small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.main{background:var(--ink);color:var(--bg)}
+.hot{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 8px}
+.score{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:var(--panel);border-radius:14px;padding:12px 16px;margin-top:8px}
+.score span{display:block;font-size:13px;color:var(--mute)}.score b{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score b span{display:inline;font-size:inherit;color:inherit}.score em{font-style:normal;color:var(--mute);font-weight:700;font-size:.6em}.score em span{color:var(--mute)}
+.score .left{text-align:right}.score .left b{color:var(--acc)}.score .left.done b{color:var(--ok)}
+.stat{background:var(--panel);border-radius:10px;padding:8px 10px}
+.stat span{display:block;font-size:12px;color:var(--mute)}
+.stat b{font-size:20px;font-weight:800;white-space:nowrap}
+.bar{height:12px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+.eq{background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0;min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.pat{font-weight:800;font-size:15px;color:var(--acc);min-height:22px}
+.formula{font-weight:900;font-size:clamp(30px,9vw,46px);line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula em{font-style:normal;color:var(--mute);font-weight:600}
+.hint{font-size:13px;color:var(--mute);min-height:20px}
+.hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0}
+.t{aspect-ratio:3/4;background:var(--tile);border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:clamp(20px,6.4vw,32px);color:var(--ink);padding:0;min-height:0;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.t.sel{transform:translateY(-10px);border-color:var(--acc);box-shadow:0 6px 0 var(--acc)}
+.t.big{font-size:clamp(16px,5vw,24px)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+h2{font-size:15px;margin:22px 0 8px;font-weight:800}
+.theos{display:flex;flex-wrap:wrap;gap:6px}
+.th{background:var(--panel);border-radius:8px;padding:6px 10px;font-size:13px}
+.th b{font-weight:800}
+.empty{color:var(--mute);font-size:13px}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--panel);border:2px solid transparent;border-radius:14px;padding:14px 16px;margin:8px 0;text-align:left;width:100%;color:var(--ink);display:block}
+.card b{font-size:17px;font-weight:800;display:block}
+.card span{font-size:14px;color:var(--mute)}
+.card.sel{border-color:var(--acc)}
+.bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:10px 0}
+.bag .t{aspect-ratio:1;font-size:20px}
+.big1{font-size:clamp(36px,11vw,56px);font-weight:900;line-height:1.05;margin:8px 0}
+.lead{font-size:17px;max-width:46ch}
+.pats{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;font-size:14px;margin:10px 0;align-items:baseline}
+.pats b{font-weight:800}.pats i{font-style:normal;color:var(--mute)}.pats span{text-align:right;font-weight:800;white-space:nowrap}
+.pop{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);z-index:5;pointer-events:none}
+.pop.on{display:grid}
+.pop div{text-align:center}
+.pop p{margin:0;font-weight:800;color:var(--acc);font-size:20px}
+.pop strong{display:block;font-size:clamp(56px,18vw,96px);font-weight:900;line-height:1}
+@media (prefers-reduced-motion:no-preference){.pop.on strong{animation:pump .5s ease-out}}
+@keyframes pump{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.note{font-size:12px;color:var(--mute);margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo"><div class="seal">Σ</div><div class="lock"><b>SIGMA</b><small>ANUR · prototip v0.3</small></div></div>
+  <button class="ghost" id="helpBtn" aria-label="Patrons">Patrons</button>
+</header>
+
+<section class="screen on" id="sStart">
+  <p class="big1">Juga números que formin un patró. El patró multiplica.</p>
+  <p class="lead">Tria fins a 5 fitxes de la mà. Puntues la suma per el multiplicador del patró. Supera els 6 trams.</p>
+  <div class="pats" id="patList"></div>
+  <div class="row" style="margin-top:18px">
+    <button class="main" id="dailyBtn">Partida del dia</button>
+    <button class="ghost" id="freeBtn">Partida lliure</button>
+  </div>
+</section>
+
+<section class="screen" id="sPlay">
+  <div class="stats">
+    <div class="stat"><span>Tram</span><b id="vTram">1/6</b></div>
+    <div class="stat"><span>Jugades</span><b id="vPlays">4</b></div>
+    <div class="stat"><span>Descarts</span><b id="vDisc">2</b></div>
+  </div>
+  <div class="score">
+    <div><span>Punts del tram</span><b><span id="vScore">0</span> <em>/ <span id="vTarget">260</span></em></b></div>
+    <div class="left"><span>Falten</span><b id="vLeft">260</b></div>
+  </div>
+  <div class="bar"><i id="vBar"></i></div>
+  <div class="eq">
+    <div class="pat" id="ePat"></div>
+    <div class="formula" id="eForm">0</div>
+    <div class="hint" id="eHint">Toca fitxes per triar-les</div>
+  </div>
+  <div class="hand" id="hand"></div>
+  <div class="row">
+    <button class="hot" id="playBtn" disabled>Juga</button>
+    <button class="ghost" id="discBtn" disabled>Descarta</button>
+  </div>
+  <h2>Teoremes</h2>
+  <div class="theos" id="theos"></div>
+  <div class="hint" id="bagInfo" style="margin-top:8px"></div>
+</section>
+
+<section class="screen" id="sShop">
+  <p class="big1" id="shopTitle">Tram superat</p>
+  <h2>Tria un teorema</h2>
+  <div id="shopCards"></div>
+  <h2>Forja: fusiona dues fitxes de la bossa</h2>
+  <div class="hint">Toca dues fitxes. El resultat no pot passar de 99.</div>
+  <div class="bag" id="bag"></div>
+  <div class="row">
+    <button class="ghost" id="fSum" disabled>Suma</button>
+    <button class="ghost" id="fMul" disabled>Producte</button>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="main" id="nextBtn">Següent tram</button></div>
+</section>
+
+<section class="screen" id="sEnd">
+  <p class="big1" id="endTitle"></p>
+  <p class="lead" id="endText"></p>
+  <div class="row" style="margin-top:16px">
+    <button class="main" id="againBtn">Torna a jugar</button>
+    <button class="ghost" id="copyBtn">Copia el resultat</button>
+  </div>
+  <div class="hint" id="copyMsg"></div>
+</section>
+
+<section class="screen" id="sHelp">
+  <p class="big1">Patrons</p>
+  <div class="pats" id="patList2"></div>
+  <p class="lead">Cada fitxa per sobre del mínim suma +1 al multiplicador. Si una jugada compleix més d'un patró, compta el millor.</p>
+  <p class="lead">Teoremes de patró: +2 en comprar-los, i cada cop que jugues el seu patró guanyen +1 i un 20% de potència.</p>
+  <div class="row"><button class="main" id="helpBack">Tornar</button></div>
+</section>
+
+<p class="note">Prototip de proves de la v0.3 de la simulació. Les xifres d'equilibri són provisionals.</p>
+</main>
+<div class="pop" id="pop"><div><p id="popPat"></p><strong id="popNum"></strong></div></div>
+
+<script>
+{
+const TARGETS=[260,360,470,560,800,990], PLAYS=4, DISCARDS=2, CAP=99, SLOTS=5;
+const FIB=[1,1,2,3,5,8,13,21,34,55,89];
+const PATS=[
+ {k:'fibonacci',n:'Fibonacci',min:3,m:5,ex:'1 2 3 5 8',d:'seguits de la sèrie'},
+ {k:'progressio',n:'Progressió',min:4,m:5,ex:'1 4 7 10',d:'salt fix de 2 o més'},
+ {k:'escala',n:'Escala',min:4,m:4,ex:'3 4 5 6',d:'seguits, d’un en un'},
+ {k:'primers',n:'Primers',min:4,m:4,ex:'2 3 5 7',d:'tots primers'},
+ {k:'quadrats',n:'Quadrats',min:4,m:4,ex:'1 4 4 9',d:'tots quadrats perfectes'},
+ {k:'paritat',n:'Parells o senars',min:5,m:2,ex:'1 3 5 7 9',d:'5 fitxes, tots iguals de paritat'}];
+const PAT=Object.fromEntries(PATS.map(p=>[p.k,p]));
+const THEOS=[
+ {k:'Euclides',p:'primers'},{k:'Gauss',p:'escala'},{k:'Fibonacci',p:'fibonacci'},
+ {k:'Arquimedes',p:'progressio'},{k:'Pitàgores',p:'quadrats'},{k:'Paritat',p:'paritat'},
+ {k:'Unitat',g:1,d:'+1 al multiplicador de tots els patrons'},
+ {k:'Euler',g:1,d:'×1,25 a tots els multiplicadors'}];
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const isSq=n=>Number.isInteger(Math.sqrt(n));
+const $=id=>document.getElementById(id);
+
+let rng,S;
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(a,b)=>a+Math.floor(rng()*(b-a+1));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function patterns(a){
+  const n=a.length,out=[];if(n<3)return out;
+  const d=a.slice(1).map((v,i)=>v-a[i]);const same=d.every(x=>x===d[0]);
+  if(n>=5&&(a.every(x=>x%2===0)||a.every(x=>x%2===1)))out.push('paritat');
+  if(n>=4&&same&&d[0]===1)out.push('escala');
+  if(n>=4&&same&&d[0]>=2)out.push('progressio');
+  if(n>=4&&a.every(isPrime))out.push('primers');
+  if(n>=4&&a.every(isSq))out.push('quadrats');
+  for(let i=0;i+n<=FIB.length;i++)if(FIB.slice(i,i+n).every((v,j)=>v===a[j])){out.push('fibonacci');break}
+  return out;
+}
+function multOf(p,n){
+  const P=PAT[p];return (P.m+(n-P.min)+(S.bonus[p]||0)+S.flat)*S.factor*(1+0.2*(S.uses[p]||0));
+}
+function evaluate(vals){
+  const a=[...vals].sort((x,y)=>x-y),s=a.reduce((x,y)=>x+y,0);
+  let best={p:null,m:1,s,v:s};
+  for(const p of patterns(a)){const m=multOf(p,a.length);if(s*m>best.v)best={p,m,s,v:Math.round(s*m)}}
+  return best;
+}
+const fmt=n=>Math.round(n).toLocaleString('ca-ES');
+const fm=m=>Number.isInteger(m)?String(m):m.toFixed(1).replace('.',',');
+
+function newGame(seed){
+  rng=mulberry(seed);
+  const bag=[];for(let n=1;n<=9;n++)bag.push(n,n);bag.push(ri(1,9),ri(1,9));
+  S={seed,daily:seed<1e8,bag,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[]};
+  startTram();
+}
+function startTram(){
+  S.pile=shuffle([...S.bag]);S.hand=[];S.sel=new Set();S.score=0;S.plays=PLAYS;S.disc=DISCARDS;
+  refill();show('sPlay');render();
+}
+function refill(){while(S.hand.length<7&&S.pile.length)S.hand.push(S.pile.pop())}
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)}
+
+function render(){
+  const tgt=TARGETS[S.tram];
+  $('vTram').textContent=`${S.tram+1}/6`;$('vTarget').textContent=fmt(tgt);
+  $('vPlays').textContent=S.plays;$('vDisc').textContent=S.disc;
+  $('vBar').style.width=Math.min(100,100*S.score/tgt)+'%';
+  $('vScore').textContent=fmt(S.score);const left=Math.max(0,tgt-S.score);$('vLeft').textContent=left?fmt(left):'Fet!';$('vLeft').parentElement.classList.toggle('done',!left);
+  $('hand').innerHTML=S.hand.map((v,i)=>`<button class="t${S.sel.has(i)?' sel':''}${v>9?' big':''}" data-i="${i}" aria-pressed="${S.sel.has(i)}">${v}</button>`).join('');
+  const vals=[...S.sel].map(i=>S.hand[i]);
+  if(!vals.length){$('ePat').textContent='';$('eForm').innerHTML='0';$('eHint').textContent='Toca fitxes per triar-les (fins a 5)'}
+  else{const e=evaluate(vals);
+    $('ePat').textContent=e.p?`${PAT[e.p].n} ×${fm(e.m)}`:'Sense patró ×1';
+    $('eForm').innerHTML=`${e.s} <em>×</em> ${fm(e.m)} <em>=</em> ${fmt(e.v)}`;
+    $('eHint').textContent=e.p?'':'Mira la llista de patrons: amb 3, 4 o 5 fitxes multipliques.'}
+  $('playBtn').disabled=!vals.length;$('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;
+  $('theos').innerHTML=S.owned.length?S.owned.map(k=>{const t=THEOS.find(x=>x.k===k);
+    return `<div class="th"><b>${k}</b> · ${t.g?t.d:`${PAT[t.p].n} +${S.bonus[t.p]||0}, potència ×${fm(1+0.2*(S.uses[t.p]||0))}`}</div>`}).join(''):'<div class="empty">Encara no en tens cap. En guanyaràs en superar cada tram.</div>';
+  $('bagInfo').textContent=`Bossa: ${S.bag.length} fitxes · en queden ${S.pile.length} per robar`;
+}
+
+$('hand').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const i=+b.dataset.i;
+  if(S.sel.has(i))S.sel.delete(i);else if(S.sel.size<5)S.sel.add(i);render()});
+
+$('playBtn').addEventListener('click',()=>{
+  const idx=[...S.sel],vals=idx.map(i=>S.hand[i]),e=evaluate(vals);
+  S.score+=e.v;S.total+=e.v;S.plays--;
+  if(e.p){S.log.push(e.p);for(const t of THEOS)if(t.p===e.p&&S.owned.includes(t.k)){S.bonus[e.p]=(S.bonus[e.p]||0)+1;S.uses[e.p]=(S.uses[e.p]||0)+1}}
+  S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();refill();
+  pop(e.p?`${PAT[e.p].n} ×${fm(e.m)}`:'Sense patró',e.v);
+  setTimeout(()=>{
+    if(S.score>=TARGETS[S.tram]){S.tram===5?end(true):shop()}
+    else if(!S.plays||!S.hand.length)end(false);
+    else render()},900);
+  render();
+});
+$('discBtn').addEventListener('click',()=>{
+  S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();S.disc--;refill();render()});
+
+function pop(label,v){
+  $('popPat').textContent=label;const el=$('popNum'),p=$('pop');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');
+  const t0=performance.now(),dur=600;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(v*k);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);setTimeout(()=>p.classList.remove('on'),850);
+}
+
+let shopPick=null,forgeSel=[],forged=false;
+function shop(){
+  $('shopTitle').textContent=`Tram ${S.tram+1} superat · ${fmt(S.score)} punts`;
+  const pool=THEOS.filter(t=>!S.owned.includes(t.k));const opts=[];
+  while(opts.length<Math.min(3,pool.length)){
+    const w=pool.map(t=>opts.includes(t)?0:t.g?.5:1),sum=w.reduce((a,b)=>a+b,0);let r=rng()*sum;
+    for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0&&w[i]){opts.push(pool[i]);break}}}
+  S.opts=opts;shopPick=null;forgeSel=[];forged=false;show('sShop');renderShop();
+}
+function tDesc(t){return t.g?t.d:`${PAT[t.p].n}: +2 al multiplicador. Cada cop que el jugues, +1 i un 20% més de potència.`}
+function renderShop(){
+  const full=S.owned.length>=SLOTS;
+  $('shopCards').innerHTML=full?'<div class="empty">Ja tens 5 teoremes, el màxim.</div>':
+    S.opts.map((t,i)=>`<button class="card${shopPick===i?' sel':''}" data-i="${i}"><b>${t.k}</b><span>${tDesc(t)}</span></button>`).join('')+
+    `<button class="card${shopPick===-1?' sel':''}" data-i="-1"><b>Cap</b><span>No me n'emporto cap.</span></button>`;
+  $('bag').innerHTML=S.bag.map((v,i)=>`<button class="t${forgeSel.includes(i)?' sel':''}" data-i="${i}" ${forged?'disabled':''}>${v}</button>`).join('');
+  const [a,b]=forgeSel.map(i=>S.bag[i]),two=forgeSel.length===2&&!forged;
+  $('fSum').textContent=two?`Suma ${a}+${b} = ${a+b}`:'Suma';$('fMul').textContent=two?`Producte ${a}×${b} = ${a*b}`:'Producte';
+  $('fSum').disabled=!two||a+b>CAP;$('fMul').disabled=!two||a*b>CAP;
+  $('nextBtn').disabled=!full&&shopPick===null;
+  $('nextBtn').textContent=!full&&shopPick===null?'Tria un teorema (o cap)':'Següent tram';
+}
+$('shopCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;shopPick=+c.dataset.i;renderShop()});
+$('bag').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||forged)return;const i=+b.dataset.i;
+  forgeSel=forgeSel.includes(i)?forgeSel.filter(x=>x!==i):[...forgeSel,i].slice(-2);renderShop()});
+function forge(op){const [i,j]=forgeSel,a=S.bag[i],b=S.bag[j];const v=op==='+'?a+b:a*b;
+  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(v);S.bag.sort((x,y)=>x-y);forgeSel=[];forged=true;renderShop()}
+$('fSum').addEventListener('click',()=>forge('+'));$('fMul').addEventListener('click',()=>forge('×'));
+$('nextBtn').addEventListener('click',()=>{
+  if(shopPick!==null&&shopPick>=0){const t=S.opts[shopPick];S.owned.push(t.k);
+    if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.k==='Unitat')S.flat+=1;else S.factor*=1.25}
+  S.tram++;startTram()});
+
+function end(won){
+  const main=Object.entries(S.log.reduce((m,p)=>(m[p]=(m[p]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0];
+  $('endTitle').textContent=won?`Pujada completa: ${fmt(S.total)}`:`Fi al tram ${S.tram+1}`;
+  $('endText').textContent=(won?'Has superat els 6 trams. ':`T'han faltat ${fmt(TARGETS[S.tram]-S.score)} punts. `)+
+    `Punts totals: ${fmt(S.total)}.`+(main?` El teu patró: ${PAT[main[0]].n}.`:'')+(S.owned.length?` Teoremes: ${S.owned.join(', ')}.`:'');
+  S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:'· partida lliure'}\n${won?'6/6 trams':'Tram '+(S.tram+1)+'/6'} · ${fmt(S.total)} punts${main?' · '+PAT[main[0]].n:''}`;
+  $('copyMsg').textContent='';show('sEnd');
+}
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=S.share}});
+$('againBtn').addEventListener('click',()=>show('sStart'));
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+$('dailyBtn').addEventListener('click',()=>newGame(today()));
+$('freeBtn').addEventListener('click',()=>newGame(1e8+Math.floor(Math.random()*1e9)));
+let back='sStart';
+$('helpBtn').addEventListener('click',()=>{back=document.querySelector('.screen.on').id;if(back!=='sHelp')show('sHelp')});
+$('helpBack').addEventListener('click',()=>{show(back);if(back==='sPlay')render()});
+const pl=PATS.map(p=>`<b>${p.n}</b><i>${p.ex} · ${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</i><span>×${p.m}</span>`).join('');
+$('patList').innerHTML=pl;$('patList2').innerHTML=pl;
+}
+</script>
+</body>
+</html>
