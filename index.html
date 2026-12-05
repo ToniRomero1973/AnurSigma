@@ -73,12 +73,18 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 @media (prefers-reduced-motion:no-preference){.pop.on strong{animation:pump .5s ease-out}}
 @keyframes pump{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 .note{font-size:12px;color:var(--mute);margin-top:28px}
+.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tut{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,#000 55%,transparent);z-index:6;padding:16px}
+.tut.on{display:grid}
+.tbox{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;max-width:420px;width:100%}
+.tbox .n{font-size:13px;color:var(--mute)}.tbox h3{font-size:24px;font-weight:900;line-height:1.1;margin:6px 0 10px}
+.tbox p{margin:0 0 16px}.demo{display:flex;gap:6px;margin:0 0 14px}.demo .t{width:44px;aspect-ratio:3/4;font-size:22px}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="logo"><div class="seal">Σ</div><div class="lock"><b>SIGMA</b><small>ANUR · prototip v0.3</small></div></div>
+  <div class="logo"><div class="seal">Σ</div><div class="lock"><b>SIGMA</b><small>ANUR · prototip v0.4</small></div></div>
   <button class="ghost" id="helpBtn" aria-label="Patrons">Patrons</button>
 </header>
 
@@ -90,6 +96,7 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
     <button class="main" id="dailyBtn">Partida del dia</button>
     <button class="ghost" id="freeBtn">Partida lliure</button>
   </div>
+  <div class="row" style="margin-top:8px"><button class="ghost" id="howBtn">Com es juga</button></div>
 </section>
 
 <section class="screen" id="sPlay">
@@ -109,9 +116,10 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
     <div class="hint" id="eHint">Toca fitxes per triar-les</div>
   </div>
   <div class="hand" id="hand"></div>
-  <div class="row">
+  <div class="row3">
     <button class="hot" id="playBtn" disabled>Juga</button>
     <button class="ghost" id="discBtn" disabled>Descarta</button>
+    <button class="ghost" id="hintBtn">Pista</button>
   </div>
   <h2>Teoremes</h2>
   <div class="theos" id="theos"></div>
@@ -152,6 +160,10 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 
 <p class="note">Prototip de proves de la v0.3 de la simulació. Les xifres d'equilibri són provisionals.</p>
 </main>
+<div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutH"><div class="tbox">
+  <div class="n" id="tutN">1 de 3</div><h3 id="tutH"></h3><div id="tutBody"></div>
+  <div class="row"><button class="ghost" id="tutSkip">Salta</button><button class="main" id="tutNext">Següent</button></div>
+</div></div>
 <div class="pop" id="pop"><div><p id="popPat"></p><strong id="popNum"></strong></div></div>
 
 <script>
@@ -211,7 +223,15 @@ function newGame(seed){
 }
 function startTram(){
   S.pile=shuffle([...S.bag]);S.hand=[];S.sel=new Set();S.score=0;S.plays=PLAYS;S.disc=DISCARDS;
-  refill();show('sPlay');render();
+  refill();
+  for(let k=0;k<60&&bestPlay(S.hand).p===null;k++){S.pile=shuffle([...S.bag]);S.hand=[];refill()}
+  show('sPlay');render();
+}
+function bestPlay(hand){
+  let best={v:-1,p:null,c:[]};const n=hand.length;
+  for(let m=1;m<(1<<n);m++){const c=[];for(let i=0;i<n;i++)if(m>>i&1)c.push(i);if(c.length>5)continue;
+    const e=evaluate(c.map(i=>hand[i]));if(e.v>best.v)best={v:e.v,p:e.p,c}}
+  return best;
 }
 function refill(){while(S.hand.length<7&&S.pile.length)S.hand.push(S.pile.pop())}
 function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)}
@@ -304,8 +324,23 @@ function end(won){
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=S.share}});
 $('againBtn').addEventListener('click',()=>show('sStart'));
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-$('dailyBtn').addEventListener('click',()=>newGame(today()));
-$('freeBtn').addEventListener('click',()=>newGame(1e8+Math.floor(Math.random()*1e9)));
+$('dailyBtn').addEventListener('click',()=>withTut(()=>newGame(today())));
+$('freeBtn').addEventListener('click',()=>withTut(()=>newGame(1e8+Math.floor(Math.random()*1e9))));
+$('hintBtn').addEventListener('click',()=>{
+  const b=bestPlay(S.hand);
+  if(b.p===null){S.sel=new Set();render();$('eHint').textContent=S.disc&&S.pile.length?'Ara no hi ha cap patró. Tria les fitxes que no t’ajudin i descarta-les.':'No hi ha cap patró: juga les fitxes més altes.';return}
+  S.sel=new Set(b.c);render();$('eHint').textContent='Pista: aquesta és la jugada que puntua més.'});
+const TUT=[
+ ['Tria fitxes que formin un patró','<div class="demo"><span class="t sel">2</span><span class="t sel">3</span><span class="t sel">5</span><span class="t sel">7</span></div><p>Toca de 3 a 5 fitxes. 2, 3, 5 i 7 són tots primers: això és un patró. Al botó «Patrons» els tens tots.</p>'],
+ ['La suma per el multiplicador','<p class="formula" style="font-size:34px;margin:0 0 10px">17 <em>×</em> 4 <em>=</em> 68</p><p>Toca «Juga» i puntues. Arriba a l’objectiu del tram amb 4 jugades. Si la mà no t’agrada, descarta. Si t’encalles, toca «Pista».</p>'],
+ ['Fes-te més fort a cada tram','<p>Quan superes un tram, tries un teorema que potencia un patró, i creix cada cop que el jugues. També pots forjar dues fitxes: 3 i 4 poden fer un 7 (suma) o un 12 (producte). Supera els 6 trams.</p>']];
+let tutI=0,tutAfter=null;
+function tutShow(){const [h,b]=TUT[tutI];$('tutN').textContent=`${tutI+1} de 3`;$('tutH').textContent=h;$('tutBody').innerHTML=b;$('tutNext').textContent=tutI===2?'Comença':'Següent';$('tut').classList.add('on');$('tutNext').focus()}
+function tutClose(){$('tut').classList.remove('on');try{localStorage.setItem('sigmaTut','1')}catch(e){}if(tutAfter){const f=tutAfter;tutAfter=null;f()}}
+$('tutNext').addEventListener('click',()=>{if(tutI<2){tutI++;tutShow()}else tutClose()});
+$('tutSkip').addEventListener('click',tutClose);
+function withTut(f){let seen=false;try{seen=localStorage.getItem('sigmaTut')==='1'}catch(e){}if(seen)return f();tutI=0;tutAfter=f;tutShow()}
+$('howBtn').addEventListener('click',()=>{tutI=0;tutAfter=null;tutShow()});
 let back='sStart';
 $('helpBtn').addEventListener('click',()=>{back=document.querySelector('.screen.on').id;if(back!=='sHelp')show('sHelp')});
 $('helpBack').addEventListener('click',()=>{show(back);if(back==='sPlay')render()});
