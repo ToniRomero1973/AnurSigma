@@ -28,7 +28,7 @@ button:disabled{opacity:.35;cursor:default}
 .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .main{background:var(--ink);color:var(--bg)}
 .hot{background:var(--acc);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 8px}
 .score{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:var(--panel);border-radius:14px;padding:12px 16px;margin-top:8px}
 .score span{display:block;font-size:13px;color:var(--mute)}.score b{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
 .score b span{display:inline;font-size:inherit;color:inherit}.score em{font-style:normal;color:var(--mute);font-weight:700;font-size:.6em}.score em span{color:var(--mute)}
@@ -65,7 +65,26 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 .lead{font-size:17px;max-width:46ch}
 .pats{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;font-size:14px;margin:10px 0;align-items:baseline}
 .pats b{font-weight:800}.pats i{font-style:normal;color:var(--mute)}.pats span{text-align:right;font-weight:800;white-space:nowrap}
-.pop{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);z-index:5;pointer-events:none}
+.pop{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);z-index:5;cursor:pointer;padding:16px}
+.chips{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.chip{width:44px;height:58px;border-radius:9px;border:2px solid var(--line);background:var(--tile);display:grid;place-items:center;font-weight:900;font-size:22px;opacity:.3;transition:opacity .12s,transform .12s,border-color .12s}
+.chip.lit{opacity:1;border-color:var(--acc);transform:translateY(-6px)}
+.chip.zero{text-decoration:line-through;color:var(--mute)}
+.pop strong.huge{color:var(--acc)}
+.pop .skip{font-size:12px;color:var(--mute);margin:12px 0 0;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.pop.shake>div{animation:shake .45s}}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-1px)}}
+.para{background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;margin-top:8px}
+.para b{color:var(--acc);letter-spacing:.04em}
+.sig{background:var(--panel);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+.sig b{font-size:20px;font-weight:900}
+.buy{display:grid;gap:6px}
+.buy button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;min-height:52px}
+.buy button span{font-weight:500;font-size:13px;color:var(--mute);display:block}
+.buy button i{font-style:normal;font-weight:900;white-space:nowrap}
+.rar{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.rar.l{color:var(--acc)}
+.next{background:var(--panel);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:14px}
 .pop.on{display:grid}
 .pop div{text-align:center}
 .pop p{margin:0;font-weight:800;color:var(--acc);font-size:20px}
@@ -90,8 +109,8 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 <body>
 <main>
 <header>
-  <div class="logo"><div class="seal">Σ</div><div class="lock"><b>SIGMA</b><small>ANUR · prototip v0.4</small></div></div>
-  <button class="ghost" id="helpBtn" aria-label="Patrons">Patrons</button>
+  <div class="logo"><div class="seal">Σ</div><div class="lock"><b>SIGMA</b><small>ANUR · prototip v0.5</small></div></div>
+  <div class="row" style="flex-wrap:nowrap"><button class="ghost" id="sndBtn" aria-pressed="true">So: sí</button><button class="ghost" id="helpBtn">Patrons</button></div>
 </header>
 
 <section class="screen on" id="sStart">
@@ -110,7 +129,9 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
     <div class="stat"><span>Tram</span><b id="vTram">1/6</b></div>
     <div class="stat"><span>Jugades</span><b id="vPlays">4</b></div>
     <div class="stat"><span>Descarts</span><b id="vDisc">2</b></div>
+    <div class="stat"><span>Σ</span><b id="vSig">0</b></div>
   </div>
+  <div class="para" id="vPara" hidden></div>
   <div class="score">
     <div><span>Punts del tram</span><b><span id="vScore">0</span> <em>/ <span id="vTarget">260</span></em></b></div>
     <div class="left"><span>Falten</span><b id="vLeft">260</b></div>
@@ -136,16 +157,20 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 
 <section class="screen" id="sShop">
   <p class="big1" id="shopTitle">Tram superat</p>
-  <h2>Tria un teorema</h2>
+  <div class="sig" id="sigLine"></div>
+  <h2>Tria un teorema (gratis)</h2>
   <div id="shopCards"></div>
+  <h2>Botiga Σ</h2>
+  <div class="buy" id="buy"></div>
   <h2>Forja: fusiona dues fitxes de la bossa</h2>
-  <div class="hint">Toca dues fitxes. El resultat no pot passar de 99.</div>
+  <div class="hint" id="forgeHint">Toca dues fitxes. El resultat no pot passar de 99.</div>
   <div class="bag" id="bag"></div>
   <div class="row">
     <button class="ghost" id="fSum" disabled>Suma</button>
     <button class="ghost" id="fMul" disabled>Producte</button>
   </div>
-  <div class="row" style="margin-top:16px"><button class="main" id="nextBtn">Següent tram</button></div>
+  <div class="next" id="nextInfo"></div>
+  <div class="row" style="margin-top:12px"><button class="main" id="nextBtn">Següent tram</button></div>
 </section>
 
 <section class="screen" id="sEnd">
@@ -163,22 +188,26 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 <section class="screen" id="sHelp">
   <p class="big1">Patrons</p>
   <div class="pats" id="patList2"></div>
-  <p class="lead">Cada fitxa per sobre del mínim suma +1 al multiplicador. Si una jugada compleix més d'un patró, compta el millor.</p>
-  <p class="lead">Teoremes de patró: +2 en comprar-los, i cada cop que jugues el seu patró guanyen +1 i un 20% de potència.</p>
+  <p class="lead">Cada fitxa per sobre del mínim suma +1 al multiplicador.</p>
+  <p class="lead"><b>Combo:</b> si una jugada compleix dos patrons alhora, els multiplicadors es multipliquen. Per exemple, 1 3 5 7 9 és Progressió (×6) i Senars (×2): ×12. Els combos no s'expliquen: es descobreixen.</p>
+  <p class="lead"><b>Teoremes de patró:</b> +2 en comprar-los, i cada cop que jugues el seu patró guanyen +1 i la seva potència es multiplica per 1,25.</p>
+  <p class="lead"><b>Σ:</b> en superar un tram guanyes 3 Σ, 1 més per cada jugada que no has fet i 1 d'interès per cada 5 Σ que guardes (3 com a màxim). Amb Σ remenes teoremes, compres llegendaris o forges més.</p>
+  <p class="lead"><b>Paradoxa:</b> el tram 3 i el tram 6 tenen una regla que et canvia el pla. La veus al taller abans d'entrar-hi.</p>
   <div class="row"><button class="main" id="helpBack">Tornar</button></div>
 </section>
 
-<p class="note">Prototip de proves de la v0.3 de la simulació. Les xifres d'equilibri són provisionals.</p>
+<p class="note">Prototip v0.5: combos, potència ×1,25 per ús, Σ i trams Paradoxa. Les xifres d'equilibri són provisionals.</p>
 </main>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutH"><div class="tbox">
   <div class="n" id="tutN">1 de 3</div><h3 id="tutH"></h3><div id="tutBody"></div>
   <div class="row"><button class="ghost" id="tutSkip">Salta</button><button class="main" id="tutNext">Següent</button></div>
 </div></div>
-<div class="pop" id="pop"><div><p id="popPat"></p><strong id="popNum"></strong><p class="tiles" id="popTiles"></p><p class="why" id="popWhy"></p></div></div>
+<div class="pop" id="pop" aria-live="polite"><div><p id="popPat">&nbsp;</p><div class="chips" id="popChips"></div><strong id="popNum"></strong><p class="why" id="popWhy"></p><p class="skip">Toca per continuar</p></div></div>
 
 <script>
 {
-const TARGETS=[260,360,470,560,800,990], PLAYS=4, DISCARDS=2, CAP=99, SLOTS=5;
+const TARGETS=[260,360,470,560,800,990], PLAYS=4, DISCARDS=2, CAP=99, SLOTS=5, POW=1.25;
+const COST={reroll:2,leg:8,forge:3};
 const FIB=[0,1,1,2,3,5,8,13,21,34,55,89];
 const PATS=[
  {k:'fibonacci',n:'Fibonacci',min:3,m:5,ex:'1 2 3 5 8',d:'seguits de la sèrie 0, 1, 1, 2, 3, 5, 8…'},
@@ -189,10 +218,21 @@ const PATS=[
  {k:'paritat',n:'Parells o senars',min:5,m:2,ex:'1 3 5 7 9',d:'5 fitxes, tots iguals de paritat'}];
 const PAT=Object.fromEntries(PATS.map(p=>[p.k,p]));
 const THEOS=[
- {k:'Euclides',p:'primers'},{k:'Gauss',p:'escala'},{k:'Fibonacci',p:'fibonacci'},
- {k:'Arquimedes',p:'progressio'},{k:'Pitàgores',p:'quadrats'},{k:'Paritat',p:'paritat'},
- {k:'Unitat',g:1,d:'+1 al multiplicador de tots els patrons'},
- {k:'Euler',g:1,d:'×1,25 a tots els multiplicadors'}];
+ {k:'Euclides',p:'primers',r:'rar'},{k:'Gauss',p:'escala',r:'rar'},{k:'Fibonacci',p:'fibonacci',r:'rar'},
+ {k:'Arquimedes',p:'progressio',r:'rar'},{k:'Pitàgores',p:'quadrats',r:'rar'},{k:'Paritat',p:'paritat',r:'rar'},
+ {k:'Unitat',r:'comú',d:'+1 al multiplicador de tots els patrons.'},
+ {k:'Euler',r:'comú',d:'×1,25 a tots els multiplicadors.'},
+ {k:'Zenó',r:'comú',d:'+1 descart a cada tram.'},
+ {k:'Cantor',r:'llegendari',d:'Els combos compten el doble: ×2 més.'},
+ {k:'Hilbert',r:'llegendari',d:'+1 jugada a cada tram.'},
+ {k:'Ramanujan',r:'llegendari',d:'Cada combo que jugues suma +1 per sempre al multiplicador de tots els patrons.'}];
+const TH=Object.fromEntries(THEOS.map(t=>[t.k,t]));
+const PARAS=[
+ {k:'even0',d:'Els parells no sumen: valen 0',f:.7},
+ {k:'plays3',d:'Només 3 jugades',f:.8},
+ {k:'nodisc',d:'Sense descarts',f:.95},
+ {k:'max4',d:'Com a màxim 4 fitxes per jugada',f:.85},
+ {k:'ban',d:'',f:.9}];
 const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
 const isSq=n=>Number.isInteger(Math.sqrt(n));
 const $=id=>document.getElementById(id);
@@ -201,7 +241,26 @@ let rng,S;
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const ri=(a,b)=>a+Math.floor(rng()*(b-a+1));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const has=k=>S.owned.includes(k);
+const rule=(t=S.tram)=>S.para[t]||null;
+const target=t=>{const R=rule(t);return R?Math.round(TARGETS[t]*R.f/10)*10:TARGETS[t]};
+const maxSel=()=>rule()?.k==='max4'?4:5;
 
+// ---------- So i vibració ----------
+let AC=null,snd=true;
+try{snd=localStorage.getItem('sigmaSo')!=='0'}catch(e){}
+function ac(){if(!snd)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,dur=.22,type='triangle',vol=.14,delay=0){const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+const SCALE=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+const note=i=>tone(SCALE[Math.min(i,SCALE.length-1)],.25,'triangle',.13);
+function chord(big){const r=big?523.25:392;[1,1.26,1.5,2].forEach((k,i)=>tone(r*k,.6,'triangle',.07,i*.02));if(big){tone(98,.5,'sine',.25);tone(130.8,.5,'sine',.15)}}
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+function sndLabel(){$('sndBtn').textContent=snd?'So: sí':'So: no';$('sndBtn').setAttribute('aria-pressed',snd)}
+$('sndBtn').addEventListener('click',()=>{snd=!snd;try{localStorage.setItem('sigmaSo',snd?'1':'0')}catch(e){}sndLabel();if(snd)note(4)});
+sndLabel();
+
+// ---------- Patrons i puntuació ----------
 function patterns(a){
   const n=a.length,out=[];if(n<3)return out;
   const d=a.slice(1).map((v,i)=>v-a[i]);const same=d.every(x=>x===d[0]);
@@ -213,146 +272,216 @@ function patterns(a){
   for(let i=0;i+n<=FIB.length;i++)if(FIB.slice(i,i+n).every((v,j)=>v===a[j])){out.push('fibonacci');break}
   return out;
 }
-function multOf(p,n){
-  const P=PAT[p];return (P.m+(n-P.min)+(S.bonus[p]||0)+S.flat)*S.factor*(1+0.2*(S.uses[p]||0));
-}
+const power=p=>POW**(S.uses[p]||0);
+function multOf(p,n){const P=PAT[p];return (P.m+(n-P.min)+(S.bonus[p]||0)+S.flat)*S.factor*power(p)}
 function evaluate(vals){
-  const a=[...vals].sort((x,y)=>x-y),s=a.reduce((x,y)=>x+y,0);
-  let best={p:null,m:1,s,v:s};
-  for(const p of patterns(a)){const m=multOf(p,a.length);if(s*m>best.v)best={p,m,s,v:Math.round(s*m)}}
-  return best;
+  const a=[...vals].sort((x,y)=>x-y),R=rule();
+  const s=a.reduce((x,y)=>x+(R?.k==='even0'&&y%2===0?0:y),0);
+  const parts=patterns(a).filter(p=>!(R?.k==='ban'&&R.p===p)).map(p=>({p,m:multOf(p,a.length)})).sort((x,y)=>y.m-x.m);
+  if(!parts.length)return {p:null,ps:[],parts,m:1,s,v:s,combo:false};
+  let m=parts[0].m;const combo=parts.length>1;
+  if(combo){m=parts.reduce((x,y)=>x*y.m,1);if(has('Cantor'))m*=2}
+  return {p:parts[0].p,ps:parts.map(x=>x.p),parts,m,s,v:Math.round(s*m),combo};
 }
 const fmt=n=>Math.round(n).toLocaleString('ca-ES');
-const fm=m=>Number.isInteger(m)?String(m):m.toFixed(1).replace('.',',');
+const fm=m=>m>=100||Number.isInteger(m)?fmt(m):m.toFixed(1).replace('.',',');
+const label=e=>e.p?e.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(e.m):'Sense patró';
 
+// ---------- Partida ----------
 function newGame(seed){
   rng=mulberry(seed);
   const bag=[];for(let n=1;n<=9;n++)bag.push(n,n);bag.push(ri(1,9),ri(1,9));
-  S={seed,daily:seed<1e8,bag,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[],hist:[]};
+  const pool=shuffle(PARAS.map(x=>({...x})));const para={2:pool[0],5:pool[1]};
+  for(const t of [2,5])if(para[t].k==='ban'){const opts=['escala','primers','progressio','paritat'];para[t].p=opts[ri(0,3)];para[t].d=`El patró ${PAT[para[t].p].n} no compta`}
+  S={seed,daily:seed<1e8,bag,para,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[],hist:[],sigma:0,best:null};
   startTram();
 }
 function startTram(){
-  S.pile=shuffle([...S.bag]);S.hand=[];S.sel=new Set();S.score=0;S.plays=PLAYS;S.disc=DISCARDS;
+  const R=rule();
+  S.pile=shuffle([...S.bag]);S.hand=[];S.sel=new Set();S.score=0;
+  S.plays=(R?.k==='plays3'?3:PLAYS)+(has('Hilbert')?1:0);
+  S.disc=R?.k==='nodisc'?0:DISCARDS+(has('Zenó')?1:0);
   refill();
   for(let k=0;k<60&&bestPlay(S.hand).p===null;k++){S.pile=shuffle([...S.bag]);S.hand=[];refill()}
   show('sPlay');render();
 }
 function bestPlay(hand){
-  let best={v:-1,p:null,c:[]};const n=hand.length;
-  for(let m=1;m<(1<<n);m++){const c=[];for(let i=0;i<n;i++)if(m>>i&1)c.push(i);if(c.length>5)continue;
+  let best={v:-1,p:null,c:[]};const n=hand.length,mx=maxSel();
+  for(let m=1;m<(1<<n);m++){const c=[];for(let i=0;i<n;i++)if(m>>i&1)c.push(i);if(c.length>mx)continue;
     const e=evaluate(c.map(i=>hand[i]));if(e.v>best.v)best={v:e.v,p:e.p,c}}
   return best;
 }
 function refill(){while(S.hand.length<7&&S.pile.length)S.hand.push(S.pile.pop())}
 function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)}
 
+function theoLine(k){const t=TH[k];
+  if(t.p)return `<div class="th"><b>${k}</b> · ${PAT[t.p].n} +${S.bonus[t.p]||0}, potència ×${fm(power(t.p))}</div>`;
+  return `<div class="th"><b>${k}</b> · ${t.d}</div>`}
 function render(){
-  const tgt=TARGETS[S.tram];
+  const tgt=target(S.tram),R=rule();
   $('vTram').textContent=`${S.tram+1}/6`;$('vTarget').textContent=fmt(tgt);
-  $('vPlays').textContent=S.plays;$('vDisc').textContent=S.disc;
-  $('vBar').style.width=Math.min(100,100*S.score/tgt)+'%';
-  $('vScore').textContent=fmt(S.score);const left=Math.max(0,tgt-S.score);$('vLeft').textContent=left?fmt(left):'Fet!';$('vLeft').parentElement.classList.toggle('done',!left);
+  $('vPlays').textContent=S.plays;$('vDisc').textContent=S.disc;$('vSig').textContent=S.sigma;
+  $('vPara').hidden=!R;if(R)$('vPara').innerHTML=`<b>PARADOXA</b> · ${R.d}`;
+  const sc=S.disp??S.score;$('vBar').style.width=Math.min(100,100*sc/tgt)+'%';
+  $('vScore').textContent=fmt(sc);const left=Math.max(0,tgt-sc);$('vLeft').textContent=left?fmt(left):'Fet!';$('vLeft').parentElement.classList.toggle('done',!left);
   $('hand').innerHTML=S.hand.map((v,i)=>`<button class="t${S.sel.has(i)?' sel':''}${v>9?' big':''}" data-i="${i}" aria-pressed="${S.sel.has(i)}">${v}</button>`).join('');
   const vals=[...S.sel].map(i=>S.hand[i]);
-  if(!vals.length){$('ePat').textContent='';$('eForm').innerHTML='0';$('eHint').textContent='Toca fitxes per triar-les (fins a 5)'}
+  if(!vals.length){$('ePat').textContent='';$('eForm').innerHTML='0';$('eHint').textContent=`Toca fitxes per triar-les (fins a ${maxSel()})`}
   else{const e=evaluate(vals);
-    $('ePat').textContent=e.p?`${PAT[e.p].n} ×${fm(e.m)}`:'Sense patró ×1';
+    $('ePat').textContent=(e.combo?'COMBO · ':'')+label(e);
     $('eForm').innerHTML=`${e.s} <em>×</em> ${fm(e.m)} <em>=</em> ${fmt(e.v)}`;
     $('eHint').textContent=e.p?'':'Mira la llista de patrons: amb 3, 4 o 5 fitxes multipliques.'}
   $('playBtn').disabled=!vals.length;$('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;
-  $('theos').innerHTML=S.owned.length?S.owned.map(k=>{const t=THEOS.find(x=>x.k===k);
-    return `<div class="th"><b>${k}</b> · ${t.g?t.d:`${PAT[t.p].n} (${PAT[t.p].ex}) +${S.bonus[t.p]||0}, potència ×${fm(1+0.2*(S.uses[t.p]||0))}`}</div>`}).join(''):'<div class="empty">Encara no en tens cap. En guanyaràs en superar cada tram.</div>';
+  $('theos').innerHTML=S.owned.length?S.owned.map(theoLine).join(''):'<div class="empty">Encara no en tens cap. En guanyaràs en superar cada tram.</div>';
   const hs=S.hist.filter(h=>h.tram===S.tram);
   $('hist').innerHTML=hs.length?hs.map(histItem).join(''):'<li><span class="eqs">Encara no has jugat cap jugada en aquest tram.</span></li>';
   $('bagInfo').textContent=`Bossa: ${S.bag.length} fitxes · en queden ${S.pile.length} per robar`;
 }
 
 $('hand').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const i=+b.dataset.i;
-  if(S.sel.has(i))S.sel.delete(i);else if(S.sel.size<5)S.sel.add(i);render()});
+  if(S.sel.has(i))S.sel.delete(i);else if(S.sel.size<maxSel()){S.sel.add(i);ac()}render()});
+
+let combosSeen=[];try{combosSeen=JSON.parse(localStorage.getItem('sigmaCombos')||'[]')}catch(e){}
+let bestEver=0;try{bestEver=+localStorage.getItem('sigmaBest')||0}catch(e){}
 
 $('playBtn').addEventListener('click',()=>{
-  const idx=[...S.sel],vals=idx.map(i=>S.hand[i]),e=evaluate(vals);
+  const vals=[...S.sel].map(i=>S.hand[i]),e=evaluate(vals);
   S.score+=e.v;S.total+=e.v;S.plays--;
-  if(e.p){S.log.push(e.p);for(const t of THEOS)if(t.p===e.p&&S.owned.includes(t.k)){S.bonus[e.p]=(S.bonus[e.p]||0)+1;S.uses[e.p]=(S.uses[e.p]||0)+1}}
+  for(const p of e.ps){S.log.push(p);for(const t of THEOS)if(t.p===p&&has(t.k)){S.bonus[p]=(S.bonus[p]||0)+1;S.uses[p]=(S.uses[p]||0)+1}}
+  if(e.combo&&has('Ramanujan'))S.flat++;
   S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();refill();
   const sorted=[...vals].sort((a,b)=>a-b);
-  S.hist.push({tram:S.tram,t:sorted,p:e.p,s:e.s,m:e.m,v:e.v});
-  pop(e.p?`${PAT[e.p].n} ×${fm(e.m)}`:'Sense patró',e.v,sorted.join(' · '),why(e,sorted));
-  setTimeout(()=>{
-    if(S.score>=TARGETS[S.tram]){S.tram===5?end(true):shop()}
+  const h={tram:S.tram,t:sorted,p:e.p,ps:e.ps,s:e.s,m:e.m,v:e.v,combo:e.combo};S.hist.push(h);
+  if(!S.best||e.v>S.best.v)S.best=h;
+  let extra='';
+  if(e.combo){const key=[...e.ps].sort().join('+');if(!combosSeen.includes(key)){combosSeen.push(key);extra='COMBO NOU! ';try{localStorage.setItem('sigmaCombos',JSON.stringify(combosSeen))}catch(x){}}}
+  if(e.v>bestEver&&bestEver>0)extra+='Rècord personal! ';
+  if(e.v>bestEver){bestEver=e.v;try{localStorage.setItem('sigmaBest',String(e.v))}catch(x){}}
+  S.disp=S.score-e.v;render();
+  playAnim(e,sorted,extra,()=>{S.disp=null;
+    if(S.score>=target(S.tram)){S.tram===5?end(true):shop()}
     else if(!S.plays||!S.hand.length)end(false);
-    else render()},1500);
-  render();
+    else render()});
 });
 $('discBtn').addEventListener('click',()=>{
   S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();S.disc--;refill();render()});
 
 function why(e,t){
   if(!e.p)return t.length<3?'Amb menys de 3 fitxes no hi ha patró: només compta la suma.':'Aquestes fitxes no formen cap patró: només compta la suma.';
-  const P=PAT[e.p],ext=t.length-P.min,th=THEOS.find(x=>x.p===e.p);
   const u=[...new Set(t)],sq=u.map(x=>`${x}=${Math.sqrt(x)}²`).join(', ');
   const D={escala:`seguits d'un en un: ${t.join(' → ')}`,progressio:`salt fix de ${t[1]-t[0]}: ${t.join(' → ')}`,primers:`tots són primers (només es divideixen per 1 i per ells mateixos)`,
     quadrats:`tots són quadrats: ${sq}`,fibonacci:`seguits a la sèrie de Fibonacci (0, 1, 1, 2, 3, 5, 8…)`,paritat:t[0]%2?'les 5 són senars':'les 5 són parells'};
-  let w=`${D[e.p][0].toUpperCase()+D[e.p].slice(1)}. Base ×${P.m}`;if(ext>0)w+=`, +${ext} per ${ext===1?'la fitxa':'les fitxes'} de més`;
-  if(S.owned.includes(th.k))w+=`, potenciat per ${th.k}`;if(S.flat||S.factor!==1)w+=', amb teoremes generals';
+  const cap=x=>x[0].toUpperCase()+x.slice(1);
+  let w;
+  if(e.combo){w=`Combo: ${e.parts.map(x=>`${PAT[x.p].n} ×${fm(x.m)}`).join(' × ')}${has('Cantor')?' × 2 (Cantor)':''}. ${cap(D[e.ps[0]])}, i a més ${D[e.ps[1]]}`}
+  else{const P=PAT[e.p],ext=t.length-P.min;w=`${cap(D[e.p])}. Base ×${P.m}`;if(ext>0)w+=`, +${ext} per ${ext===1?'la fitxa':'les fitxes'} de més`}
+  const ths=e.ps.map(p=>THEOS.find(x=>x.p===p)).filter(x=>x&&has(x.k)).map(x=>x.k);
+  if(ths.length)w+=`, potenciat per ${ths.join(' i ')}`;if(S.flat||S.factor!==1)w+=', amb teoremes generals';
+  if(rule()?.k==='even0'&&t.some(x=>x%2===0))w+='. Paradoxa: els parells no sumen';
   return w+'.';
 }
-function histItem(h){return `<li><span class="tl">${h.t.join(' ')}</span><span class="v">${fmt(h.v)}</span><span class="pt${h.p?'':' no'}">${h.p?PAT[h.p].n+' ×'+fm(h.m):'Sense patró'}</span><span class="eqs">${h.s} × ${fm(h.m)} = ${fmt(h.v)}</span></li>`}
-function pop(label,v,tiles,w){
-  $('popTiles').textContent=tiles||'';$('popWhy').textContent=w||'';
-  $('popPat').textContent=label;const el=$('popNum'),p=$('pop');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');
-  const t0=performance.now(),dur=600;
-  const step=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(v*k);if(k<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);setTimeout(()=>p.classList.remove('on'),1450);
+function histItem(h){return `<li><span class="tl">${h.t.join(' ')}</span><span class="v">${fmt(h.v)}</span><span class="pt${h.p?'':' no'}">${h.combo?'Combo · ':''}${h.p?h.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(h.m):'Sense patró'}</span><span class="eqs">${h.s} × ${fm(h.m)} = ${fmt(h.v)}</span></li>`}
+
+// ---------- La jugada en directe: fitxa a fitxa, multiplicador, número ----------
+let timers=[];
+function playAnim(e,t,extra,done){
+  const p=$('pop'),num=$('popNum'),pat=$('popPat'),R=rule();
+  timers.forEach(clearTimeout);timers=[];
+  const zero=x=>R?.k==='even0'&&x%2===0;
+  $('popChips').innerHTML=t.map(x=>`<span class="chip${zero(x)?' zero':''}">${x}</span>`).join('');
+  pat.innerHTML='&nbsp;';$('popWhy').textContent='';num.textContent='0';num.classList.remove('huge');
+  p.classList.remove('shake');p.classList.add('on');
+  const chips=[...$('popChips').children],big=e.combo||e.v>=target(S.tram)*.5;
+  let run=0,closed=false,live=true;
+  const at=(ms,f)=>timers.push(setTimeout(f,ms));
+  const final=()=>{live=false;chips.forEach(c=>c.classList.add('lit'));pat.textContent=(e.combo?'COMBO! ':'')+label(e);
+    num.textContent=fmt(e.v);num.classList.toggle('huge',big);$('popWhy').textContent=extra+why(e,t)};
+  const close=()=>{if(closed)return;closed=true;timers.forEach(clearTimeout);timers=[];p.classList.remove('on');p.onclick=null;done()};
+  chips.forEach((c,i)=>at(i*190,()=>{c.classList.add('lit');run+=zero(t[i])?0:t[i];num.textContent=fmt(run);note(i);buzz(12)}));
+  const T1=t.length*190+180,T2=T1+420,CNT=650;
+  at(T1,()=>{pat.textContent=(e.combo?'COMBO! ':'')+label(e);num.innerHTML=`${e.s} <span style="color:var(--mute)">×</span> ${fm(e.m)}`;if(e.p){chord(e.combo);buzz(e.combo?[40,40,80]:45)}});
+  at(T2,()=>{const t0=performance.now();num.classList.toggle('huge',big);
+    const step=now=>{if(!live)return;const k=Math.min(1,(now-t0)/CNT);num.textContent=fmt(e.s+(e.v-e.s)*k*k);if(k<1)requestAnimationFrame(step);else{final();if(big){p.classList.add('shake');tone(1046.5,.4,'triangle',.08);buzz(90)}}};
+    requestAnimationFrame(step)});
+  at(T2+CNT+1500,close);
+  p.onclick=()=>{if(live){timers.forEach(clearTimeout);timers=[];final();at(700,close)}else close()};
 }
 
-let shopPick=null,forgeSel=[],forged=false;
-function shop(){
-  $('shopTitle').textContent=`Tram ${S.tram+1} superat · ${fmt(S.score)} punts`;
-  const pool=THEOS.filter(t=>!S.owned.includes(t.k));const opts=[];
+// ---------- Taller ----------
+let shopPick=null,forgeSel=[],forgesLeft=1;
+function drawOpts(){
+  const pool=THEOS.filter(t=>!has(t.k)&&t.r!=='llegendari');const opts=[];
   while(opts.length<Math.min(3,pool.length)){
-    const w=pool.map(t=>opts.includes(t)?0:t.g?.5:1),sum=w.reduce((a,b)=>a+b,0);let r=rng()*sum;
+    const w=pool.map(t=>opts.includes(t)?0:t.r==='comú'?.5:1),sum=w.reduce((a,b)=>a+b,0);let r=rng()*sum;
     for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0&&w[i]){opts.push(pool[i]);break}}}
-  S.opts=opts;shopPick=null;forgeSel=[];forged=false;show('sShop');renderShop();
+  return opts;
 }
-function tDesc(t){if(t.g)return t.d;const P=PAT[t.p];return `Potencia el patró ${P.n} (${P.ex}…: ${P.d}). +2 al multiplicador, i cada cop que el jugues, +1 i un 20% més de potència.`}
+function shop(){
+  const interest=Math.min(3,Math.floor(S.sigma/5)),left=S.plays;
+  S.sigma+=3+left+interest;
+  S.sigMsg=`+3 per superar el tram${left?`, +${left} per ${left===1?'la jugada':'les jugades'} que no has fet`:''}${interest?`, +${interest} d'interès`:''}`;
+  $('shopTitle').textContent=`Tram ${S.tram+1} superat · ${fmt(S.score)} punts`;
+  S.opts=drawOpts();
+  const legs=THEOS.filter(t=>t.r==='llegendari'&&!has(t.k));S.leg=legs.length?legs[ri(0,legs.length-1)]:null;
+  shopPick=null;forgeSel=[];forgesLeft=1;show('sShop');renderShop();
+}
+function tDesc(t){if(!t.p)return t.d;const P=PAT[t.p];return `Potencia el patró ${P.n} (${P.ex}…: ${P.d}). +2 al multiplicador, i cada cop que el jugues, +1 i ×1,25 de potència.`}
+const slotsUsed=()=>S.owned.length+(shopPick!==null&&shopPick>=0?1:0);
 function renderShop(){
   const full=S.owned.length>=SLOTS;
+  $('sigLine').innerHTML=`<b>${S.sigma} Σ</b><br>${S.sigMsg}.`;
   $('shopCards').innerHTML=full?'<div class="empty">Ja tens 5 teoremes, el màxim.</div>':
-    S.opts.map((t,i)=>`<button class="card${shopPick===i?' sel':''}" data-i="${i}"><b>${t.k}</b><span>${tDesc(t)}</span></button>`).join('')+
+    S.opts.map((t,i)=>`<button class="card${shopPick===i?' sel':''}" data-i="${i}"><span class="rar">${t.r}</span><b>${t.k}</b><span>${tDesc(t)}</span></button>`).join('')+
     `<button class="card${shopPick===-1?' sel':''}" data-i="-1"><b>Cap</b><span>No me n'emporto cap.</span></button>`;
-  $('bag').innerHTML=S.bag.map((v,i)=>`<button class="t${forgeSel.includes(i)?' sel':''}" data-i="${i}" ${forged?'disabled':''}>${v}</button>`).join('');
-  const [a,b]=forgeSel.map(i=>S.bag[i]),two=forgeSel.length===2&&!forged;
+  const L=S.leg,room=slotsUsed()<SLOTS;
+  $('buy').innerHTML=
+    `<button class="ghost" id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div>Remena els teoremes<span>Tres cartes noves per triar</span></div><i>${COST.reroll} Σ</i></button>`+
+    (L?`<button class="ghost" id="bLeg" ${S.sigma<COST.leg||!room?'disabled':''}><div><span class="rar l">llegendari</span>${L.k}<span>${L.d}${room?'':' (no et queda cap lloc lliure)'}</span></div><i>${COST.leg} Σ</i></button>`:'')+
+    `<button class="ghost" id="bForge" ${S.sigma<COST.forge?'disabled':''}><div>Una forja més<span>Fusiona dues fitxes més en aquest taller</span></div><i>${COST.forge} Σ</i></button>`;
+  $('forgeHint').textContent=forgesLeft?`Toca dues fitxes. El resultat no pot passar de 99. ${forgesLeft===1?'Et queda 1 forja.':`Et queden ${forgesLeft} forges.`}`:'Ja has forjat. Pots comprar una forja més amb Σ.';
+  $('bag').innerHTML=S.bag.map((v,i)=>`<button class="t${forgeSel.includes(i)?' sel':''}" data-i="${i}" ${forgesLeft?'':'disabled'}>${v}</button>`).join('');
+  const [a,b]=forgeSel.map(i=>S.bag[i]),two=forgeSel.length===2&&forgesLeft>0;
   $('fSum').textContent=two?`Suma ${a}+${b} = ${a+b}`:'Suma';$('fMul').textContent=two?`Producte ${a}×${b} = ${a*b}`:'Producte';
   $('fSum').disabled=!two||a+b>CAP;$('fMul').disabled=!two||a*b>CAP;
+  const nt=S.tram+1,R=rule(nt);
+  $('nextInfo').innerHTML=`<b>Tram ${nt+1}</b> · objectiu ${fmt(target(nt))} punts${R?`<br><b style="color:var(--acc)">PARADOXA</b> · ${R.d}`:''}`;
   $('nextBtn').disabled=!full&&shopPick===null;
   $('nextBtn').textContent=!full&&shopPick===null?'Tria un teorema (o cap)':'Següent tram';
 }
+function applyTheo(t){S.owned.push(t.k);if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.k==='Unitat')S.flat+=1;else if(t.k==='Euler')S.factor*=1.25}
 $('shopCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;shopPick=+c.dataset.i;renderShop()});
-$('bag').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||forged)return;const i=+b.dataset.i;
+$('buy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.id==='bReroll'){S.sigma-=COST.reroll;S.opts=drawOpts();shopPick=null}
+  else if(b.id==='bLeg'){S.sigma-=COST.leg;applyTheo(S.leg);S.leg=null;chord(true)}
+  else if(b.id==='bForge'){S.sigma-=COST.forge;forgesLeft++}
+  renderShop()});
+$('bag').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||!forgesLeft)return;const i=+b.dataset.i;
   forgeSel=forgeSel.includes(i)?forgeSel.filter(x=>x!==i):[...forgeSel,i].slice(-2);renderShop()});
 function forge(op){const [i,j]=forgeSel,a=S.bag[i],b=S.bag[j];const v=op==='+'?a+b:a*b;
-  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(v);S.bag.sort((x,y)=>x-y);forgeSel=[];forged=true;renderShop()}
+  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(v);S.bag.sort((x,y)=>x-y);forgeSel=[];forgesLeft--;note(5);renderShop()}
 $('fSum').addEventListener('click',()=>forge('+'));$('fMul').addEventListener('click',()=>forge('×'));
 $('nextBtn').addEventListener('click',()=>{
-  if(shopPick!==null&&shopPick>=0){const t=S.opts[shopPick];S.owned.push(t.k);
-    if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.k==='Unitat')S.flat+=1;else S.factor*=1.25}
+  if(shopPick!==null&&shopPick>=0&&S.owned.length<SLOTS)applyTheo(S.opts[shopPick]);
   S.tram++;startTram()});
 
+// ---------- Final ----------
 function end(won){
   const main=Object.entries(S.log.reduce((m,p)=>(m[p]=(m[p]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0];
+  const passed=won?6:S.tram;
   $('endTitle').textContent=won?`Pujada completa: ${fmt(S.total)}`:`Fi al tram ${S.tram+1}`;
-  $('endText').textContent=(won?'Has superat els 6 trams. ':`T'han faltat ${fmt(TARGETS[S.tram]-S.score)} punts. `)+
-    `Punts totals: ${fmt(S.total)}.`+(main?` El teu patró: ${PAT[main[0]].n}.`:'')+(S.owned.length?` Teoremes: ${S.owned.join(', ')}.`:'');
-  S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:'· partida lliure'}\n${won?'6/6 trams':'Tram '+(S.tram+1)+'/6'} · ${fmt(S.total)} punts${main?' · '+PAT[main[0]].n:''}`;
+  $('endText').textContent=(won?'Has superat els 6 trams. ':`T'han faltat ${fmt(target(S.tram)-S.score)} punts. `)+
+    `Punts totals: ${fmt(S.total)}.`+(S.best?` Millor jugada: ${S.best.t.join(' ')}, ${fmt(S.best.v)} punts.`:'')+(main?` El teu patró: ${PAT[main[0]].n}.`:'')+(S.owned.length?` Teoremes: ${S.owned.join(', ')}.`:'');
+  const B=S.best;
+  S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:'· partida lliure'}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
+    (B&&B.p?`Millor: ${B.ps.map(p=>PAT[p].n).join(' × ')} ×${fm(B.m)} = ${fmt(B.v)}`:'');
   $('endHist').innerHTML=[0,1,2,3,4,5].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>`<h4>Tram ${t+1}</h4><ul class="hist">${S.hist.filter(h=>h.tram===t).map(histItem).join('')}</ul>`).join('');
   $('copyMsg').textContent='';show('sEnd');
 }
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=S.share}});
 $('againBtn').addEventListener('click',()=>show('sStart'));
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-$('dailyBtn').addEventListener('click',()=>withTut(()=>newGame(today())));
-$('freeBtn').addEventListener('click',()=>withTut(()=>newGame(1e8+Math.floor(Math.random()*1e9))));
+$('dailyBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(today()))});
+$('freeBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(1e8+Math.floor(Math.random()*1e9)))});
 $('hintBtn').addEventListener('click',()=>{
   const b=bestPlay(S.hand);
   if(b.p===null){S.sel=new Set();render();$('eHint').textContent=S.disc&&S.pile.length?'Ara no hi ha cap patró. Tria les fitxes que no t’ajudin i descarta-les.':'No hi ha cap patró: juga les fitxes més altes.';return}
@@ -360,7 +489,7 @@ $('hintBtn').addEventListener('click',()=>{
 const TUT=[
  ['Tria fitxes que formin un patró','<div class="demo"><span class="t sel">2</span><span class="t sel">3</span><span class="t sel">5</span><span class="t sel">7</span></div><p>Toca de 3 a 5 fitxes. 2, 3, 5 i 7 són tots primers: això és un patró. Al botó «Patrons» els tens tots.</p>'],
  ['La suma per el multiplicador','<p class="formula" style="font-size:34px;margin:0 0 10px">17 <em>×</em> 4 <em>=</em> 68</p><p>Toca «Juga» i puntues. Arriba a l’objectiu del tram amb 4 jugades. Si la mà no t’agrada, descarta. Si t’encalles, toca «Pista».</p>'],
- ['Fes-te més fort a cada tram','<p>Quan superes un tram, tries un teorema que potencia un patró, i creix cada cop que el jugues. També pots forjar dues fitxes: 3 i 4 poden fer un 7 (suma) o un 12 (producte). Supera els 6 trams.</p>']];
+ ['Fes que el número exploti','<p>Si una jugada fa dos patrons alhora, és un <b>combo</b>: els multiplicadors es multipliquen. Entre trams tries teoremes que creixen cada cop que jugues el seu patró, i forges fitxes noves: 3 i 4 poden fer un 7 o un 12. Supera els 6 trams.</p>']];
 let tutI=0,tutAfter=null;
 function tutShow(){const [h,b]=TUT[tutI];$('tutN').textContent=`${tutI+1} de 3`;$('tutH').textContent=h;$('tutBody').innerHTML=b;$('tutNext').textContent=tutI===2?'Comença':'Següent';$('tut').classList.add('on');$('tutNext').focus()}
 function tutClose(){$('tut').classList.remove('on');try{localStorage.setItem('sigmaTut','1')}catch(e){}if(tutAfter){const f=tutAfter;tutAfter=null;f()}}
