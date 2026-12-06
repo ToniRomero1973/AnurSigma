@@ -107,13 +107,25 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 .tbox{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;max-width:420px;width:100%}
 .tbox .n{font-size:13px;color:var(--mute)}.tbox h3{font-size:24px;font-weight:900;line-height:1.1;margin:6px 0 10px}
 .tbox p{margin:0 0 16px}.demo{display:flex;gap:6px;margin:0 0 14px}.demo .t{width:44px;aspect-ratio:3/4;font-size:22px}
+.bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.bg{min-height:60px;padding:6px 4px;background:var(--panel);color:var(--ink);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;text-align:center}
+.bg b{font-size:14px}.bg span{font-size:11px;color:var(--mute);font-weight:600}
+.bg.sel{border-color:var(--acc)}.bg.lockd{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}.bg.lockd.sel{border:2px solid var(--acc)}
+.lvl{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.lvl>span{font-weight:800}.lvl b{font-size:24px;font-weight:900;min-width:52px;text-align:center}.lvl button{min-width:44px;padding:0;font-size:20px}
+.tabs{display:flex;gap:6px;margin:12px 0}.tabs button{flex:1}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bk.one{grid-template-columns:minmax(0,1fr)}
+.bk div{background:var(--panel);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.3}
+.bk div b{display:block;font-size:14px}.bk div em{font-style:normal;font-weight:800;color:var(--acc)}.bk div.off{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
+.bk .r{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.unl{background:var(--panel);border-radius:12px;padding:10px 14px;margin:10px 0}.unl p{margin:2px 0;font-weight:700}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;background:var(--panel);border-radius:12px;padding:12px 14px}.rec b{text-align:right}
 </style>
 </head>
 <body>
 <main>
 <header>
   <button class="ghost" id="sndBtn" aria-pressed="true">So: sí</button>
-  <div class="lk"><svg width="77.9" height="32" viewBox="0 0 77.9 32" role="img" aria-label="AnurSigma"><defs><clipPath id="hcs0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="hcs1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="hcs2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="hcs3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hcs4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hca0"><rect x="-9" y="0" width="78" height="70"/></clipPath><clipPath id="hca1"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca2"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca3"><rect x="-9" y="0" width="73" height="70"/></clipPath></defs><g transform="translate(2.00 1.00) scale(0.21429)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#hcs0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(18.43 1.00) scale(0.21429)"><path d="M0 0 L0 70" clip-path="url(#hcs1)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(25.43 1.00) scale(0.21429)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#hcs2)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(43.14 1.00) scale(0.21429)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#hcs3)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(63.00 1.00) scale(0.21429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hcs4)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(19.14 23.00) scale(0.11429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hca0)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(31.00 23.00) scale(0.11429)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#hca1)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(41.71 23.00) scale(0.11429)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#hca2)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(52.43 23.00) scale(0.11429)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#hca3)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg><small>prototip v0.6</small></div>
+  <div class="lk"><svg width="77.9" height="32" viewBox="0 0 77.9 32" role="img" aria-label="AnurSigma"><defs><clipPath id="hcs0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="hcs1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="hcs2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="hcs3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hcs4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hca0"><rect x="-9" y="0" width="78" height="70"/></clipPath><clipPath id="hca1"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca2"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca3"><rect x="-9" y="0" width="73" height="70"/></clipPath></defs><g transform="translate(2.00 1.00) scale(0.21429)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#hcs0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(18.43 1.00) scale(0.21429)"><path d="M0 0 L0 70" clip-path="url(#hcs1)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(25.43 1.00) scale(0.21429)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#hcs2)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(43.14 1.00) scale(0.21429)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#hcs3)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(63.00 1.00) scale(0.21429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hcs4)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(19.14 23.00) scale(0.11429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hca0)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(31.00 23.00) scale(0.11429)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#hca1)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(41.71 23.00) scale(0.11429)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#hca2)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(52.43 23.00) scale(0.11429)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#hca3)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg><small>prototip v0.7</small></div>
   <button class="ghost" id="helpBtn">Patrons</button>
 </header>
 
@@ -121,11 +133,15 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
   <p class="big1">Juga números que formin un patró. El patró multiplica.</p>
   <p class="lead">Tria fins a 5 fitxes de la mà. Puntues la suma per el multiplicador del patró. Supera els 6 trams.</p>
   <div class="pats" id="patList"></div>
-  <div class="row" style="margin-top:18px">
-    <button class="main" id="dailyBtn">Partida del dia</button>
-    <button class="ghost" id="freeBtn">Partida lliure</button>
-  </div>
-  <div class="row" style="margin-top:8px"><button class="ghost" id="howBtn">Com es juga</button></div>
+  <div class="row" style="margin-top:18px"><button class="main" id="dailyBtn">Partida del dia</button></div>
+  <div class="hint">La del dia és igual per a tothom: bossa Clàssica, nivell Σ1.</div>
+  <h2>Partida lliure</h2>
+  <div class="bags" id="bags"></div>
+  <div class="hint" id="bagDesc"></div>
+  <div class="lvl"><span>Nivell</span><button class="ghost" id="lvlDn" aria-label="Baixa el nivell">−</button><b id="lvlV">Σ1</b><button class="ghost" id="lvlUp" aria-label="Puja el nivell">+</button></div>
+  <div class="hint" id="lvlDesc"></div>
+  <div class="row" style="margin-top:8px"><button class="ghost" id="freeBtn">Juga la partida lliure</button></div>
+  <div class="row" style="margin-top:8px"><button class="ghost" id="bookBtn">Llibre</button><button class="ghost" id="howBtn">Com es juga</button></div>
 </section>
 
 <section class="screen" id="sPlay">
@@ -180,6 +196,7 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 <section class="screen" id="sEnd">
   <p class="big1" id="endTitle"></p>
   <p class="lead" id="endText"></p>
+  <div class="unl" id="endUnl" hidden></div>
   <h2>Totes les jugades</h2>
   <div id="endHist"></div>
   <div class="row" style="margin-top:16px">
@@ -187,6 +204,13 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
     <button class="ghost" id="copyBtn">Copia el resultat</button>
   </div>
   <div class="hint" id="copyMsg"></div>
+</section>
+
+<section class="screen" id="sBook">
+  <p class="big1">Llibre</p>
+  <div class="tabs" role="tablist"><button class="ghost" data-t="th" role="tab" aria-selected="true">Teoremes</button><button class="ghost" data-t="cb" role="tab" aria-selected="false">Combos</button><button class="ghost" data-t="rc" role="tab" aria-selected="false">Rècords</button></div>
+  <div id="bookBody"></div>
+  <div class="row" style="margin-top:16px"><button class="main" id="bookBack">Tornar</button></div>
 </section>
 
 <section class="screen" id="sHelp">
@@ -202,7 +226,7 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 </section>
 
 <div class="foot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000"/><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#F7F7F7"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#F7F7F7"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#F7F7F7"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#F7F7F7"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#CFCFCF"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#CFCFCF"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#CFCFCF"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#CFCFCF"/></svg></div>
-<p class="note">Prototip v0.6: 30 teoremes, combos, potència ×1,25 per ús, Σ i trams Paradoxa. Les xifres d'equilibri són provisionals.</p>
+<p class="note">Prototip v0.7: 30 teoremes, combos, Σ, trams Paradoxa, 8 bosses, 8 nivells i el Llibre. Les xifres d'equilibri són provisionals.</p>
 </main>
 <div class="spl" id="spl" aria-label="AnurSigma"><svg class="splsvg" viewBox="0 0 440 560" role="img" aria-label="AnurSigma"><rect width="440" height="560" fill="#000"/><defs><clipPath id="ps0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="ps1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="ps2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="ps3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="ps4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="pa0"><rect x="-10" y="0" width="80" height="70"/></clipPath><clipPath id="pa1"><rect x="-10" y="0" width="70" height="70"/></clipPath><clipPath id="pa2"><rect x="-10" y="0" width="70" height="70"/></clipPath><clipPath id="pa3"><rect x="-10" y="0" width="75" height="70"/></clipPath></defs><polygon points="161.41,116.53 200.08,143.19 200.08,161.65" fill="#F7F7F7"/><polygon points="278.59,116.53 239.92,143.19 239.92,161.65" fill="#F7F7F7"/><polygon points="161.41,223.47 200.08,196.81 200.08,178.35" fill="#F7F7F7"/><polygon points="278.59,223.47 239.92,196.81 239.92,178.35" fill="#F7F7F7"/><polygon points="161.41,116.53 200.08,161.65 195.39,164.73 171.37,151.84" fill="#CFCFCF"/><polygon points="278.59,116.53 239.92,161.65 244.61,164.73 268.63,151.84" fill="#CFCFCF"/><polygon points="161.41,223.47 200.08,178.35 195.39,175.27 171.37,188.16" fill="#CFCFCF"/><polygon points="278.59,223.47 239.92,178.35 244.61,175.27 268.63,188.16" fill="#CFCFCF"/><g transform="translate(154.26 295.00) scale(0.37143)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#ps0)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(183.60 295.00) scale(0.37143)"><path d="M0 0 L0 70" clip-path="url(#ps1)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(196.60 295.00) scale(0.37143)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#ps2)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(228.17 295.00) scale(0.37143)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#ps3)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(263.46 295.00) scale(0.37143)"><path d="M0 70 L30 0 L60 70" clip-path="url(#ps4)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(182.04 352.00) scale(0.18571)"><path d="M0 70 L30 0 L60 70" clip-path="url(#pa0)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(205.18 352.00) scale(0.18571)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#pa1)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(226.46 352.00) scale(0.18571)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#pa2)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(247.75 352.00) scale(0.18571)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#pa3)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14" fill="none" stroke="#E8735A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutH"><div class="tbox">
@@ -258,6 +282,43 @@ const PARAS=[
  {k:'nodisc',d:'Sense descarts',f:.95},
  {k:'max4',d:'Com a màxim 4 fitxes per jugada',f:.85},
  {k:'ban',d:'',f:.9}];
+const BAGS=[
+ {k:'classica',f:1,n:'Clàssica',d:'De l’1 al 9, dues de cada, i 2 a l’atzar.',u:'Oberta des del principi'},
+ {k:'senars',f:1.15,n:'Senars',d:'1 3 5 7 9, tres de cada, i 2 4 6 8 10.',u:'Guanya una partida amb Parells o senars com a patró principal'},
+ {k:'parells',f:1.12,n:'Parells',d:'2 4 6 8 10, tres de cada, i 1 3 5 7 9.',u:'Guanya una partida amb Progressió com a patró principal'},
+ {k:'primers',f:1.2,n:'Primers',d:'2 3 5 7, dos de cada, 11 i 13; i deu no primers.',u:'Guanya una partida amb Primers com a patró principal'},
+ {k:'fibonacci',f:1.05,n:'Fibonacci',d:'1 2 3 5 8, dos de cada, 13 i 21; i 4 6 7 9, dos de cada.',u:'Guanya una partida amb Fibonacci com a patró principal'},
+ {k:'quadrats',f:2,n:'Quadrats',d:'1 4 9, dos de cada, 16 25 36 49; i deu fitxes petites no quadrades.',u:'Guanya una partida amb Quadrats com a patró principal'},
+ {k:'duesxifres',f:1.6,n:'Dues xifres',d:'De l’1 al 20, una de cada.',u:'Forja 15 fitxes, sumant totes les partides'},
+ {k:'atzar',f:1.55,n:'Atzar',d:'20 fitxes de l’1 al 20 a l’atzar: cada partida és diferent.',u:'Guanya una partida a Σ3 o més'}];
+const BG=Object.fromEntries(BAGS.map(b=>[b.k,b]));
+const rep=(a,n)=>Array(n).fill(a).flat();
+function bagTiles(k){switch(k){
+ case 'senars':return [...rep([1,3,5,7,9],3),2,4,6,8,10];
+ case 'parells':return [...rep([2,4,6,8,10],3),1,3,5,7,9];
+ case 'primers':return [...rep([2,3,5,7],2),11,13,1,4,6,8,9,10,1,4,6,9];
+ case 'fibonacci':return [...rep([1,2,3,5,8],2),13,21,...rep([4,6,7,9],2)];
+ case 'quadrats':return [...rep([1,4,9],2),16,25,36,49,2,3,5,6,7,8,2,3,5,7];
+ case 'duesxifres':return Array.from({length:20},(_,i)=>i+1);
+ case 'atzar':return Array.from({length:20},()=>ri(1,20));
+ default:{const b=[];for(let n=1;n<=9;n++)b.push(n,n);b.push(ri(1,9),ri(1,9));return b}}}
+const LVLS=['El joc normal','objectius ×1,1','un descart menys','els llegendaris costen 10 Σ','objectius ×1,2','el tram 5 també és Paradoxa','només 2 Σ per tram superat, en lloc de 3','objectius ×1,3'];
+const tmult=L=>L>=8?1.3:L>=5?1.2:L>=2?1.1:1;
+const COMBOS=[
+ {k:'paritat+progressio',n:'Progressió × Parells o senars',ex:'1 3 5 7 9',h:'surt amb les fitxes de sempre'},
+ {k:'fibonacci+primers',n:'Fibonacci × Primers',ex:'2 3 5',h:'busca Germain'},
+ {k:'escala+fibonacci',n:'Escala × Fibonacci',ex:'1 2 3 5',h:'busca Fermat'},
+ {k:'primers+progressio',n:'Progressió × Primers',ex:'3 5 7, o 5 11 17 23',h:'Lovelace i Germain, o forjant'},
+ {k:'paritat+primers',n:'Parells o senars × Primers',ex:'3 5 7 11 13',h:'forja l’11 i el 13'},
+ {k:'paritat+quadrats',n:'Parells o senars × Quadrats',ex:'1 9 25 49 81',h:'forja els quadrats senars'},
+ {k:'paritat+primers+progressio',n:'El triple: Progressió × Senars × Primers',ex:'5 11 17 23 29',h:'cinc primers en progressió'}];
+const comboName=k=>(COMBOS.find(c=>c.k===k)||{n:k.split('+').map(p=>PAT[p].n).join(' × ')}).n;
+const PK='sigmaProg';
+const TOT=/[?&]tot\b/.test(location.search);
+let P=null;try{P=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){}
+P=Object.assign({lv:{},unl:['classica'],forged:0,th:{},wins:0,games:0,streak:0,lastDay:0,bestGame:0,bestPlay:null},P||{});
+const saveP=()=>{if(TOT)return;try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+if(TOT){P.unl=BAGS.map(b=>b.k);for(const b of BAGS)P.lv[b.k]=7}
 const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
 const isSq=n=>Number.isInteger(Math.sqrt(n));
 const $=id=>document.getElementById(id);
@@ -271,7 +332,8 @@ const hasE=e=>S.owned.some(k=>TH[k].e===e);
 const CUBES=new Set([1,8,27,64]);
 const minOf=p=>p==='progressio'&&hasE('short')?3:p==='primers'&&hasE('primes3')?3:PAT[p].min;
 const rule=(t=S.tram)=>S.para[t]||null;
-const target=t=>{const R=rule(t);return R?Math.round(TARGETS[t]*R.f/10)*10:TARGETS[t]};
+const target=t=>{const R=rule(t),b=Math.round(TARGETS[t]*tmult(S.level||1)*(BG[S.bagKey]?.f||1)/10)*10;return R?Math.round(b*R.f/10)*10:b};
+const legCost=()=>S.level>=4?10:COST.leg;
 const maxSel=()=>rule()?.k==='max4'?4:5;
 
 // ---------- So i vibració ----------
@@ -319,19 +381,19 @@ const fm=m=>m>=100||Number.isInteger(m)?fmt(m):m.toFixed(1).replace('.',',');
 const label=e=>e.p?e.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(e.m):'Sense patró';
 
 // ---------- Partida ----------
-function newGame(seed){
+function newGame(seed,bagKey='classica',level=1){
   rng=mulberry(seed);
-  const bag=[];for(let n=1;n<=9;n++)bag.push(n,n);bag.push(ri(1,9),ri(1,9));
-  const pool=shuffle(PARAS.map(x=>({...x})));const para={2:pool[0],5:pool[1]};
-  for(const t of [2,5])if(para[t].k==='ban'){const opts=['escala','primers','progressio','paritat'];para[t].p=opts[ri(0,3)];para[t].d=`El patró ${PAT[para[t].p].n} no compta`}
-  S={seed,daily:seed<1e8,bag,para,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[],hist:[],sigma:0,best:null};
+  const bag=bagTiles(bagKey).sort((a,b)=>a-b);
+  const pool=shuffle(PARAS.map(x=>({...x})));const pt=level>=6?[2,4,5]:[2,5];const para={};pt.forEach((t,i)=>para[t]=pool[i]);
+  for(const t of pt)if(para[t].k==='ban'){const opts=['escala','primers','progressio','paritat'];para[t].p=opts[ri(0,3)];para[t].d=`El patró ${PAT[para[t].p].n} no compta`}
+  S={seed,daily:seed<1e8,bagKey,level,newTh:[],newCombos:[],bag,para,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[],hist:[],sigma:0,best:null};
   startTram();
 }
 function startTram(){
   const R=rule();
   S.pile=shuffle([...S.bag]);S.hand=[];S.sel=new Set();S.score=0;
   S.plays=(R?.k==='plays3'?3:PLAYS)+(hasE('play1')?1:0)-(hasE('x3minusplay')?1:0);S.played=0;
-  S.disc=R?.k==='nodisc'||hasE('x2nodisc')?0:DISCARDS+(hasE('disc1')?2:0);
+  S.disc=R?.k==='nodisc'||hasE('x2nodisc')?0:DISCARDS+(hasE('disc1')?2:0)-(S.level>=3?1:0);
   S.hs=7+(hasE('hand1')?1:0);
   refill();
   for(let k=0;k<60&&bestPlay(S.hand).p===null;k++){S.pile=shuffle([...S.bag]);S.hand=[];refill()}
@@ -387,9 +449,9 @@ $('playBtn').addEventListener('click',()=>{
   const h={tram:S.tram,t:sorted,p:e.p,ps:e.ps,s:e.s,m:e.m,v:e.v,combo:e.combo};S.hist.push(h);
   if(!S.best||e.v>S.best.v)S.best=h;
   let extra='';
-  if(e.combo){const key=[...e.ps].sort().join('+');if(!combosSeen.includes(key)){combosSeen.push(key);extra='COMBO NOU! ';try{localStorage.setItem('sigmaCombos',JSON.stringify(combosSeen))}catch(x){}}}
+  if(e.combo){const key=[...e.ps].sort().join('+');if(!combosSeen.includes(key)){combosSeen.push(key);extra='COMBO NOU! ';S.newCombos.push(key);try{localStorage.setItem('sigmaCombos',JSON.stringify(combosSeen))}catch(x){}}}
   if(e.v>bestEver&&bestEver>0)extra+='Rècord personal! ';
-  if(e.v>bestEver){bestEver=e.v;try{localStorage.setItem('sigmaBest',String(e.v))}catch(x){}}
+  if(e.v>bestEver){bestEver=e.v;P.bestPlay={t:sorted,v:e.v};saveP();try{localStorage.setItem('sigmaBest',String(e.v))}catch(x){}}
   S.disp=S.score-e.v;render();
   playAnim(e,sorted,extra,()=>{S.disp=null;
     if(S.score>=target(S.tram)){S.tram===5?end(true):shop()}
@@ -452,8 +514,8 @@ function drawOpts(){
 }
 function shop(){
   const interest=Math.min(hasE('interest6')?6:3,Math.floor(S.sigma/5)),left=S.plays;
-  S.sigma+=3+left+interest;
-  S.sigMsg=`+3 per superar el tram${left?`, +${left} per ${left===1?'la jugada':'les jugades'} que no has fet`:''}${interest?`, +${interest} d'interès`:''}`;
+  const inc=S.level>=7?2:3;S.sigma+=inc+left+interest;
+  S.sigMsg=`+${inc} per superar el tram${left?`, +${left} per ${left===1?'la jugada':'les jugades'} que no has fet`:''}${interest?`, +${interest} d'interès`:''}`;
   $('shopTitle').textContent=`Tram ${S.tram+1} superat · ${fmt(S.score)} punts`;
   S.opts=drawOpts();
   const legs=THEOS.filter(t=>t.r==='llegendari'&&!has(t.k));S.leg=legs.length?legs[ri(0,legs.length-1)]:null;
@@ -470,7 +532,7 @@ function renderShop(){
   const L=S.leg,room=slotsUsed()<SLOTS;
   $('buy').innerHTML=
     `<button class="ghost" id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div>Remena els teoremes<span>Tres cartes noves per triar</span></div><i>${COST.reroll} Σ</i></button>`+
-    (L?`<button class="ghost" id="bLeg" ${S.sigma<COST.leg||!room?'disabled':''}><div><span class="rar l">llegendari</span>${L.k}<span>${L.d}${room?'':' (no et queda cap lloc lliure)'}</span></div><i>${COST.leg} Σ</i></button>`:'')+
+    (L?`<button class="ghost" id="bLeg" ${S.sigma<legCost()||!room?'disabled':''}><div><span class="rar l">llegendari</span>${L.k}<span>${L.d}${room?'':' (no et queda cap lloc lliure)'}</span></div><i>${legCost()} Σ</i></button>`:'')+
     `<button class="ghost" id="bForge" ${S.sigma<COST.forge?'disabled':''}><div>Una forja més<span>Fusiona dues fitxes més en aquest taller</span></div><i>${COST.forge} Σ</i></button>`;
   $('forgeHint').textContent=forgesLeft?`Toca dues fitxes. El resultat no pot passar de 99. ${forgesLeft===1?'Et queda 1 forja.':`Et queden ${forgesLeft} forges.`}`:'Ja has forjat. Pots comprar una forja més amb Σ.';
   $('bag').innerHTML=S.bag.map((v,i)=>`<button class="t${forgeSel.includes(i)?' sel':''}" data-i="${i}" ${forgesLeft?'':'disabled'}>${v}</button>`).join('');
@@ -482,17 +544,17 @@ function renderShop(){
   $('nextBtn').disabled=!full&&shopPick===null;
   $('nextBtn').textContent=!full&&shopPick===null?'Tria un teorema (o cap)':'Següent tram';
 }
-function applyTheo(t){S.owned.push(t.k);if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.e==='flat1')S.flat+=1;else if(t.e==='factor1.5')S.factor*=1.5;else if(t.e==='x3minusplay')S.factor*=2;else if(t.e==='x2nodisc')S.factor*=1.5;else if(t.e==='interest6')S.sigma+=5;else if(t.e==='cubes')S.bonus.quadrats=(S.bonus.quadrats||0)+2}
+function applyTheo(t){S.owned.push(t.k);if(!(t.k in P.th)){P.th[t.k]=0;S.newTh.push(t.k);saveP()}if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.e==='flat1')S.flat+=1;else if(t.e==='factor1.5')S.factor*=1.5;else if(t.e==='x3minusplay')S.factor*=2;else if(t.e==='x2nodisc')S.factor*=1.5;else if(t.e==='interest6')S.sigma+=5;else if(t.e==='cubes')S.bonus.quadrats=(S.bonus.quadrats||0)+2}
 $('shopCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;shopPick=+c.dataset.i;renderShop()});
 $('buy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.id==='bReroll'){S.sigma-=COST.reroll;S.opts=drawOpts();shopPick=null}
-  else if(b.id==='bLeg'){S.sigma-=COST.leg;applyTheo(S.leg);S.leg=null;chord(true)}
+  else if(b.id==='bLeg'){S.sigma-=legCost();applyTheo(S.leg);S.leg=null;chord(true)}
   else if(b.id==='bForge'){S.sigma-=COST.forge;forgesLeft++}
   renderShop()});
 $('bag').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||!forgesLeft)return;const i=+b.dataset.i;
   forgeSel=forgeSel.includes(i)?forgeSel.filter(x=>x!==i):[...forgeSel,i].slice(-2);renderShop()});
 function forge(op){const [i,j]=forgeSel,a=S.bag[i],b=S.bag[j];const v=op==='+'?a+b:a*b;
-  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(v);S.bag.sort((x,y)=>x-y);forgeSel=[];forgesLeft--;note(5);renderShop()}
+  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(v);S.bag.sort((x,y)=>x-y);forgeSel=[];forgesLeft--;P.forged++;saveP();note(5);renderShop()}
 $('fSum').addEventListener('click',()=>forge('+'));$('fMul').addEventListener('click',()=>forge('×'));
 $('nextBtn').addEventListener('click',()=>{
   if(shopPick!==null&&shopPick>=0&&S.owned.length<SLOTS)applyTheo(S.opts[shopPick]);
@@ -505,17 +567,63 @@ function end(won){
   $('endTitle').textContent=won?`Pujada completa: ${fmt(S.total)}`:`Fi al tram ${S.tram+1}`;
   $('endText').textContent=(won?'Has superat els 6 trams. ':`T'han faltat ${fmt(target(S.tram)-S.score)} punts. `)+
     `Punts totals: ${fmt(S.total)}.`+(S.best?` Millor jugada: ${S.best.t.join(' ')}, ${fmt(S.best.v)} punts.`:'')+(main?` El teu patró: ${PAT[main[0]].n}.`:'')+(S.owned.length?` Teoremes: ${S.owned.join(', ')}.`:'');
+  P.games++;if(won)P.wins++;
+  for(const k of S.owned)P.th[k]=Math.max(P.th[k]||0,S.total);
+  if(S.total>P.bestGame)P.bestGame=S.total;
+  const lines=S.newTh.map(k=>`Teorema nou al Llibre: ${k}`).concat(S.newCombos.map(k=>`Combo nou: ${comboName(k)}`));
+  if(won&&S.level>(P.lv[S.bagKey]||0)){P.lv[S.bagKey]=S.level;lines.push(S.level<8?`Σ${S.level+1} obert a la bossa ${BG[S.bagKey].n}`:`Has guanyat la bossa ${BG[S.bagKey].n} a Σ8`)}
+  const unlock=k=>{if(!P.unl.includes(k)){P.unl.push(k);lines.push(`Bossa nova: ${BG[k].n}`)}};
+  const MAP={paritat:'senars',progressio:'parells',primers:'primers',fibonacci:'fibonacci',quadrats:'quadrats'};
+  if(won&&main&&MAP[main[0]])unlock(MAP[main[0]]);
+  if(P.forged>=15)unlock('duesxifres');
+  if(won&&S.level>=3)unlock('atzar');
+  if(S.daily&&P.lastDay!==S.seed){P.streak=P.lastDay===prevDay(S.seed)?P.streak+1:1;P.lastDay=S.seed}
+  saveP();
+  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML=lines.map(l=>`<p>${l}</p>`).join('');
   const B=S.best;
-  S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:'· partida lliure'}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
+  S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:`· partida lliure · ${BG[S.bagKey].n} Σ${S.level}`}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
     (B&&B.p?`Millor: ${B.ps.map(p=>PAT[p].n).join(' × ')} ×${fm(B.m)} = ${fmt(B.v)}`:'');
   $('endHist').innerHTML=[0,1,2,3,4,5].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>`<h4>Tram ${t+1}</h4><ul class="hist">${S.hist.filter(h=>h.tram===t).map(histItem).join('')}</ul>`).join('');
   $('copyMsg').textContent='';show('sEnd');
 }
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=S.share}});
-$('againBtn').addEventListener('click',()=>show('sStart'));
+$('againBtn').addEventListener('click',()=>{renderPick();show('sStart')});
+const prevDay=d=>{const x=new Date(Math.floor(d/1e4),Math.floor(d/100)%100-1,d%100-1);return x.getFullYear()*1e4+(x.getMonth()+1)*100+x.getDate()};
+let selBag='classica',selLvl=1;
+function renderPick(){
+  $('bags').innerHTML=BAGS.map(b=>{const u=P.unl.includes(b.k),on=selBag===b.k;return `<button class="bg${u?'':' lockd'}${on?' sel':''}" data-k="${b.k}" aria-pressed="${on}"><b>${b.n}</b><span>${u?(P.lv[b.k]?'Σ'+P.lv[b.k]+' guanyat':'oberta'):'tancada'}</span></button>`}).join('');
+  const B=BG[selBag],u=P.unl.includes(selBag),mx=Math.min(8,(P.lv[selBag]||0)+1);
+  $('bagDesc').textContent=u?B.d+(B.f>1?` Objectius ×${String(B.f).replace('.',',')}.`:''):`Tancada. ${B.u}.`;
+  selLvl=Math.max(1,Math.min(selLvl,mx));
+  $('lvlV').textContent='Σ'+selLvl;$('lvlDn').disabled=selLvl<=1||!u;$('lvlUp').disabled=selLvl>=mx||!u;
+  $('lvlDesc').textContent=selLvl>1?'A més del joc normal: '+LVLS.slice(1,selLvl).join(', ')+'.':(mx>1?'El joc normal.':'El joc normal. Guanya amb aquesta bossa per obrir Σ2.');
+  $('freeBtn').disabled=!u;$('freeBtn').textContent=u?`Juga: ${B.n} Σ${selLvl}`:'Bossa tancada';
+}
+$('bags').addEventListener('click',e=>{const b=e.target.closest('.bg');if(!b)return;selBag=b.dataset.k;selLvl=99;renderPick()});
+$('lvlDn').addEventListener('click',()=>{selLvl--;renderPick()});
+$('lvlUp').addEventListener('click',()=>{selLvl++;renderPick()});
+let bookTab='th';
+function renderBook(){
+  document.querySelectorAll('#sBook .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===bookTab));
+  let h='';
+  if(bookTab==='th'){const n=THEOS.filter(t=>t.k in P.th).length;
+    h=`<p class="hint">${n} de ${THEOS.length} descoberts. Els descobreixes agafant-los al taller.</p><div class="bk">`+THEOS.map(t=>t.k in P.th?
+      `<div><span class="r">${t.r}</span><b>${t.k}</b>${t.p?'Potencia '+PAT[t.p].n:t.d}${P.th[t.k]?`<br><em>Millor: ${fmt(P.th[t.k])}</em>`:''}</div>`:
+      `<div class="off"><span class="r">${t.r}</span><b>?</b></div>`).join('')+'</div>'}
+  else if(bookTab==='cb'){const n=COMBOS.filter(c=>combosSeen.includes(c.k)).length;
+    h=`<p class="hint">${n} de ${COMBOS.length} descoberts. Un combo és una jugada que fa dos patrons (o tres) alhora.</p><div class="bk one">`+COMBOS.map(c=>combosSeen.includes(c.k)?
+      `<div><b>${c.n}</b>${c.ex}</div>`:`<div class="off"><b>???</b>Pista: ${c.h}.</div>`).join('')+'</div>'}
+  else h=`<div class="rec"><span>Millor partida</span><b>${fmt(P.bestGame)}</b><span>Millor jugada</span><b>${P.bestPlay?`${P.bestPlay.t.join(' ')} · ${fmt(P.bestPlay.v)}`:bestEver?fmt(bestEver):'–'}</b><span>Ratxa de partides del dia</span><b>${P.streak}</b><span>Partides guanyades</span><b>${P.wins} de ${P.games}</b><span>Fitxes forjades</span><b>${P.forged}</b></div><h2>Bosses</h2><div class="rec">`+
+    BAGS.map(b=>`<span>${b.n}</span><b>${P.unl.includes(b.k)?(P.lv[b.k]?'Σ'+P.lv[b.k]+' guanyat':'oberta'):'tancada'}</b>`).join('')+'</div>';
+  $('bookBody').innerHTML=h;
+}
+document.querySelector('#sBook .tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bookTab=b.dataset.t;renderBook()});
+$('bookBtn').addEventListener('click',()=>{renderBook();show('sBook')});
+$('bookBack').addEventListener('click',()=>{renderPick();show('sStart')});
+renderPick();
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 $('dailyBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(today()))});
-$('freeBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(1e8+Math.floor(Math.random()*1e9)))});
+$('freeBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(1e8+Math.floor(Math.random()*1e9),selBag,selLvl))});
 $('hintBtn').addEventListener('click',()=>{
   const b=bestPlay(S.hand);
   if(b.p===null){S.sel=new Set();render();$('eHint').textContent=S.disc&&S.pile.length?'Ara no hi ha cap patró. Tria les fitxes que no t’ajudin i descarta-les.':'No hi ha cap patró: juga les fitxes més altes.';return}
