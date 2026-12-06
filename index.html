@@ -72,6 +72,12 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 .pop strong{display:block;font-size:clamp(56px,18vw,96px);font-weight:900;line-height:1}
 @media (prefers-reduced-motion:no-preference){.pop.on strong{animation:pump .5s ease-out}}
 @keyframes pump{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hist li{background:var(--panel);border-radius:10px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.hist .tl{font-weight:800;font-size:17px;letter-spacing:.02em}.hist .pt{font-size:13px;color:var(--acc);font-weight:700}
+.hist .pt.no{color:var(--mute)}.hist .eqs{grid-column:1/-1;font-size:13px;color:var(--mute)}.hist .v{font-weight:900;font-size:18px;text-align:right;white-space:nowrap}
+.hist h4{margin:10px 0 2px;font-size:13px;color:var(--mute)}
+.pop .tiles{font-weight:800;font-size:22px;color:var(--ink);margin:6px 0 0}.pop .why{font-size:15px;color:var(--mute);font-weight:600;margin:4px 0 0}
 .note{font-size:12px;color:var(--mute);margin-top:28px}
 .row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
 .tut{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,#000 55%,transparent);z-index:6;padding:16px}
@@ -123,6 +129,8 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
   </div>
   <h2>Teoremes</h2>
   <div class="theos" id="theos"></div>
+  <h2>Jugades d'aquest tram</h2>
+  <ul class="hist" id="hist"></ul>
   <div class="hint" id="bagInfo" style="margin-top:8px"></div>
 </section>
 
@@ -143,6 +151,8 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
 <section class="screen" id="sEnd">
   <p class="big1" id="endTitle"></p>
   <p class="lead" id="endText"></p>
+  <h2>Totes les jugades</h2>
+  <div id="endHist"></div>
   <div class="row" style="margin-top:16px">
     <button class="main" id="againBtn">Torna a jugar</button>
     <button class="ghost" id="copyBtn">Copia el resultat</button>
@@ -164,7 +174,7 @@ h2{font-size:15px;margin:22px 0 8px;font-weight:800}
   <div class="n" id="tutN">1 de 3</div><h3 id="tutH"></h3><div id="tutBody"></div>
   <div class="row"><button class="ghost" id="tutSkip">Salta</button><button class="main" id="tutNext">Següent</button></div>
 </div></div>
-<div class="pop" id="pop"><div><p id="popPat"></p><strong id="popNum"></strong></div></div>
+<div class="pop" id="pop"><div><p id="popPat"></p><strong id="popNum"></strong><p class="tiles" id="popTiles"></p><p class="why" id="popWhy"></p></div></div>
 
 <script>
 {
@@ -218,7 +228,7 @@ const fm=m=>Number.isInteger(m)?String(m):m.toFixed(1).replace('.',',');
 function newGame(seed){
   rng=mulberry(seed);
   const bag=[];for(let n=1;n<=9;n++)bag.push(n,n);bag.push(ri(1,9),ri(1,9));
-  S={seed,daily:seed<1e8,bag,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[]};
+  S={seed,daily:seed<1e8,bag,tram:0,bonus:{},uses:{},flat:0,factor:1,owned:[],total:0,log:[],hist:[]};
   startTram();
 }
 function startTram(){
@@ -252,6 +262,8 @@ function render(){
   $('playBtn').disabled=!vals.length;$('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;
   $('theos').innerHTML=S.owned.length?S.owned.map(k=>{const t=THEOS.find(x=>x.k===k);
     return `<div class="th"><b>${k}</b> · ${t.g?t.d:`${PAT[t.p].n} (${PAT[t.p].ex}) +${S.bonus[t.p]||0}, potència ×${fm(1+0.2*(S.uses[t.p]||0))}`}</div>`}).join(''):'<div class="empty">Encara no en tens cap. En guanyaràs en superar cada tram.</div>';
+  const hs=S.hist.filter(h=>h.tram===S.tram);
+  $('hist').innerHTML=hs.length?hs.map(histItem).join(''):'<li><span class="eqs">Encara no has jugat cap jugada en aquest tram.</span></li>';
   $('bagInfo').textContent=`Bossa: ${S.bag.length} fitxes · en queden ${S.pile.length} per robar`;
 }
 
@@ -263,21 +275,35 @@ $('playBtn').addEventListener('click',()=>{
   S.score+=e.v;S.total+=e.v;S.plays--;
   if(e.p){S.log.push(e.p);for(const t of THEOS)if(t.p===e.p&&S.owned.includes(t.k)){S.bonus[e.p]=(S.bonus[e.p]||0)+1;S.uses[e.p]=(S.uses[e.p]||0)+1}}
   S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();refill();
-  pop(e.p?`${PAT[e.p].n} ×${fm(e.m)}`:'Sense patró',e.v);
+  const sorted=[...vals].sort((a,b)=>a-b);
+  S.hist.push({tram:S.tram,t:sorted,p:e.p,s:e.s,m:e.m,v:e.v});
+  pop(e.p?`${PAT[e.p].n} ×${fm(e.m)}`:'Sense patró',e.v,sorted.join(' · '),why(e,sorted));
   setTimeout(()=>{
     if(S.score>=TARGETS[S.tram]){S.tram===5?end(true):shop()}
     else if(!S.plays||!S.hand.length)end(false);
-    else render()},900);
+    else render()},1500);
   render();
 });
 $('discBtn').addEventListener('click',()=>{
   S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();S.disc--;refill();render()});
 
-function pop(label,v){
+function why(e,t){
+  if(!e.p)return t.length<3?'Amb menys de 3 fitxes no hi ha patró: només compta la suma.':'Aquestes fitxes no formen cap patró: només compta la suma.';
+  const P=PAT[e.p],ext=t.length-P.min,th=THEOS.find(x=>x.p===e.p);
+  const u=[...new Set(t)],sq=u.map(x=>`${x}=${Math.sqrt(x)}²`).join(', ');
+  const D={escala:`seguits d'un en un: ${t.join(' → ')}`,progressio:`salt fix de ${t[1]-t[0]}: ${t.join(' → ')}`,primers:`tots són primers (només es divideixen per 1 i per ells mateixos)`,
+    quadrats:`tots són quadrats: ${sq}`,fibonacci:`seguits a la sèrie de Fibonacci (0, 1, 1, 2, 3, 5, 8…)`,paritat:t[0]%2?'les 5 són senars':'les 5 són parells'};
+  let w=`${D[e.p][0].toUpperCase()+D[e.p].slice(1)}. Base ×${P.m}`;if(ext>0)w+=`, +${ext} per ${ext===1?'la fitxa':'les fitxes'} de més`;
+  if(S.owned.includes(th.k))w+=`, potenciat per ${th.k}`;if(S.flat||S.factor!==1)w+=', amb teoremes generals';
+  return w+'.';
+}
+function histItem(h){return `<li><span class="tl">${h.t.join(' ')}</span><span class="v">${fmt(h.v)}</span><span class="pt${h.p?'':' no'}">${h.p?PAT[h.p].n+' ×'+fm(h.m):'Sense patró'}</span><span class="eqs">${h.s} × ${fm(h.m)} = ${fmt(h.v)}</span></li>`}
+function pop(label,v,tiles,w){
+  $('popTiles').textContent=tiles||'';$('popWhy').textContent=w||'';
   $('popPat').textContent=label;const el=$('popNum'),p=$('pop');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');
   const t0=performance.now(),dur=600;
   const step=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(v*k);if(k<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);setTimeout(()=>p.classList.remove('on'),850);
+  requestAnimationFrame(step);setTimeout(()=>p.classList.remove('on'),1450);
 }
 
 let shopPick=null,forgeSel=[],forged=false;
@@ -319,6 +345,7 @@ function end(won){
   $('endText').textContent=(won?'Has superat els 6 trams. ':`T'han faltat ${fmt(TARGETS[S.tram]-S.score)} punts. `)+
     `Punts totals: ${fmt(S.total)}.`+(main?` El teu patró: ${PAT[main[0]].n}.`:'')+(S.owned.length?` Teoremes: ${S.owned.join(', ')}.`:'');
   S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:'· partida lliure'}\n${won?'6/6 trams':'Tram '+(S.tram+1)+'/6'} · ${fmt(S.total)} punts${main?' · '+PAT[main[0]].n:''}`;
+  $('endHist').innerHTML=[0,1,2,3,4,5].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>`<h4>Tram ${t+1}</h4><ul class="hist">${S.hist.filter(h=>h.tram===t).map(histItem).join('')}</ul>`).join('');
   $('copyMsg').textContent='';show('sEnd');
 }
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=S.share}});
