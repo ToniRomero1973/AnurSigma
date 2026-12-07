@@ -762,7 +762,101 @@ main:not(:has(#sHelp.on)) .note{display:none}
 #vScore .dg{display:inline-block;width:.64em;text-align:center}
 #credits{max-width:520px;margin:26px auto 0;font-size:12px;line-height:1.5;color:var(--mute);text-align:center}
 #credits b{font-weight:700}
-body:not(:has(#sStart.on)) #credits{display:none}
+
+/* revisio 2 (Steve), punts 1-5 */
+/* 1. columna d'alçada completa: la mà i els botons a baix, el segell sempre al peu */
+main{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:0}
+.screen.on{display:flex;flex-direction:column;flex:1}
+.foot{margin-top:auto;padding-top:22px;margin-bottom:calc(18px + env(safe-area-inset-bottom))}
+#sPlay .tray{margin-top:auto}
+#sPlay .acts{margin-bottom:4px}
+/* 2. Inici */
+#sStart .big1{font:700 26px/1.2 Roboto,system-ui,sans-serif;letter-spacing:-.01em}
+#sStart .big1 em{font-style:normal}
+#sStart #bags .bg.lockd img.s{filter:grayscale(1) opacity(.22)}
+#sStart #bags .bg.lockd img.cera{filter:grayscale(1);opacity:.35;width:13px}
+/* 3. Patrons */
+#patList{display:grid;margin:0;font-size:15px}
+#patList .pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+#patList .pr b{font-weight:700}
+#patList .pr .ex{font:800 14px Fraunces,Georgia,serif;letter-spacing:.08em;color:var(--ink2);text-align:right}
+#patList .pr .m{font:800 15px Fraunces,Georgia,serif;color:var(--fx);min-width:28px;text-align:right}
+#patList .pr .d{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:1px}
+#sHelp .patsb{margin:6px 0 10px}
+#sHelp .patsb>.cap{display:block;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+#sHelp .lead{font-size:14.5px;line-height:1.45;margin:0;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+#sHelp .row{margin-top:18px}
+#sHelp #credits{font-size:11px;margin-top:22px}
+#sHelp .ver{margin-top:10px;text-align:center}
+/* 4. Llibre: per descobrir, en buit */
+#sBook .alb div.lcd.back,#sBook .alb div.lcd.back.r-leg,#sBook .alb div.lcd.back.r-risc{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 18%,transparent)!important;color:var(--mute)!important}
+#sBook .alb div.lcd.back::before{border-color:transparent!important}
+#sBook .alb div.lcd.back .sg,#sBook .alb div.lcd.back .r,#sBook .alb div.lcd.back.r-leg .r,#sBook .alb div.lcd.back.r-risc .r{color:var(--mute)!important;opacity:.55}
+/* 5. Taller: fitxes de la forja a 40 px */
+#sShop #bag{grid-template-columns:repeat(auto-fill,40px);justify-content:center;gap:8px}
+#sShop #bag .t{width:40px;font-size:18px}
+#sShop #bag .t.big{font-size:15px}
+#sShop .ops[hidden]{display:none}
+
+/* ANUR Plus v2 (Steve) */
+.plx{display:inline-block;font:700 9.5px/1 Roboto,sans-serif;letter-spacing:.14em;color:var(--fx);box-shadow:inset 0 0 0 1.3px var(--fx);border-radius:5px;padding:3px 5px 2px;vertical-align:2px;margin-left:6px}
+.plx[hidden]{display:none}
+#sPlus .big1{font:700 27px/1.18 Roboto,system-ui,sans-serif;letter-spacing:-.01em;margin:16px 0 6px}
+#sPlus .lead{margin:0 0 4px;color:var(--ink2)}
+#sPlus .games{font:600 11px Roboto,sans-serif;letter-spacing:.16em;color:var(--mute);margin:0 0 18px}
+#sPlus .ben{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+#sPlus .ben svg{grid-row:span 2;width:26px;height:26px;fill:none;stroke:var(--fx);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+#sPlus .ben b{font-size:16px}
+#sPlus .ben span{font-size:13.5px;color:var(--mute);line-height:1.4}
+#sPlus .pfree{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+#sPlus .pfree b{color:var(--ink)}
+#sPlus .price{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:stretch;margin:18px 0 0}
+#sPlus .pc{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;height:auto;border-radius:14px;padding:11px 10px;text-align:left;box-shadow:inset 0 0 0 1.5px var(--line);background:none;color:var(--ink);font:inherit}
+#sPlus .pc.on{box-shadow:inset 0 0 0 2px var(--fx)}
+#sPlus .pc .cap{display:block}
+#sPlus .pc b{display:block;font:800 20px/1.2 Fraunces,Georgia,serif;white-space:nowrap;margin:4px 0 0}
+#sPlus .pc small{font-size:11.5px;white-space:nowrap;color:var(--mute)}
+#sPlus .cta{display:block;width:100%;height:56px;margin:16px 0 0;border-radius:15px;font:700 17px Roboto,sans-serif}
+#sPlus .no{display:block;margin:12px auto 0;background:none;border:0;box-shadow:none;min-height:0;height:auto;color:var(--mute);font:500 15px Roboto,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#sPlus .fine{font-size:11px;color:var(--mute);text-align:center;margin:14px 0 0;line-height:1.5}
+#sPlus #plProto{margin-top:4px}
+#sPlus .lnk{display:inline;background:none;border:0;box-shadow:none;padding:0;min-height:0;height:auto;font:inherit;color:inherit;text-decoration:underline}
+.plsheet{--slab:light-dark(#ebe7e0,#232120);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);position:fixed;inset:0;z-index:40;display:grid;align-items:end;justify-items:center;background:color-mix(in srgb,#000 55%,transparent)}
+.plsheet[hidden]{display:none}
+.plsheet .tbox{width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));background:var(--slab);color:var(--ink);box-shadow:0 -18px 40px -10px rgba(0,0,0,.5)}
+.plsheet .grip{width:40px;height:5px;border-radius:3px;margin:0 auto 14px;background:var(--groove);box-shadow:0 1px 0 var(--glip)}
+.plsheet .cap{display:block}
+.plsheet h3{font:700 23px/1.2 Roboto,sans-serif;margin:6px 0 10px}
+.plsheet .used{display:flex;gap:8px;margin:0 0 12px}
+.plsheet .used i{width:34px;height:40px;border-radius:7px;background:var(--rec);box-shadow:inset 0 2px 3px var(--rsh),0 1px 0 var(--lip);display:grid;place-items:center;font:800 15px Fraunces,Georgia,serif;font-style:normal;color:var(--mute)}
+.plsheet p{margin:0 0 4px;font-size:15px;color:var(--ink2)}
+.plsheet p b{color:var(--ink)}
+.plsheet .cta{display:block;width:100%;height:56px;margin:16px 0 0;border-radius:15px;font:700 17px Roboto,sans-serif}
+.plsheet .alt{display:flex;align-items:center;justify-content:space-between;width:100%;height:auto;min-height:0;margin:10px 0 0;padding:14px 16px;border-radius:14px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font:600 15px Roboto,sans-serif;text-align:left}
+.plsheet .alt small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.plsheet .alt svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plcount{display:flex;justify-content:space-between;font-size:12.5px;color:#a39d95;margin:8px 2px 0}
+.plcount b{color:#ece7e0}
+.season{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;margin-top:8px;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);text-align:left;background:none;font:inherit;width:100%;height:auto;min-height:0}
+.season .md{width:40px;height:40px;border-radius:50%;background:var(--rec);box-shadow:inset 0 2px 3px var(--rsh);display:grid;place-items:center;font:800 18px Fraunces,Georgia,serif;color:var(--fx)}
+.season .cap{display:block}
+.season b{display:block;font-size:15px}
+.season small{display:block;font-size:12.5px;color:var(--mute)}
+.season .lk{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;min-height:0;margin:14px 0 0;border-radius:15px;background:none;box-shadow:inset 0 0 0 1.8px var(--fx);color:var(--fx);font:700 16px Roboto,sans-serif}
+.inf[hidden]{display:none}
+.inf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.inf .plx{margin-left:2px;vertical-align:0}
+:root[data-theme=dark] #sPlus .cta,:root[data-theme=dark] .plsheet .cta{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sPlus .cta,:root:not([data-theme=light]) .plsheet .cta{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}}
+
+/* comptador de forges: text */
+#sShop .fl b{font-weight:800;color:var(--fx)}
+#sShop .fl.done{opacity:.7}
+
+/* Plus: el passi d'un dia, només des del full de les 3 lliures */
+#sPlus .price.two{grid-template-columns:1fr 1fr}
+#sPlus .pc[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -783,7 +877,7 @@ body:not(:has(#sStart.on)) #credits{display:none}
   <button class="main" id="dailyBtn"><div><span class="k" id="dDate"></span><b>Partida del dia</b></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
   <div class="dhint"><span>Igual per a tothom: Clàssica Σ1</span><span id="dStreak"></span></div>
   <div class="free">
-    <h2>Partida lliure<em id="bagsOpen"></em></h2>
+    <h2>Partida lliure<em id="bagsOpen"></em><span class="plx" id="plTag" hidden>PLUS</span></h2>
     <div id="bags"></div>
     <div class="pick">
       <div class="nm" id="selName"></div>
@@ -792,18 +886,18 @@ body:not(:has(#sStart.on)) #credits{display:none}
       <p id="lvlDesc"></p>
     </div>
     <button id="freeBtn">Juga la partida lliure</button>
+    <div class="plcount" id="plCount"></div>
   </div>
   <div class="doors">
     <button id="bookBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Llibre</button>
     <button id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17v.3"/></svg>Com es juga</button>
   </div>
-  <div class="patsb"><span class="cap">Els 6 patrons</span><div id="patList"></div></div>
-  <p class="ver">prototip v0.11</p>
+  <button class="season" id="seasonBtn"></button>
 </section>
 
 <section class="screen" id="sPlay">
   <div class="tram">
-    <div class="l"><span class="cap">Tram <b id="vTram" style="color:var(--ink)">1</b> de 6</span><span class="ticks" id="vTicks" aria-hidden="true"></span></div>
+    <div class="l"><span class="cap">Tram <b id="vTram" style="color:var(--ink)">1</b> <span id="vOf">de 6</span></span><span class="ticks" id="vTicks" aria-hidden="true"></span></div>
     <div class="sigc" title="Σ"><span class="coin">Σ</span><b id="vSig" class="num">0</b></div>
   </div>
   <div class="score">
@@ -854,6 +948,20 @@ body:not(:has(#sStart.on)) #credits{display:none}
   <button class="main" id="nextBtn">Següent tram</button>
 </section>
 
+<section class="screen" id="sPlus">
+  <p class="big1">Juga tant com vulguis.</p>
+  <p class="lead">Una sola subscripció per a tots els jocs d'Anur.</p>
+  <p class="games">FIBONACCI · MAHJONG · SIGMA</p>
+  <div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.2 11H6.2z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><b>Partides lliures il·limitades</b><span>Ara en tens 3 cada dia.</span></div>
+  <div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5c-2-2-5.5-.8-5.5 3.5s3.5 5.5 5.5 3.5L15.5 8.5c2-2 5.5-.8 5.5 3.5s-3.5 5.5-5.5 3.5z"/></svg><b>Mode infinit</b><span>Quan superes el tram 6, continues fins on arribis.</span></div>
+  <div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Temporades de teoremes</b><span>10 teoremes nous cada temporada: Grècia, Renaixement, Segle XX…</span></div>
+  <div class="pfree"><b>Sempre gratis:</b> la partida del dia, 3 partides lliures cada dia i les lligues. Dins del joc no es compra res: ni bosses ni Σ. I sense anuncis.</div>
+  <div class="price" id="plPrice"><button class="pc on" data-plan="any" aria-pressed="true"><span class="cap">Anual</span><b>29,99 €</b><small>l'any · 2,50 €/mes</small></button><button class="pc" data-plan="mes" aria-pressed="false"><span class="cap">Mensual</span><b>3,99 €</b><small>al mes</small></button><button class="pc" data-plan="dia" aria-pressed="false" id="plDay"><span class="cap">Un dia</span><b>0,99 €</b><small>24 hores</small></button></div>
+  <button class="main cta" id="plBuy">Fes-te Plus</button><button class="no" id="plNo">Ara no</button>
+  <p class="fine">L'anual i la mensual es renoven soles; les pots cancel·lar quan vulguis des de la botiga d'aplicacions.<span id="plDayTxt"> El dia no es renova: són 24 hores de Plus.</span> · <button class="lnk" id="plRestore">Restaura la compra</button></p>
+  <p class="fine" id="plProto">Prototip: la compra és simulada.</p>
+</section>
+
 <section class="screen" id="sEnd">
   <span class="ctx cap" id="endCtx"></span>
   <p id="endTitle"></p>
@@ -870,6 +978,7 @@ body:not(:has(#sStart.on)) #credits{display:none}
     <pre id="endShare"></pre>
     <div class="ft"><span id="copyMsg"></span><button id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>Copia</button></div>
   </div>
+  <button class="inf" id="infBtn" hidden></button>
   <button class="main" id="againBtn">Torna a jugar</button>
   <div class="allh"><span class="cap">Totes les jugades</span><div id="endHist"></div></div>
 </section>
@@ -882,7 +991,7 @@ body:not(:has(#sStart.on)) #credits{display:none}
 
 <section class="screen" id="sHelp">
   <p class="big1">Patrons</p>
-  <div class="pats" id="patList2"></div>
+  <div class="patsb"><span class="cap">Els 6 patrons</span><div id="patList"></div></div>
   <p class="lead">Cada fitxa per sobre del mínim suma +1 al multiplicador.</p>
   <p class="lead"><b>Combo:</b> si una jugada compleix dos patrons alhora, els multiplicadors es multipliquen. Per exemple, 1 3 5 7 9 és Progressió (×6) i Senars (×2): ×12. Els combos no s'expliquen: es descobreixen.</p>
   <p class="lead"><b>Teoremes de patró:</b> +2 en comprar-los, i cada cop que jugues el seu patró guanyen +1 i la seva potència es multiplica per 1,25.</p>
@@ -890,12 +999,13 @@ body:not(:has(#sStart.on)) #credits{display:none}
   <p class="lead"><b>Σ:</b> en superar un tram guanyes 3 Σ, 1 més per cada jugada que no has fet i 1 d'interès per cada 5 Σ que guardes (3 com a màxim). Amb Σ remenes teoremes, compres llegendaris o forges més.</p>
   <p class="lead"><b>Paradoxa:</b> el tram 3 i el tram 6 tenen una regla que et canvia el pla. La veus al taller abans d'entrar-hi.</p>
   <div class="row"><button class="main" id="helpBack">Tornar</button></div>
+  <p id="credits"><b>Crèdits.</b> Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p>
+  <p class="ver">prototip v0.11</p>
 </section>
 
-<p class="note">Prototip v0.11: direcció d’art «pedra, tinta i foc» de l’Steve (v2), cartes de teorema úniques, bosses de tela i fitxes de color (la pedra fa el color). Retrats a buril: els que ja ha dibuixat l’Steve; la resta, emblema. 30 teoremes, combos, Σ, trams Paradoxa, 8 bosses, 8 nivells i el Llibre. Les xifres d'equilibri són provisionals.</p>
-<p id="credits"><b>Crèdits.</b> Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p>
 <div class="foot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000"/><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#F7F7F7"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#F7F7F7"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#F7F7F7"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#F7F7F7"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#CFCFCF"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#CFCFCF"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#CFCFCF"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#CFCFCF"/></svg></div>
 </main>
+<div class="plsheet" id="plSheet" hidden><div class="tbox" role="dialog" aria-modal="true" aria-labelledby="plH"><div class="grip"></div><span class="cap">Partides lliures</span><h3 id="plH">Avui ja has jugat les 3.</h3><div class="used" aria-hidden="true"><i>✓</i><i>✓</i><i>✓</i></div><p>Demà en tens 3 més: d'aquí a <b id="plLeft"></b>.</p><button class="main cta" id="plMain"></button><button class="alt" id="plAlt"><span>Anur Plus<small>Des de 0,99 €: il·limitades, mode infinit i temporades</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
 <svg id="spr" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orla" viewBox="0 0 600 600"><g fill="none" stroke="currentColor"><path stroke-width="1.3" d="M578 300l2 4 2 3 2 4 1 4 1 4 1 4-1 3 0 4-2 4-2 3-2 4-3 3-3 3-3 3-3 3-2 3-3 4-2 3-2 3-1 3 0 4-1 3 1 4 0 4 1 4 1 4 1 4 1 5 1 4 0 4 0 4-1 4-1 3-1 4-3 3-2 3-4 2-3 3-4 2-4 2-4 2-3 2-4 2-3 2-3 2-3 2-2 3-1 3-2 4-1 4 0 3-1 5 0 4-1 4 0 5-1 4-2 4-1 3-2 4-3 2-2 3-4 2-3 1-4 2-4 1-5 0-4 1-4 0-5 1-3 0-4 1-4 2-3 1-3 2-2 3-2 3-2 3-2 4-2 3-2 4-2 4-2 4-3 3-2 4-3 2-3 3-4 1-3 1-4 1-4 0-4 0-4-1-5-1-4-1-4-1-4-1-4 0-4-1-3 1-4 0-3 1-3 2-3 2-4 3-3 2-3 3-3 3-3 3-3 3-4 2-3 2-4 2-4 0-3 1-4-1-4-1-4-1-4-2-3-2-4-2-4-3-3-2-4-2-3-2-4-1-3-1-3-1-4 0-4 1-3 1-4 1-4 2-4 2-4 1-4 2-4 1-4 1-4 1-4 0-3-1-4-1-3-2-4-3-3-2-2-4-3-3-3-3-2-4-3-3-2-3-3-3-3-2-3-2-3-2-4-1-3 0-4 0-4 0-4 0-5 0-4 1-4 0-5-1-4 0-3-1-4-2-3-2-3-3-2-3-2-3-2-4-2-4-1-4-1-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-1-4-1-4-2-4-2-3-2-3-2-3-3-2-3-2-4-1-3 0-4-1-5 0-4 1-4 0-5 0-4 0-4 0-4 0-3-1-4-2-3-2-3-2-3-3-3-3-2-3-3-4-2-3-3-3-3-4-2-2-3-3-4-2-3-1-4-1-3 0-4 1-4 1-4 1-4 2-4 1-4 2-4 2-4 1-4 1-3 1-4 0-4-1-3-1-3-1-4-2-3-2-4-2-3-2-4-3-4-2-3-2-4-1-4-1-4-1-4 1-3 0-4 2-4 2-3 2-4 3-3 3-3 3-3 3-3 2-3 3-4 2-3 2-3 1-3 0-4 1-3-1-4 0-4-1-4-1-4-1-4-1-5-1-4 0-4 0-4 1-4 1-3 1-4 3-3 2-3 4-2 3-3 4-2 4-2 4-2 3-2 4-2 3-2 3-2 3-2 2-3 1-3 2-4 1-4 0-3 1-5 0-4 1-4 0-5 1-4 2-4 1-3 2-4 3-2 2-3 4-2 3-1 4-2 4-1 5 0 4-1 4 0 5-1 3 0 4-1 4-2 3-1 3-2 2-3 2-3 2-3 2-4 2-3 2-4 2-4 2-4 3-3 2-4 3-2 3-3 4-1 3-1 4-1 4 0 4 0 4 1 5 1 4 1 4 1 4 1 4 0 4 1 3-1 4 0 3-1 3-2 3-2 4-3 3-2 3-3 3-3 3-3 3-3 4-2 3-2 4-2 4 0 3-1 4 1 4 1 4 1 4 2 3 2 4 2 4 3 3 2 4 2 3 2 4 1 3 1 3 1 4 0 4-1 3-1 4-1 4-2 4-2 4-1 4-2 4-1 4-1 4-1 4 0 3 1 4 1 3 2 4 3 3 2 2 4 3 3 3 3 2 4 3 3 2 3 3 3 3 2 3 2 3 2 4 1 3 0 4 0 4 0 4 0 5 0 4-1 4 0 5 1 4 0 3 1 4 2 3 2 3 3 2 3 2 3 2 4 2 4 1 4 1 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 1 4 1 4 2 4 2 3 2 3 2 3 3 2 3 2 4 1 3 0 4 1 5 0 4-1 4 0 5 0 4 0 4 0 4 0 3 1 4 2 3 2 3 2 3 3 3 3 2 3 3 4 2 3 3 3 3 4 2 2 3 3 4 2 3 1 4 1 3 0 4-1 4-1 4-1 4-2 4-1 4-2 4-2 4-1 4-1 3-1 4 0 4 1 3 1 3 1 4 2 3 2 4 2 3 3 4M586 300l1 4 1 4-1 3-1 4-1 4-2 3-2 4-3 3-3 4-2 3-3 3-3 3-2 4-2 3-1 3 0 4-1 3 1 4 0 4 1 4 1 4 2 4 1 4 1 4 1 4 0 4 0 4-1 4-1 4-2 3-2 3-3 3-3 3-3 2-4 2-4 2-3 3-4 2-3 2-3 2-3 3-2 3-2 3-1 3-1 4-1 4 0 4 0 4 0 4-1 5 0 4-1 4-1 4-2 3-2 4-2 2-3 3-4 2-3 2-4 1-4 1-5 1-4 0-4 1-4 1-4 1-3 1-4 2-3 2-2 2-2 3-2 3-2 4-2 4-2 4-1 4-2 4-2 3-2 4-3 3-3 3-3 2-3 1-4 2-4 0-4 0-4 0-4-1-5 0-4-1-4-1-4 0-4-1-4 1-3 0-3 1-4 2-3 2-3 2-2 3-3 3-3 3-3 3-3 3-4 3-3 3-3 2-4 1-4 1-3 0-4-1-4 0-4-2-4-2-4-2-4-2-3-2-4-2-3-2-4-1-4-1-3-1-4 0-3 1-4 1-3 1-4 2-4 2-4 2-4 2-4 1-3 2-4 1-4 0-4 0-4-1-3-1-4-2-3-2-3-3-3-3-3-3-3-4-2-3-3-3-3-3-3-2-3-2-3-2-3-1-4 0-4 0-4 0-4 0-4 1-4 0-5 1-4 0-4 0-4-1-4-1-3-2-3-2-3-2-3-4-2-3-2-4-1-4-2-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-1-4-1-4-1-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-4-1-3 0-5-1-4 0-4 0-4 0-5 0-4 0-4-1-4-1-3-1-3-2-3-2-3-3-3-3-2-3-3-4-2-3-2-4-3-3-2-3-3-3-3-3-3-1-4-2-3 0-4 0-4 0-4 1-4 1-4 2-4 1-4 2-4 1-4 1-4 1-4 0-3-1-4 0-3-2-3-1-4-3-3-2-4-3-3-2-3-3-4-2-4-2-3-1-4-1-4-1-4 1-3 1-4 1-4 2-3 2-4 3-3 3-4 2-3 3-3 3-3 2-4 2-3 1-3 0-4 1-3-1-4 0-4-1-4-1-4-2-4-1-4-1-4-1-4 0-4 0-4 1-4 1-4 2-3 2-3 3-3 3-3 3-2 4-2 4-2 3-3 4-2 3-2 3-2 3-3 2-3 2-3 1-3 1-4 1-4 0-4 0-4 0-4 1-5 0-4 1-4 1-4 2-3 2-4 2-2 3-3 4-2 3-2 4-1 4-1 5-1 4 0 4-1 4-1 4-1 3-1 4-2 3-2 2-2 2-3 2-3 2-4 2-4 2-4 1-4 2-4 2-3 2-4 3-3 3-3 3-2 3-1 4-2 4 0 4 0 4 0 4 1 5 0 4 1 4 1 4 0 4 1 4-1 3 0 3-1 4-2 3-2 3-2 2-3 3-3 3-3 3-3 3-3 4-3 3-3 3-2 4-1 4-1 3 0 4 1 4 0 4 2 4 2 4 2 4 2 3 2 4 2 3 2 4 1 4 1 3 1 4 0 3-1 4-1 3-1 4-2 4-2 4-2 4-2 4-1 3-2 4-1 4 0 4 0 4 1 3 1 4 2 3 2 3 3 3 3 3 3 3 4 2 3 3 3 3 3 3 2 3 2 3 2 3 1 4 0 4 0 4 0 4 0 4-1 4 0 5-1 4 0 4 0 4 1 4 1 3 2 3 2 3 2 3 4 2 3 2 4 1 4 2 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 1 4 1 4 1 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 4 1 3 0 5 1 4 0 4 0 4 0 5 0 4 0 4 1 4 1 3 1 3 2 3 2 3 3 3 3 2 3 3 4 2 3 2 4 3 3 2 3 3 3 3 3 3 1 4 2 3 0 4 0 4 0 4-1 4-1 4-2 4-1 4-2 4-1 4-1 4-1 4 0 3 1 4 0 3 2 3 1 4 3 3 2 4 3 3 2 3 3 4 2 4 2 3 1 4M586 300l-1 4-2 3-2 4-3 4-2 3-3 3-2 4-3 3-1 4-2 3 0 3-1 4 0 3 1 4 1 4 1 4 2 4 1 4 2 4 1 4 1 4 0 4 0 4 0 4-2 3-1 4-3 3-3 3-3 3-3 2-4 3-3 2-4 2-3 3-3 2-3 3-2 3-2 3-1 3-1 3-1 4 0 4 0 4 0 5 0 4 0 4-1 4 0 5-1 3-2 4-2 3-3 3-3 2-3 2-4 2-4 1-4 2-4 1-4 1-4 1-4 1-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-2 4-1 4-2 4-1 4-2 4-2 3-3 4-3 2-3 2-3 2-4 1-4 1-4 0-4 0-5-1-4 0-4-1-4 0-4 0-4 0-4 0-3 1-3 2-3 2-3 2-3 3-3 3-2 3-3 4-3 3-3 3-3 3-3 2-4 2-3 1-4 1-4 0-4 0-4-1-3-2-4-1-4-2-4-2-4-2-4-2-3-1-4-1-3-1-4 0-3 1-4 1-4 1-3 2-4 2-3 2-4 2-4 2-4 2-4 2-4 0-4 1-3 0-4-1-4-1-3-2-3-3-4-3-3-3-3-3-3-3-3-3-2-3-3-2-3-2-4-2-3-1-3 0-4-1-4 1-4 0-4 1-4 1-5 0-4 1-4 0-4 0-4 0-4-2-3-1-3-2-3-3-3-3-2-4-2-3-2-4-1-4-2-4-2-4-2-4-2-3-2-3-2-2-3-2-4-2-3-1-4-1-4-1-4-1-4 0-5-1-4-1-4-1-3-2-4-2-3-3-2-2-2-4-2-3-1-4-1-4 0-4-1-5 0-4 0-4 0-4-1-4-1-4-1-3-2-3-2-3-3-3-3-2-3-2-4-2-3-3-4-2-4-2-3-2-3-3-3-3-2-3-2-3-1-4-1-4 0-4 0-4 1-4 1-4 1-4 2-4 1-4 1-4 0-4 1-4-1-3 0-4-1-3-2-3-2-4-3-3-3-3-2-3-3-4-3-3-2-4-2-3-1-4-1-4-1-3 1-4 1-4 1-4 2-3 2-4 3-4 2-3 3-3 2-4 3-3 1-4 2-3 0-3 1-4 0-3-1-4-1-4-1-4-2-4-1-4-2-4-1-4-1-4 0-4 0-4 0-4 2-3 1-4 3-3 3-3 3-3 3-2 4-3 3-2 4-2 3-3 3-2 3-3 2-3 2-3 1-3 1-3 1-4 0-4 0-4 0-5 0-4 0-4 1-4 0-5 1-3 2-4 2-3 3-3 3-2 3-2 4-2 4-1 4-2 4-1 4-1 4-1 4-1 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 2-4 1-4 2-4 1-4 2-4 2-3 3-4 3-2 3-2 3-2 4-1 4-1 4 0 4 0 5 1 4 0 4 1 4 0 4 0 4 0 4 0 3-1 3-2 3-2 3-2 3-3 3-3 2-3 3-4 3-3 3-3 3-3 3-2 4-2 3-1 4-1 4 0 4 0 4 1 3 2 4 1 4 2 4 2 4 2 4 2 3 1 4 1 3 1 4 0 3-1 4-1 4-1 3-2 4-2 3-2 4-2 4-2 4-2 4-2 4 0 4-1 3 0 4 1 4 1 3 2 3 3 4 3 3 3 3 3 3 3 3 3 2 3 3 2 3 2 4 2 3 1 3 0 4 1 4-1 4 0 4-1 4-1 5 0 4-1 4 0 4 0 4 0 4 2 3 1 3 2 3 3 3 3 2 4 2 3 2 4 1 4 2 4 2 4 2 4 2 3 2 3 2 2 3 2 4 2 3 1 4 1 4 1 4 1 4 0 5 1 4 1 4 1 3 2 4 2 3 3 2 2 2 4 2 3 1 4 1 4 0 4 1 5 0 4 0 4 0 4 1 4 1 4 1 3 2 3 2 3 3 3 3 2 3 2 4 2 3 3 4 2 4 2 3 2 3 3 3 3 2 3 2 3 1 4 1 4 0 4 0 4-1 4-1 4-1 4-2 4-1 4-1 4 0 4-1 4 1 3 0 4 1 3 2 3 2 4 3 3 3 3 2 3 3 4 3 3 2 4 2 3 1 4 1 4 1 3-1 4-1 4M578 300l-3 4-2 3-2 4-2 3-1 4-1 3-1 3 0 4 1 4 1 3 1 4 2 4 2 4 1 4 2 4 1 4 1 4 1 4 0 4-1 3-1 4-2 3-3 4-2 3-4 2-3 3-3 3-4 2-3 3-3 2-3 3-2 3-2 3-2 3-1 4 0 3 0 4 0 4 0 4 0 5 1 4 0 4-1 5 0 4-1 3-2 4-2 3-3 3-3 2-3 2-4 2-4 2-4 1-4 1-4 1-4 2-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-2 4-1 4-1 4-1 4-2 4-2 4-2 3-2 3-3 3-3 2-4 2-3 1-4 0-5 1-4 0-4-1-5 0-4 0-4 0-4 0-3 0-4 1-3 2-3 2-3 2-3 3-2 3-3 3-2 4-3 3-3 3-2 4-3 2-4 3-3 2-4 1-3 1-4 0-4-1-4-1-4-1-4-2-4-1-4-2-4-2-4-1-3-1-4-1-4 0-3 1-3 1-4 1-3 2-4 2-3 2-4 3-4 2-3 2-4 2-4 1-4 1-4 1-3-1-4 0-4-2-3-2-4-2-3-3-3-3-3-3-3-3-3-2-4-3-3-2-3-2-3-1-4 0-3-1-4 1-4 0-4 1-4 1-4 1-5 1-4 1-4 0-4 0-4-1-3-1-4-1-3-3-3-2-2-4-3-3-2-4-2-4-2-4-2-3-2-4-2-3-2-3-2-3-3-2-3-1-4-2-4-1-3 0-5-1-4 0-4-1-5 0-4-1-4-2-3-1-4-2-2-3-3-2-2-4-1-3-2-4-1-4 0-5-1-4 0-4-1-5 0-3-1-4-2-4-1-3-2-3-3-2-3-2-3-2-4-2-3-2-4-2-4-2-4-2-3-3-4-2-2-3-3-3-1-4-1-3-1-4 0-4 0-4 1-4 1-5 1-4 1-4 1-4 0-4 1-4-1-3 0-4-1-3-2-3-2-3-3-4-2-3-3-3-3-3-3-3-3-3-2-4-2-3-2-4 0-4-1-3 1-4 1-4 1-4 2-4 2-3 2-4 3-4 2-3 2-4 2-3 1-4 1-3 1-3 0-4-1-4-1-3-1-4-2-4-2-4-1-4-2-4-1-4-1-4-1-4 0-4 1-3 1-4 2-3 3-4 2-3 4-2 3-3 3-3 4-2 3-3 3-2 3-3 2-3 2-3 2-3 1-4 0-3 0-4 0-4 0-4 0-5-1-4 0-4 1-5 0-4 1-3 2-4 2-3 3-3 3-2 3-2 4-2 4-2 4-1 4-1 4-1 4-2 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 2-4 1-4 1-4 1-4 2-4 2-4 2-3 2-3 3-3 3-2 4-2 3-1 4 0 5-1 4 0 4 1 5 0 4 0 4 0 4 0 3 0 4-1 3-2 3-2 3-2 3-3 2-3 3-3 2-4 3-3 3-3 2-4 3-2 4-3 3-2 4-1 3-1 4 0 4 1 4 1 4 1 4 2 4 1 4 2 4 2 4 1 3 1 4 1 4 0 3-1 3-1 4-1 3-2 4-2 3-2 4-2 4-3 3-2 4-2 4-1 4-1 4-1 3 1 4 0 4 2 3 2 4 2 3 3 3 3 3 3 3 3 3 2 4 3 3 2 3 2 3 1 4 0 3 1 4-1 4 0 4-1 4-1 4-1 5-1 4-1 4 0 4 0 4 1 3 1 4 1 3 3 3 2 2 4 3 3 2 4 2 4 2 4 2 3 2 4 2 3 2 3 2 3 3 2 3 1 4 2 4 1 3 0 5 1 4 0 4 1 5 0 4 1 4 2 3 1 4 2 2 3 3 2 2 4 1 3 2 4 1 4 0 5 1 4 0 4 1 5 0 3 1 4 2 4 1 3 2 3 3 2 3 2 3 2 4 2 3 2 4 2 4 2 4 2 3 3 4 2 2 3 3 3 1 4 1 3 1 4 0 4 0 4-1 4-1 5-1 4-1 4-1 4 0 4-1 4 1 3 0 4 1 3 2 3 2 3 3 4 2 3 3 3 3 3 3 3 3 3 2 4 2 3 2 4 0 4 1 3-1 4-1 4-1 4-2 4-2 3-2 4M569 300l-1 4-1 3 0 4 1 3 1 4 1 3 2 4 2 4 2 4 2 4 1 4 2 3 1 4 0 4 0 4-1 4-1 3-2 4-2 3-3 3-3 3-3 3-4 3-3 2-3 3-3 3-2 3-2 3-2 3-1 3 0 4 0 4 0 4 0 4 1 4 0 4 1 5 0 4 0 4-1 4-1 4-2 3-2 3-2 3-4 3-3 2-4 2-4 1-4 2-4 1-4 2-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-1 4-1 4-1 4-1 4-2 4-1 4-2 4-2 3-2 3-3 3-3 2-4 2-3 1-5 0-4 1-4 0-4 0-5 0-4 0-4 0-4 1-3 1-3 1-3 2-3 2-3 3-2 3-3 3-2 4-2 3-3 4-2 3-3 3-3 3-3 3-4 1-3 2-4 0-4 0-4 0-4-1-4-1-4-2-4-1-4-2-4-1-4-1-4-1-3 0-4 1-3 0-3 2-4 1-3 3-4 2-3 3-3 2-4 3-4 2-3 2-4 1-4 1-4 1-3-1-4-1-4-1-3-2-4-2-3-3-4-3-3-2-3-3-3-3-4-2-3-2-3-1-4 0-3-1-4 1-4 0-4 1-4 1-4 2-4 1-4 1-4 1-4 0-4 0-4-1-4-1-3-2-3-2-3-3-3-3-2-3-2-4-2-4-3-3-2-4-2-3-2-3-3-3-3-2-3-2-3-1-4-1-4-1-4 0-4 0-4 0-5-1-4 0-4-1-4-1-3-2-4-2-2-2-3-3-2-4-2-3-1-4-1-4-1-5 0-4-1-4-1-4-1-4-1-3-2-4-2-3-2-2-3-2-3-2-4-2-4-2-4-2-4-1-4-2-3-2-4-2-3-3-3-3-2-3-1-3-2-4 0-4 0-4 0-4 1-4 0-5 1-4 1-4 0-4 1-4-1-4 0-3-1-3-2-4-2-3-2-3-3-2-3-3-3-3-3-3-3-3-3-4-3-3-2-3-1-4-1-4 0-3 1-4 0-4 2-4 2-4 2-4 2-4 2-3 2-4 2-3 1-4 1-4 1-3 0-4-1-3-1-4-1-3-2-4-2-4-2-4-2-4-1-4-2-3-1-4 0-4 0-4 1-4 1-3 2-4 2-3 3-3 3-3 3-3 4-3 3-2 3-3 3-3 2-3 2-3 2-3 1-3 0-4 0-4 0-4 0-4-1-4 0-4-1-5 0-4 0-4 1-4 1-4 2-3 2-3 2-3 4-3 3-2 4-2 4-1 4-2 4-1 4-2 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 1-4 1-4 1-4 1-4 2-4 1-4 2-4 2-3 2-3 3-3 3-2 4-2 3-1 5 0 4-1 4 0 4 0 5 0 4 0 4 0 4-1 3-1 3-1 3-2 3-2 3-3 2-3 3-3 2-4 2-3 3-4 2-3 3-3 3-3 3-3 4-1 3-2 4 0 4 0 4 0 4 1 4 1 4 2 4 1 4 2 4 1 4 1 4 1 3 0 4-1 3 0 3-2 4-1 3-3 4-2 3-3 3-2 4-3 4-2 3-2 4-1 4-1 4-1 3 1 4 1 4 1 3 2 4 2 3 3 4 3 3 2 3 3 3 3 4 2 3 2 3 1 4 0 3 1 4-1 4 0 4-1 4-1 4-2 4-1 4-1 4-1 4 0 4 0 4 1 4 1 3 2 3 2 3 3 3 3 2 3 2 4 2 4 3 3 2 4 2 3 2 3 3 3 3 2 3 2 3 1 4 1 4 1 4 0 4 0 4 0 5 1 4 0 4 1 4 1 3 2 4 2 2 2 3 3 2 4 2 3 1 4 1 4 1 5 0 4 1 4 1 4 1 4 1 3 2 4 2 3 2 2 3 2 3 2 4 2 4 2 4 2 4 1 4 2 3 2 4 2 3 3 3 3 2 3 1 3 2 4 0 4 0 4 0 4-1 4 0 5-1 4-1 4 0 4-1 4 1 4 0 3 1 3 2 4 2 3 2 3 3 2 3 3 3 3 3 3 3 3 3 4 3 3 2 3 1 4 1 4 0 3-1 4 0 4-2 4-2 4-2 4-2 4-2 3-2 4-2 3-1 4M569 300l1 4 2 3 2 4 2 3 2 4 2 4 2 4 2 4 0 4 1 4 0 3-1 4-1 4-2 3-3 3-3 4-3 3-3 3-3 3-3 3-3 2-2 3-2 3-2 4-1 3 0 3-1 4 1 4 0 4 1 4 1 4 0 5 1 4 0 4 0 4 0 4-2 4-1 3-2 3-3 3-3 3-4 2-3 2-4 2-4 1-4 2-4 2-4 2-3 2-3 2-2 2-2 3-2 4-1 3-1 4-1 4-1 4 0 4-1 5-1 4-1 4-2 3-2 4-3 3-2 2-4 2-3 2-4 1-4 1-4 0-5 1-4 0-4 0-4 0-4 1-4 1-3 1-3 2-3 2-3 3-2 3-2 3-2 4-3 3-2 4-2 4-2 3-3 3-3 3-3 2-3 2-4 1-4 1-4 0-4 0-4-1-4-1-4-1-4-2-4-1-4-1-4 0-4-1-3 1-4 0-3 1-3 2-4 2-3 3-3 3-3 2-4 3-3 3-4 2-3 2-4 1-4 1-3 1-4-1-4-1-4-1-3-2-4-2-4-3-3-2-3-3-4-2-3-3-4-1-3-2-3 0-4-1-3 0-4 1-4 1-4 1-4 2-4 1-4 2-4 1-4 1-4 0-4 0-4 0-3-2-4-1-3-3-3-3-3-3-2-3-3-4-2-3-2-4-3-3-2-3-3-3-3-2-3-2-3-1-3-1-4-1-4 0-4 0-5 0-4 0-4 0-4-1-5 0-3-1-4-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-1-4-1-4-1-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-2-4-1-4-2-3-2-4-3-2-3-2-3-2-3-1-4-1-4 0-4 0-4 1-5 0-4 1-4 0-4 0-4 0-4 0-4-1-3-2-3-2-3-2-3-3-3-3-3-3-2-4-3-3-3-3-3-3-3-2-3-2-4-1-3-1-4 0-4 0-4 1-4 2-3 1-4 2-4 2-4 2-4 2-4 1-3 1-4 1-3 0-4-1-3-1-4-1-4-2-3-2-4-2-3-2-4-2-4-2-4-2-4 0-4-1-4 0-3 1-4 1-4 2-3 3-3 3-4 3-3 3-3 3-3 3-3 3-2 2-3 2-3 2-4 1-3 0-3 1-4-1-4 0-4-1-4-1-4 0-5-1-4 0-4 0-4 0-4 2-4 1-3 2-3 3-3 3-3 4-2 3-2 4-2 4-1 4-2 4-2 4-2 3-2 3-2 2-2 2-3 2-4 1-3 1-4 1-4 1-4 0-4 1-5 1-4 1-4 2-3 2-4 3-3 2-2 4-2 3-2 4-1 4-1 4 0 5-1 4 0 4 0 4 0 4-1 4-1 3-1 3-2 3-2 3-3 2-3 2-3 2-4 3-3 2-4 2-4 2-3 3-3 3-3 3-2 3-2 4-1 4-1 4 0 4 0 4 1 4 1 4 1 4 2 4 1 4 1 4 0 4 1 3-1 4 0 3-1 3-2 4-2 3-3 3-3 3-2 4-3 3-3 4-2 3-2 4-1 4-1 3-1 4 1 4 1 4 1 3 2 4 2 4 3 3 2 3 3 4 2 3 3 4 1 3 2 3 0 4 1 3 0 4-1 4-1 4-1 4-2 4-1 4-2 4-1 4-1 4 0 4 0 4 0 3 2 4 1 3 3 3 3 3 3 2 3 3 4 2 3 2 4 3 3 2 3 3 3 3 2 3 2 3 1 3 1 4 1 4 0 4 0 5 0 4 0 4 0 4 1 5 0 3 1 4 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 1 4 1 4 1 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 2 4 1 4 2 3 2 4 3 2 3 2 3 2 3 1 4 1 4 0 4 0 4-1 5 0 4-1 4 0 4 0 4 0 4 0 4 1 3 2 3 2 3 2 3 3 3 3 3 3 2 4 3 3 3 3 3 3 3 2 3 2 4 1 3 1 4 0 4 0 4-1 4-2 3-1 4-2 4-2 4-2 4-2 4-1 3-1 4-1 3 0 4 1 3 1 4"/><circle cx="300" cy="300" r="296" stroke-width="4.2"/><circle cx="300" cy="300" r="263" stroke-width="1.8"/></g></symbol></svg>
 <div class="tcw" id="tcw" role="dialog" aria-modal="true" aria-label="Teorema"></div>
 <div class="bfx" id="bfx" role="dialog" aria-modal="true" aria-label="Bossa"><div class="bst ebst" id="bst"></div></div>
@@ -1139,7 +1249,7 @@ const hasE=e=>S.owned.some(k=>TH[k].e===e);
 const CUBES=new Set([1,8,27,64]);
 const minOf=p=>p==='progressio'&&hasE('short')?3:p==='primers'&&hasE('primes3')?3:PAT[p].min;
 const rule=(t=S.tram)=>S.para[t]||null;
-const target=t=>{const R=rule(t),b=Math.round(TARGETS[t]*tmult(S.level||1)*(BG[S.bagKey]?.f||1)/10)*10;return R?Math.round(b*R.f/10)*10:b};
+const target=t=>{const R=rule(t),b=Math.round((TARGETS[t]??Math.round(TARGETS[5]*1.5**(t-5)))*tmult(S.level||1)*(BG[S.bagKey]?.f||1)/10)*10;return R?Math.round(b*R.f/10)*10:b};
 const legCost=()=>S.level>=4?10:COST.leg;
 const maxSel=()=>rule()?.k==='max4'?4:5;
 
@@ -1280,7 +1390,7 @@ function theoSlot(k){const t=TH[k];let bd='';if(t.p){const pw=power(t.p),b=S.bon
   return `<button class="tm" data-k="${k}" title="${k}" aria-label="${k}: ${theoDesc(k)}">${medOr(k,42)}${bd}</button>`}
 function render(){
   const tgt=target(S.tram),R=rule();
-  $('vTram').textContent=S.tram+1;$('vTicks').innerHTML=[0,1,2,3,4,5].map(i=>`<i${i<S.tram?' class="on"':i===S.tram?' class="now"':''}></i>`).join('');$('vTarget').textContent=fmt(tgt);
+  $('vTram').textContent=S.tram+1;$('vOf').textContent=S.inf?'· mode infinit':'de 6';$('vTicks').innerHTML=[0,1,2,3,4,5].map(i=>`<i${i<S.tram?' class="on"':i===S.tram?' class="now"':''}></i>`).join('');$('vTarget').textContent=fmt(tgt);
   const dots=(n,m)=>Array.from({length:Math.max(n,m||0)},(_,i)=>`<i class="dot${i<n?'':' o'}"></i>`).join('');
   $('vPlays').innerHTML=dots(S.plays,S.p0);$('vPlays').setAttribute('aria-label',S.plays+' jugades');$('vDisc').innerHTML=dots(S.disc,S.d0);$('vDisc').setAttribute('aria-label',S.disc+' descarts');$('vSig').textContent=S.sigma;
   $('vPara').hidden=!R;if(R)$('vPara').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div>`;
@@ -1329,7 +1439,7 @@ $('playBtn').addEventListener('click',()=>{
   if(e.v>bestEver){bestEver=e.v;P.bestPlay={t:sorted,v:e.v};saveP();try{localStorage.setItem('sigmaBest',String(e.v))}catch(x){}}
   S.disp=S.score-e.v;render();
   playAnim(e,sorted,extra,()=>{S.disp=null;
-    if(S.score>=target(S.tram)){S.tram===5?end(true):shop()}
+    if(S.score>=target(S.tram)){S.tram===5&&!S.inf?end(true):shop()}
     else if(!S.plays||!S.hand.length)end(false);
     else render()});
 });
@@ -1475,18 +1585,18 @@ function renderShop(){
     `<button id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div><b>Remena els teoremes</b><span class="s">Tres cartes noves</span></div>${price(COST.reroll)}</button>`+
     (L?`<button class="leg" id="bLeg" ${S.sigma<lc||!room?'disabled':''}>${medOr(L.k,48)}<div><span class="rar">Llegendari</span><b>${L.k}</b><span class="s">${L.d}</span>${!room?'<span class="need">No et queda cap lloc lliure</span>':S.sigma<lc?`<span class="need">Et falten ${lc-S.sigma} Σ</span>`:''}</div>${price(lc)}</button>`:'')+
     `<button id="bForge" ${S.sigma<COST.forge?'disabled':''}><div><b>Una forja més</b><span class="s">Fusiona dues fitxes més aquí</span></div>${price(COST.forge)}</button>`;
-  $('forgeFl').innerHTML='<i></i>'.repeat(forgesLeft)+'<i class="o"></i>'.repeat(forgesUsed);
+  $('forgeFl').innerHTML=forgesLeft?`${forgesLeft===1?'Et queda':'Et queden'} <b>${forgesLeft}</b>`:'Feta';$('forgeFl').classList.toggle('done',!forgesLeft);
   const [a,b]=forgeSel.map(i=>V(S.bag[i])),two=forgeSel.length===2&&forgesLeft>0;
   $('forgeHint').innerHTML=!forgesLeft?'Ja has forjat. Pots comprar una forja més amb Σ.':two?`${forgesLeft===1?'Et queda <b>1 forja</b>':`Et queden <b>${forgesLeft} forges</b>`}. El ${a} i el ${b}: tria si les sumes o les multipliques.`:'Fusiona dues fitxes de la bossa en una. Toca’n dues: el resultat no pot passar de <b>99</b>.';
   const hi=S.hot!=null?S.bag.lastIndexOf(S.hot):-1;
   $('bag').innerHTML=S.bag.map((t,i)=>{const v=V(t),c=C(t);return `<button class="t${c?' '+STN[c]:''}${forgeSel.includes(i)?' sel':''}${v>9?' big':''}${S.fg[v]?' fg':''}${i===hi?' molten':''}" style="--sx:${(t*73)%220};--sy:${(t*151)%220}" data-i="${i}" ${forgesLeft||i===hi?'':'disabled'}><span>${v}</span></button>`}).join('');
   if(hi>=0){S.hot=null;const el=$('bag').children[hi];requestAnimationFrame(()=>{const r=el.getBoundingClientRect();FXG.sparks(r.left+r.width/2,r.top+r.height*.3,7,180)})}
   const op=(id,n,sym,v)=>{const el=$(id),over=two&&v>CAP;el.disabled=!two||over;el.classList.toggle('over',over);el.innerHTML=two?`<span class="fq">${a}${sym}${b}<em>=${v}</em></span>`:`<span class="op">${n}</span>`;el.setAttribute('aria-label',two?`${n}: ${a}${sym}${b} = ${v}`:n)};
-  op('fSum','Suma','+',a+b);op('fMul','Producte','×',a*b);
+  op('fSum','Suma','+',a+b);op('fMul','Producte','×',a*b);document.querySelector('#sShop .ops').hidden=!two;
   const nt=S.tram+1,R=rule(nt);
   $('nextInfo').innerHTML=`<span class="cap">Ara ve</span><span></span><div class="tg">Tram ${nt+1}<small>objectiu ${fmt(target(nt))}</small></div>`+(R?`<div class="para"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div></div>`:'');
-  $('nextBtn').disabled=!full&&shopPick===null;
-  $('nextBtn').textContent=!full&&shopPick===null?'Tria un teorema (o cap)':'Següent tram';
+  $('nextBtn').disabled=false;
+  $('nextBtn').textContent='Següent tram';
 }
 function applyTheo(t){S.owned.push(t.k);if(!(t.k in P.th)){P.th[t.k]=0;S.newTh.push(t.k);saveP()}if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.e==='flat1')S.flat+=1;else if(t.e==='factor1.5')S.factor*=1.5;else if(t.e==='x3minusplay')S.factor*=2;else if(t.e==='x2nodisc')S.factor*=1.5;else if(t.e==='interest6')S.sigma+=5;else if(t.e==='cubes')S.bonus.quadrats=(S.bonus.quadrats||0)+2}
 $('shopCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;shopPick=+c.dataset.i;renderShop()});
@@ -1508,19 +1618,19 @@ $('nextBtn').addEventListener('click',()=>{
 // ---------- Final ----------
 function end(won){
   const main=Object.entries(S.log.reduce((m,p)=>(m[p]=(m[p]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0];
-  const passed=won?6:S.tram;
+  const passed=won||S.inf?6:S.tram;
   const MES=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'],MC=['gen.','febr.','març','abr.','maig','juny','jul.','ag.','set.','oct.','nov.','des.'];
   const dd=S.daily?new Date(Math.floor(S.seed/1e4),Math.floor(S.seed/100)%100-1,S.seed%100):new Date();
   $('endCtx').textContent=S.daily?`Partida del dia · ${dd.getDate()} ${/^[aeiou]/.test(MES[dd.getMonth()])?"d'":'de '}${MES[dd.getMonth()]}`:`Partida lliure · ${BG[S.bagKey].n} Σ${S.level}`;
-  $('endTitle').textContent=won?'Pujada completa':`Fi al tram ${S.tram+1}`;
-  $('endClimb').className='climb'+(won?' won':'');$('endClimb').setAttribute('aria-label',`${passed} de 6 trams`);
+  $('endTitle').textContent=S.inf?`Mode infinit: fins al tram ${S.tram+1}`:won?'Pujada completa':`Fi al tram ${S.tram+1}`;
+  $('endClimb').className='climb'+(won||S.inf?' won':'');$('endClimb').setAttribute('aria-label',`${passed} de 6 trams`);
   $('endClimb').innerHTML=[0,1,2,3,4,5].map(i=>i<passed?'<i class="on"></i>':i===passed&&!won?'<i class="fell"></i>':'<i></i>').join('');
   const tt=fmt(S.total);$('vTotal').textContent=tt;$('vTotal').className='v'+(tt.length>6?' s':tt.length>5?' m':'');
   const B0=S.best,lbl=h=>h.p?(h.combo?'Combo · ':'')+h.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(h.m):'Sense patró';
   $('endText').innerHTML=(B0?`<li><span class="cap">Millor jugada</span><div class="best"><span class="tl">${B0.t.join(' ')}</span><span class="p">${lbl(B0)}</span><span class="eqs">${B0.s} × ${fm(B0.m)} = <b>${fmt(B0.v)}</b></span></div></li>`:'')+
     (main?`<li><span class="cap">El teu patró</span><span class="nm">${PAT[main[0]].n}</span></li>`:'')+
     (S.owned.length?`<li><span class="cap">Teoremes</span><div class="meds">${S.owned.map(k=>`<span title="${k}">${medOr(k,34)}</span>`).join('')}</div></li>`:'');
-  P.games++;if(won)P.wins++;
+  if(!S.inf){P.games++;if(won)P.wins++}
   for(const k of S.owned)P.th[k]=Math.max(P.th[k]||0,S.total);
   if(S.total>P.bestGame)P.bestGame=S.total;
   const lines=[];
@@ -1540,17 +1650,19 @@ function end(won){
   for(const k of S.newTh)lines.push({im:medOr(k,46),k:'Teorema nou al Llibre',n:k});
   for(const k of S.newCombos)lines.push({im:'<span class="sg">×</span>',k:'Combo nou',n:comboName(k)});
   $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');
-  $('endRight').innerHTML=won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
+  $('endRight').innerHTML=S.inf?`<span class="cap">trams superats</span><b>${S.tram}</b>`:won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
   if(!won&&S.daily&&P.streak>1)$('endRight').innerHTML+=`<span class="cap" style="display:block;margin-top:6px">ratxa ${P.streak} dies</span>`;
   const B=S.best;
   S.share=`AnurSigma ${S.daily?'· partida del dia '+String(S.seed).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):`· partida lliure · ${BG[S.bagKey].n} Σ${S.level}`}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
     (B&&B.p?`Millor: ${B.ps.map(p=>PAT[p].n).join(' × ')} ×${fm(B.m)} = ${fmt(B.v)}`:'');
   $('endDate').textContent=`${dd.getDate()} ${MC[dd.getMonth()]}`;
   const sl=S.share.split('\n');$('endShare').innerHTML=esc(sl[0])+'\n'+`<span class="big">${fmt(S.total)}</span> punts  <span class="bl" aria-label="${passed} de 6 trams">${'<i class="f"></i>'.repeat(passed)}${won?'':'<i class="w"></i>'}${'<i></i>'.repeat(Math.max(0,6-passed-(won?0:1)))}</span> ${passed}/6`+(sl[2]?'\n'+esc(sl[2]):'');
-  $('endHist').innerHTML=[0,1,2,3,4,5].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>{const hs=S.hist.filter(h=>h.tram===t),f=!won&&t===S.tram;
+  $('endHist').innerHTML=[...Array(Math.max(6,S.tram+1)).keys()].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>{const hs=S.hist.filter(h=>h.tram===t),f=!won&&t===S.tram;
     return `<h4${f?' class="fell"':''}>Tram ${t+1}<span>${fmt(hs.reduce((a,h)=>a+h.v,0))}${f?' · no arriba':''}</span></h4><ul class="hist">${hs.map(h=>`<li><span class="tl">${h.t.join(' ')}</span><span class="pt${h.p?'':' no'}">${lbl(h)}</span><span class="v">${fmt(h.v)}</span><span class="eqs">${h.s} × ${fm(h.m)} = ${fmt(h.v)}</span></li>`).join('')}</ul>`}).join('');
   document.querySelector('#sEnd .allh').hidden=!S.hist.length;
-  $('copyMsg').textContent='';show('sEnd');
+  $('copyMsg').textContent='';
+  {const ib=$('infBtn'),can=won&&!S.daily&&!S.inf;ib.hidden=!can;if(can)ib.innerHTML=IC_INF+'Continua: mode infinit'+(isPlus()?'':'<span class="plx">PLUS</span>')}
+  show('sEnd');
 }
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent='No s’ha pogut copiar: selecciona el text de la targeta.'}});
 $('againBtn').addEventListener('click',()=>{renderPick();show('sStart')});
@@ -1847,7 +1959,7 @@ $('bookBack').addEventListener('click',()=>{renderPick();show('sStart')});
 renderPick();
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 $('dailyBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(today()))});
-$('freeBtn').addEventListener('click',()=>{ac();withTut(()=>newGame(1e8+Math.floor(Math.random()*1e9),selBag,selLvl))});
+$('freeBtn').addEventListener('click',()=>{ac();if(!isPlus()&&freeUsed()>=FREE_DAY){openLimit();return}withTut(()=>{if(!isPlus()){PL.free={d:today(),n:freeUsed()+1};savePL();renderPlus()}newGame(1e8+Math.floor(Math.random()*1e9),selBag,selLvl)})});
 $('hintBtn').addEventListener('click',()=>{
   const b=bestPlay(S.hand);
   if(b.p===null){S.sel=new Set();render();$('eHint').textContent=S.disc&&S.pile.length?'Ara no hi ha cap patró. Tria les fitxes que no t’ajudin i descarta-les.':'No hi ha cap patró: juga les fitxes més altes.';return}
@@ -1881,9 +1993,51 @@ let back='sStart';
 $('helpBtn').addEventListener('click',()=>{back=document.querySelector('.screen.on').id;if(back!=='sHelp')show('sHelp')});
 $('helpBack').addEventListener('click',()=>{show(back);if(back==='sPlay')render()});
 const pl=PATS.map(p=>`<b>${p.n}</b><i>${p.ex} · ${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`} · teorema: ${THEOS.find(t=>t.p===p.k).k}</i><span>×${p.m}</span>`).join('');
-$('patList').innerHTML=PATS.map(p=>`<div class="pr"><b>${p.n}</b><span class="ex">${p.ex}</span><span class="m">×${p.m}</span><span class="d">${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</span></div>`).join('');$('patList2').innerHTML=pl;
+$('patList').innerHTML=PATS.map(p=>`<div class="pr"><b>${p.n}</b><span class="ex">${p.ex}</span><span class="m">×${p.m}</span><span class="d">${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</span></div>`).join('');
 const splOff=()=>{const s=$('spl');if(!s||s.classList.contains('off'))return;s.classList.add('off');setTimeout(()=>s.remove(),900)};
 $('spl').addEventListener('click',splOff);setTimeout(splOff,matchMedia('(prefers-reduced-motion: reduce)').matches?1200:2000);
+
+// ---------- ANUR Plus (v2 de l'Steve). Al prototip la compra és simulada. ----------
+const FREE_DAY=3,PLK='sigmaPlus';
+const IC_INF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5c-2-2-5.5-.8-5.5 3.5s3.5 5.5 5.5 3.5L15.5 8.5c2-2 5.5-.8 5.5 3.5s-3.5 5.5-5.5 3.5z"/></svg>';
+let PL={};try{PL=JSON.parse(localStorage.getItem(PLK)||'{}')||{}}catch(e){}
+if(/[?&]noplus\b/.test(location.search))delete PL.plus;
+const savePL=()=>{try{localStorage.setItem(PLK,JSON.stringify(PL))}catch(e){}};
+const isPlus=()=>!!(PL.plus&&(!PL.plus.until||Date.now()<PL.plus.until));
+const freeUsed=()=>PL.free&&PL.free.d===today()?PL.free.n:0;
+function renderPlus(){
+  const pl=isPlus(),left=Math.max(0,FREE_DAY-freeUsed());
+  $('plTag').hidden=!pl;
+  $('plCount').innerHTML=pl?'<span>Partides lliures</span><span><b>Il·limitades</b><span class="plx">PLUS</span></span>'
+    :`<span>Partides lliures avui</span><span><b>${left} de ${FREE_DAY}</b></span>`;
+  const d=new Date(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  $('seasonBtn').innerHTML=`<span class="md">Σ</span><span><span class="cap">Temporada 1${pl?'':' <span class="plx">PLUS</span>'}</span><b>Grècia</b><small id="seasonS">10 teoremes nous · queden ${days} ${days===1?'dia':'dies'}</small></span>`+
+    (pl?'<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+       :'<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>');
+  $('seasonBtn').setAttribute('aria-label',pl?'Temporada 1: Grècia':'Temporada 1: Grècia, amb Anur Plus');
+}
+let plBack='sStart',plPlan='any';
+function openOffer(day){day=day===true;$('plDay').hidden=!day;$('plDayTxt').hidden=!day;$('plPrice').classList.toggle('two',!day);plPlan='any';for(const x of $('plPrice').children){const on=x.dataset.plan==='any';x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}closeLimit();const on=document.querySelector('.screen.on');plBack=on&&on.id!=='sPlus'?on.id:'sStart';show('sPlus')}
+function closeOffer(){show(plBack);if(plBack==='sStart')renderPick()}
+$('plPrice').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;plPlan=b.dataset.plan;
+  for(const x of $('plPrice').children){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});
+$('plBuy').addEventListener('click',()=>{PL.plus={plan:plPlan,until:plPlan==='dia'?Date.now()+864e5:0};savePL();renderPlus();closeOffer()});
+$('plNo').addEventListener('click',closeOffer);
+$('plRestore').addEventListener('click',()=>{$('plProto').textContent=isPlus()?'Ja ets Plus.':'Prototip: no hi ha cap compra per restaurar.'});
+function openLimit(){
+  const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),mins=Math.ceil((m-n)/6e4);
+  $('plLeft').textContent=`${Math.floor(mins/60)} h ${mins%60} min`;
+  const done=P.lastDay===today();
+  $('plMain').textContent=done?'Mira el Llibre':'Juga la partida del dia';$('plMain').dataset.go=done?'book':'daily';
+  $('plSheet').hidden=false;$('plMain').focus()}
+function closeLimit(){$('plSheet').hidden=true}
+$('plSheet').addEventListener('click',e=>{if(e.target===$('plSheet'))closeLimit()});
+$('plMain').addEventListener('click',()=>{closeLimit();$($('plMain').dataset.go==='book'?'bookBtn':'dailyBtn').click()});
+$('plAlt').addEventListener('click',()=>openOffer(true));
+$('seasonBtn').addEventListener('click',()=>{if(!isPlus())return openOffer();$('seasonS').textContent='Les temporades arriben amb l’app.'});
+$('infBtn').addEventListener('click',()=>{if(!isPlus())return openOffer();S.inf=true;shop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('plSheet').hidden)closeLimit()});
+renderPlus();
 }
 </script>
 </body>
