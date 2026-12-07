@@ -270,7 +270,7 @@ span.med,.r-leg span.med{color:#121110}
 .pop{position:fixed;inset:0;display:none;z-index:5;cursor:pointer;background:var(--stoneD,none) #1b1a19;background-size:256px;color:#ece7e0;overflow:hidden}
 .pop.on{display:block}
 .pop::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 45%,transparent 40%,rgba(0,0,0,.6));pointer-events:none}
-.pop::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 62%,rgba(232,100,40,.2),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.pop::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 62%,rgba(232,100,40,calc(.22 * var(--lit,1))),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
 .pop.lit::after{opacity:1}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .stage{position:relative;max-width:520px;height:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;text-align:center;gap:8px}
@@ -287,7 +287,7 @@ span.med,.r-leg span.med{color:#121110}
 .chip.big{font-size:clamp(18px,5.6vw,26px)}
 .chip.lit{color:#f2843f;text-shadow:0 0 1px #ffd9a8,0 0 9px rgba(255,120,40,.9),0 -1px 0 rgba(0,0,0,.5);transform:translateY(-3px)}
 .chip.zero,.chip.zero.lit{text-decoration:line-through;color:#8f877b;text-shadow:none;transform:none}
-.pop.lit .chip{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -2px 1px rgba(60,45,30,.25),0 4px 0 #b9805f,0 6px 2px rgba(0,0,0,.6),0 14px 18px -6px rgba(0,0,0,.7)}
+.pop.hot .chip{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -2px 1px rgba(60,45,30,.25),0 4px 0 #b9805f,0 6px 2px rgba(0,0,0,.6),0 14px 18px -6px rgba(0,0,0,.7)}
 .psum{font-size:16px;color:#bdb6ad;min-height:34px}.psum b{font-weight:900;font-size:26px;color:#ece7e0;margin-left:4px}
 .pst{min-height:32px}.pst .stamp{color:#ece7e0;opacity:0}
 .pst .stamp.in{animation:stampIn .22s cubic-bezier(.3,1.5,.5,1) forwards}
@@ -317,97 +317,476 @@ span.med,.r-leg span.med{color:#121110}
 @keyframes shk{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(-4px,2px,0)}50%{transform:translate3d(4px,-3px,0)}75%{transform:translate3d(-3px,1px,0)}}
 @keyframes shkx{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - 4px),calc(-50% + 2px))}50%{transform:translate(calc(-50% + 4px),calc(-50% - 3px))}75%{transform:translate(calc(-50% - 3px),calc(-50% + 1px))}}
 @keyframes pump{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+/* ═══ Pantalles Joc i Resultat (Steve, 6 i 7-12-2026): pedra, tinta i foc. El foc només on hi ha joc. ═══ */
+:root{--ink2:light-dark(#3b3732,#cfc8be);--fx:light-dark(#d4552f,#E8735A);--groove:light-dark(rgba(60,40,20,.16),rgba(0,0,0,.55));--glip:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));
+ --tray:light-dark(#3a3833,#0f0f0e);--trayhi:light-dark(rgba(255,255,255,.10),rgba(255,255,255,.05));--trayink:light-dark(#e9e3d8,#cfc8be);--sock:light-dark(rgba(60,40,20,.10),rgba(0,0,0,.35));
+ --card:light-dark(#ece8e1,#2a2826);--cardink:light-dark(#141312,#ece7e0);--cardline:light-dark(rgba(20,19,18,.28),rgba(236,231,224,.22))}
+.cap{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.num{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+header{grid-template-columns:44px 1fr 44px;height:48px}
+.ib{width:40px;height:40px;min-height:0;border-radius:50%;background:none;color:var(--ink2);display:grid;place-items:center;padding:0;box-shadow:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sndBtn .off,#sndBtn[aria-pressed=false] .on{display:none}#sndBtn[aria-pressed=false] .off{display:inline}
+.lk svg{height:32px}
+
+/* Joc */
+#sPlay .tram{display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}
+#sPlay .tram .l{display:flex;align-items:center}
+#sPlay .ticks{display:flex;gap:4px;margin-left:10px}#sPlay .ticks i{width:18px;height:5px;border-radius:3px;background:var(--groove);box-shadow:0 1px 0 var(--glip)}
+#sPlay .ticks i.on{background:var(--ink)}#sPlay .ticks i.now{background:var(--fx)}
+#sPlay .sigc{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}
+#sPlay .coin{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px "Schibsted Grotesk",sans-serif;color:var(--bg);background:var(--ink)}
+#sPlay .score{background:none;box-shadow:none;border-radius:0;padding:0;margin-top:14px;align-items:flex-end}
+#sPlay .score .v{font:800 72px/.95 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap;text-shadow:none}
+#sPlay .score .v.m{font-size:56px}#sPlay .score .v.s{font-size:44px}
+#sPlay .score .v span,#sPlay .score .v em span{display:inline;font-size:inherit;color:inherit}#sPlay .score .left span{display:block}
+#sPlay .score .v em{font-style:normal;font-size:24px;font-weight:600;color:var(--mute);letter-spacing:0;margin-left:4px}
+#sPlay .score .left{padding-bottom:6px}#sPlay .score .left b{display:block;font:800 22px/1 "Schibsted Grotesk",sans-serif;text-shadow:none}
+#sPlay .score .left.done b{color:var(--ok)}
+#sPlay .bar{height:12px;border-radius:6px;margin:12px 0 0;background:var(--groove);box-shadow:inset 0 2px 3px var(--groove),0 1px 0 var(--glip)}
+#sPlay .bar i{border-radius:6px}
+#sPlay #vBar2{background:repeating-linear-gradient(-45deg,var(--fx) 0 5px,color-mix(in srgb,var(--fx) 70%,transparent) 5px 10px)}
+#sPlay #vBar2.reach{background:repeating-linear-gradient(-45deg,var(--ok) 0 5px,color-mix(in srgb,var(--ok) 70%,transparent) 5px 10px)}
+#sPlay .res{display:flex;gap:18px;margin-top:10px;align-items:center}#sPlay .res>div{display:flex;align-items:center;gap:7px}
+#sPlay .dots{min-height:0}#sPlay .dot{width:10px;height:10px;box-shadow:none}#sPlay .dot.o{background:none;box-shadow:inset 0 0 0 1.6px var(--line)}
+#sPlay .para{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:10px 12px;border-radius:12px;color:var(--fx);box-shadow:inset 0 0 0 1.5px var(--fx);background:color-mix(in srgb,var(--fx) 7%,transparent);font-weight:400}#sPlay .para[hidden]{display:none}
+#sPlay .para svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#sPlay .para b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fx)}#sPlay .para span{color:var(--ink);font-weight:600;font-size:14px}
+#sPlay .eq{height:116px;min-height:0;background:none;box-shadow:none;border-radius:0;padding:0 4px;gap:0;margin:14px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#sPlay .eq .pat{min-height:0;display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fx);margin-bottom:2px}
+#sPlay .eq .pat.no{color:var(--mute)}
+#sPlay .eq .formula{font:800 46px/1.05 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;text-shadow:none}
+#sPlay .eq .formula.m{font-size:36px}#sPlay .eq .formula.s{font-size:28px}
+#sPlay .eq .formula .x{color:var(--mute);font-weight:600;margin:0 6px}#sPlay .eq .formula .r{color:var(--fx)}
+#sPlay .eq .hint{font-size:15px;min-height:0}#sPlay .eq .hint b{color:var(--ink2);font-weight:600}#sPlay .eq .formula:not(:empty)+.hint{font-size:13px;margin-top:2px}
+#sPlay .theos{display:flex;align-items:center;gap:10px;margin:14px 0 18px}
+#sPlay .theos>.cap{flex:1}
+#sPlay .sock{width:42px;height:42px;flex:none;border-radius:50%;background:var(--sock);box-shadow:inset 0 2px 4px var(--groove),0 1px 0 var(--glip)}
+#sPlay .tm{position:relative;width:42px;height:42px;min-height:0;flex:none;padding:0;border-radius:50%;background:none;box-shadow:none;overflow:visible}
+#sPlay .tm .tme{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#121110;background:#ece8e1;box-shadow:inset 0 0 0 1.5px #121110,inset 0 0 0 3px #ece8e1,inset 0 0 0 4px #121110,0 2px 0 #9c958a,0 5px 8px -3px rgba(0,0,0,.4)}
+#sPlay .tm .tme svg{width:22px;height:22px}
+#sPlay .tm .k{position:absolute;right:-5px;bottom:-4px;z-index:2;min-width:18px;height:18px;border-radius:9px;background:var(--fx);color:#fff;font:900 10px/18px Roboto,sans-serif;padding:0 4px;box-shadow:0 0 0 2px var(--bg)}
+#sPlay .tray{position:relative;margin:0 calc(-1 * max(4vw,14px));padding:30px 14px 22px;background:var(--tray);box-shadow:inset 0 1px 0 var(--trayhi),inset 0 10px 16px -10px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.4)}
+#sPlay .tray::before{content:"";position:absolute;inset:0;background:url(pedres/pedra-pissarra.webp) 0 0/220px;opacity:.35;mix-blend-mode:screen;pointer-events:none}
+#sPlay .tray .bi{position:absolute;right:14px;top:5px;display:flex;align-items:center;gap:5px;color:var(--trayink);font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.8;min-height:0}
+#sPlay .tray .bi img{width:15px;height:auto}
+#sPlay .hand{position:relative;margin:0}
+#sPlay .hand .t{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),0 4px 0 #9c958a,0 6px 2px rgba(0,0,0,.45),0 14px 14px -6px rgba(0,0,0,.5)}
+#sPlay .hand .t.sel{transform:translateY(-12px);outline:0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),0 0 0 2.5px #E8735A,0 4px 0 #9c958a,0 22px 18px -8px rgba(0,0,0,.6)}
+#sPlay .acts{display:grid;grid-template-columns:minmax(0,1fr) 116px 56px;gap:8px;margin:20px 0 0}
+#sPlay .acts button{height:56px;min-height:0;border-radius:14px;font:700 16px Roboto,system-ui,sans-serif;padding:0 8px}
+#sPlay .acts .hot .pts{color:#E8735A;margin-left:6px}
+#sPlay .acts .hot:disabled{opacity:1;background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500}
+#sPlay .acts .out{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink2)}
+#sPlay .acts .out small{font-weight:600;color:var(--mute);margin-left:4px}
+#sPlay .acts .out:disabled{opacity:1;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+#sPlay .acts .ib2{background:none;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;padding:0}
+#sPlay .acts .ib2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sPlay .hist{display:block;margin:16px 0 0}#sPlay .hist>.cap{display:block;margin-bottom:4px}
+#sPlay .hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line)}
+#sPlay .hist .tl{font:800 15px "Schibsted Grotesk",sans-serif;letter-spacing:.06em}
+#sPlay .hist .p{font-size:12px;font-weight:700;color:var(--fx);text-transform:uppercase;letter-spacing:.08em}#sPlay .hist .p.no{color:var(--mute)}
+#sPlay .hist .v{font:800 16px "Schibsted Grotesk",sans-serif}
+
+/* Resultat */
+#sEnd .ctx{margin-top:14px;display:block}
+#sEnd #endTitle{margin:4px 0 0;font:800 30px/1.1 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;text-shadow:none}
+#sEnd .climb{display:flex;gap:5px;margin:14px 0 0}
+#sEnd .climb i{flex:1;height:8px;border-radius:4px;background:var(--groove);box-shadow:inset 0 1px 2px var(--groove),0 1px 0 var(--glip)}
+#sEnd .climb i.on{background:var(--ink)}#sEnd .climb i.fell{background:repeating-linear-gradient(-45deg,var(--fx) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1.5px var(--fx)}
+#sEnd .climb.won i.on:last-child{background:var(--fx)}
+#sEnd .climbl{display:flex;justify-content:space-between;margin-top:6px}
+#sEnd .total{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:22px 0 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#sEnd .total .v{font:800 76px/.9 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em;white-space:nowrap}
+#sEnd .total .v.m{font-size:60px}#sEnd .total .v.s{font-size:48px}
+#sEnd .total .r{text-align:right;padding-bottom:6px}
+#sEnd .total .r b{display:block;font:800 20px/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}#sEnd .total .r b.f{color:var(--fx)}
+#sEnd #endText{margin:0;padding:0;list-style:none;max-width:none;font-size:15px}
+#sEnd #endText li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);min-height:52px}
+#sEnd #endText .best{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+#sEnd .tl{font:800 16px "Schibsted Grotesk",sans-serif;letter-spacing:.08em}
+#sEnd .p,#sEnd .pt{font-size:12px;font-weight:700;color:var(--fx);text-transform:uppercase;letter-spacing:.08em}#sEnd .pt.no{color:var(--mute)}
+#sEnd .eqs{font:600 13px "Schibsted Grotesk",sans-serif;color:var(--mute)}#sEnd .eqs b{color:var(--ink);font-weight:800}
+#sEnd .meds{display:flex;flex-wrap:wrap;gap:8px}
+#sEnd .meds .tme,#sEnd .prize .tme{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#121110;background:#ece8e1;box-shadow:inset 0 0 0 1.5px #121110,inset 0 0 0 3px #ece8e1,inset 0 0 0 4px #121110,0 2px 0 #9c958a}
+#sEnd .tme svg{width:20px;height:20px}#sEnd .prize .tme{width:46px;height:46px}#sEnd .prize .tme svg{width:26px;height:26px}
+#sEnd .nm{font-weight:600}
+#sEnd #endUnl{margin:22px 0 0;background:none;box-shadow:none;padding:0;border-radius:0}
+#sEnd #endUnl>.cap{display:block;margin-bottom:10px;color:var(--fx)}
+#sEnd .prize{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px 10px 10px;margin-bottom:8px;border-radius:14px;background:var(--card);box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06)),0 0 0 1px var(--cardline),0 2px 0 light-dark(rgba(0,0,0,.12),transparent)}
+#sEnd .prize .im{width:52px;height:52px;display:grid;place-items:center}
+#sEnd .prize .im img{width:52px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#sEnd .prize .sg{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:900 17px "Schibsted Grotesk",sans-serif}
+#sEnd .prize .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#sEnd .prize .n{font:800 18px/1.15 "Schibsted Grotesk",sans-serif;color:var(--cardink)}
+#sEnd .share{margin:22px 0 0;border-radius:16px;padding:16px 16px 14px;background:var(--card);color:var(--cardink);position:relative;box-shadow:0 0 0 1px var(--cardline),0 3px 0 rgba(0,0,0,.14),0 12px 18px -10px rgba(0,0,0,.4)}
+#sEnd .share::before{content:"";position:absolute;left:12px;right:12px;top:44px;border-top:1.5px dashed var(--cardline)}
+#sEnd .share .h{display:flex;justify-content:space-between;align-items:center;height:22px;margin-bottom:16px}
+#sEnd .share pre{margin:0;font:700 14px/1.55 "Schibsted Grotesk",sans-serif;white-space:pre-wrap;letter-spacing:.01em}
+#sEnd .share pre .big{font-size:22px;font-weight:800}#sEnd .share pre .bl{display:inline-flex;gap:4px;vertical-align:2px;margin:0 2px}#sEnd .share pre .bl i{display:block;width:14px;height:9px;border:1.6px solid currentColor;border-radius:2px;transform:skewX(-16deg);opacity:.55}#sEnd .share pre .bl i.f{background:currentColor;opacity:1}#sEnd .share pre .bl i.w{opacity:1}#sEnd .share pre .w{color:var(--fx)}
+#sEnd .share .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+#sEnd #copyBtn{height:40px;min-height:0;padding:0 14px 0 12px;border-radius:11px;background:none;color:var(--cardink);box-shadow:inset 0 0 0 1.5px var(--cardink);font:700 14px Roboto,sans-serif;display:flex;align-items:center;gap:7px;flex:none}
+#sEnd #copyBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sEnd #copyMsg{font-size:13px;color:var(--mute);min-height:0;overflow-wrap:anywhere}
+#sEnd #againBtn{display:block;width:100%;height:58px;margin:18px 0 0;border-radius:15px;font:700 17px Roboto,sans-serif}
+#sEnd .allh{margin:30px 0 0}#sEnd .allh[hidden]{display:none}#sEnd .allh>.cap{display:block;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+#sEnd #endHist h4{display:flex;justify-content:space-between;margin:14px 0 0;padding:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--line)}
+#sEnd #endHist h4 span{font:800 13px "Schibsted Grotesk",sans-serif;letter-spacing:0;color:var(--mute)}
+#sEnd #endHist h4.fell,#sEnd #endHist h4.fell span{color:var(--fx)}
+#sEnd .hist{display:block;margin:0;padding:0}
+#sEnd .hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;gap:0 10px;align-items:baseline;padding:7px 0;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line)}
+#sEnd .hist .tl{font-size:15px}#sEnd .hist .v{font:800 16px "Schibsted Grotesk",sans-serif;text-align:right}
+#sEnd .hist .pt{font-size:11px}#sEnd .hist .eqs{grid-column:1/-1;font-size:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sPlay .acts .hot:not(:disabled){background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}}:root[data-theme=dark] #sPlay .acts .hot:not(:disabled){background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sEnd #againBtn{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}}:root[data-theme=dark] #sEnd #againBtn{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sPlay .acts .hot .pts{color:#B2321B}}:root[data-theme=dark] #sPlay .acts .hot .pts{color:#B2321B}
+main:not(:has(#sHelp.on)) .note{display:none}
+.ver{font-size:11px;color:var(--mute);text-align:center;margin:18px 0 0;letter-spacing:.04em}
+
+/* ═══ Pantalles Taller i Inici (Steve, 7-12-2026) ═══ */
+/* Taller: tres decisions numerades */
+#sShop .top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#sShop #shopTitle{margin:2px 0 0;font:800 26px/1.1 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;text-shadow:none}
+#sShop #shopTitle small{display:block;font:600 15px Roboto,sans-serif;color:var(--mute);letter-spacing:0;margin-top:3px}
+#sShop #sigLine{text-align:right;background:none;box-shadow:none;padding:0;margin:0;border-radius:0;flex:none;max-width:52%}
+#sShop #sigLine .bal{display:flex;align-items:center;justify-content:flex-end;gap:8px;font:800 40px/1 "Schibsted Grotesk",sans-serif}
+#sShop .coin{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:900 16px "Schibsted Grotesk",sans-serif;color:var(--bg);background:var(--ink);flex:none}
+#sShop .coin.sm{width:22px;height:22px;font-size:12px}
+#sShop #sigLine .how{display:flex;gap:4px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+#sShop #sigLine .how span{font:700 11px Roboto,sans-serif;color:var(--ink2);padding:2px 7px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+#sShop #sigLine .how b{color:var(--fx)}
+#sShop h2{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+#sShop h2 em{font-style:normal;font-weight:700;color:var(--mute);letter-spacing:.08em;display:flex;align-items:center;gap:7px;white-space:nowrap}
+#sShop h2 .n{font:900 12px "Schibsted Grotesk",sans-serif;font-style:normal;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg);margin-right:8px;letter-spacing:0}
+#sShop h2>span{display:flex;align-items:center}
+#sShop #shopCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#sShop #shopCards .empty{grid-column:1/-1}
+#sShop .card{position:relative;margin:0;padding:10px 8px;border-radius:13px;background:var(--card);color:var(--cardink);text-align:center;min-height:176px;display:flex;flex-direction:column;align-items:center;gap:0;width:auto;
+ box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06)),0 0 0 1px var(--cardline),0 3px 0 light-dark(rgba(0,0,0,.16),rgba(0,0,0,.5)),0 10px 14px -8px light-dark(rgba(0,0,0,.4),rgba(0,0,0,.7));transition:transform .15s,opacity .15s}
+#sShop .card::before{content:"";position:absolute;inset:4px;border-radius:9px;border:1px solid var(--cardline);opacity:1;pointer-events:none;background:none}
+#sShop .card.r-rar::before{border:3px double var(--cardline)}
+#sShop .card.r-risc::before{border:1.5px solid #B2321B;opacity:.8}
+#sShop .card::after{content:none}
+#sShop .card .med{margin:4px 0 8px}
+#sShop .card .tme{width:62px;height:62px;margin:4px 0 8px;border-radius:50%;display:grid;place-items:center;color:#121110;background:#ece8e1;box-shadow:inset 0 0 0 1.5px #121110,inset 0 0 0 3px #ece8e1,inset 0 0 0 4px #121110,0 2px 0 #9c958a}
+#sShop .card .tme svg{width:30px;height:30px}
+#sShop .card .rar{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block}
+#sShop .card.r-risc .rar{color:light-dark(#B2321B,#E8735A)}
+#sShop .card b{display:block;font:800 16px/1.1 "Schibsted Grotesk",sans-serif;margin:2px 0 5px;color:var(--cardink)}
+#sShop .card .d{font-size:11.5px;line-height:1.3;color:var(--ink2)}
+#sShop .card.sel{transform:translateY(-6px);outline:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 2.5px var(--fx),0 5px 0 rgba(0,0,0,.16),0 18px 18px -8px rgba(0,0,0,.45)}
+#sShop .card.sel::after{content:"";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--fx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 2px var(--bg);inset:auto -8px auto auto;top:-8px}
+#sShop .card.dim{opacity:.55}
+#sShop .slots{display:flex;align-items:center;gap:4px}#sShop .slots i{width:9px;height:9px;border-radius:50%;background:var(--ink)}#sShop .slots i.o{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+#sShop .none{display:block;margin:12px auto 0;min-height:32px;background:none;box-shadow:none;font:600 13px Roboto,sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+#sShop .none.sel{color:var(--fx);text-decoration-color:var(--fx)}
+#sShop #buy{display:grid;gap:8px}
+#sShop #buy button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 12px 9px 14px;border-radius:13px;text-align:left;color:var(--ink);background:none;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:400}
+#sShop #buy button:disabled{opacity:1}
+#sShop #buy button b{display:block;font-weight:700;font-size:15px}
+#sShop #buy button .s{display:block;font-size:12.5px;color:var(--mute)}
+#sShop #buy .price{display:flex;align-items:center;gap:6px;font:800 20px "Schibsted Grotesk",sans-serif}
+#sShop #buy button:disabled{color:var(--mute)}#sShop #buy button:disabled .price{color:var(--mute)}#sShop #buy button:disabled .coin{background:var(--mute)}
+#sShop #buy .leg{grid-template-columns:52px minmax(0,1fr) auto;color:#ece7e0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%),url(pedres/pedra-pissarra.webp) center/220px #121110;
+ box-shadow:inset 0 0 0 1px rgba(232,115,90,.6),inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #050505,0 9px 14px -6px rgba(0,0,0,.5)}
+#sShop #buy .leg .tme{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#121110;background:#ece8e1}
+#sShop #buy .leg .rar{display:block;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8735A}
+#sShop #buy .leg .s{color:#bdb6ad}
+#sShop #buy .leg .price{color:#ece7e0}#sShop #buy .leg .price .coin{background:#ece7e0;color:#121110}
+#sShop #buy .leg:disabled{color:#ece7e0;opacity:.78}#sShop #buy .leg:disabled .price{color:#a39d95}#sShop #buy .leg:disabled .coin{background:#a39d95}
+#sShop #buy .leg .need{font-size:11px;font-weight:700;color:#E8735A;margin-top:2px;display:block}
+#sShop .forge{position:relative;margin:26px calc(-1 * max(4vw,14px)) 0;padding:16px 16px 18px;background:var(--tray);color:var(--trayink);box-shadow:inset 0 1px 0 var(--trayhi),inset 0 10px 16px -10px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.4)}
+#sShop .forge::before{content:"";position:absolute;inset:0;background:url(pedres/pedra-pissarra.webp) 0 0/220px;opacity:.35;mix-blend-mode:screen;pointer-events:none}
+#sShop .forge>*{position:relative}
+#sShop .forge h2{margin:0 0 4px;color:var(--trayink)}#sShop .forge h2 em{color:#a39d95}
+#sShop .forge h2 .n{background:#ece7e0;color:#121110}
+#sShop #forgeHint{font-size:13px;color:#bdb6ad;margin:0 0 12px;min-height:0}
+#sShop #forgeHint b{color:#ece7e0}
+#sShop .fl{display:flex;gap:4px;align-items:center}#sShop .fl i{width:16px;height:16px;border-radius:4px;background:#E8735A;box-shadow:0 0 8px rgba(232,115,90,.6)}#sShop .fl i.o{background:none;box-shadow:inset 0 0 0 1.5px #6b645c}
+#sShop #bag{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 6px;margin:0}
+#sShop #bag .t{aspect-ratio:1;font-size:21px;border-radius:10px 9px 11px 9px/9px 11px 9px 10px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),0 3px 0 #9c958a,0 5px 2px rgba(0,0,0,.45),0 10px 10px -6px rgba(0,0,0,.5)}
+#sShop #bag .t.big{font-size:17px}
+#sShop #bag .t:disabled{opacity:1}
+#sShop #bag .t.sel{transform:translateY(-7px);outline:0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 0 0 2.5px #E8735A,0 0 14px 2px rgba(232,115,90,.45),0 3px 0 #9c958a,0 16px 14px -6px rgba(0,0,0,.6)}
+#sShop #bag .t.fg{outline:0}
+#sShop #bag .t.fg::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#B2321B;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+#sShop .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+#sShop .ops button{height:58px;min-height:0;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;background:none;color:#cfc8be;box-shadow:inset 0 0 0 1.5px #4a4640;padding:0 8px}
+#sShop .ops button:disabled{opacity:1;color:#6b645c}
+#sShop .ops .op{font:800 13px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#sShop .ops .fq{font:800 22px "Schibsted Grotesk",sans-serif;white-space:nowrap}
+#sShop .ops .fq em{font-style:normal;color:#E8735A}
+#sShop .ops button:not(:disabled){background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
+#sShop .ops button:not(:disabled) .fq em{color:#B2321B}
+#sShop .ops button.over .fq{text-decoration:line-through;text-decoration-color:#B2321B}
+#sShop #nextInfo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:22px 0 0;padding:0 0 14px;border-bottom:1px solid var(--line);background:none;box-shadow:none;border-radius:0;font-size:15px}
+#sShop #nextInfo .tg{font:800 20px "Schibsted Grotesk",sans-serif}
+#sShop #nextInfo .tg small{font:600 13px Roboto,sans-serif;color:var(--mute);margin-left:6px}
+#sShop #nextInfo .para{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:12px;color:var(--fx);box-shadow:inset 0 0 0 1.5px var(--fx);background:color-mix(in srgb,var(--fx) 7%,transparent)}
+#sShop #nextInfo .para svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sShop #nextInfo .para b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#sShop #nextInfo .para span{color:var(--ink);font-weight:600;font-size:14px}
+#sShop #nextBtn{display:block;width:100%;height:58px;margin:16px 0 0;border-radius:15px;font:700 17px Roboto,sans-serif}
+#sShop #nextBtn:disabled{opacity:1;background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500}
+
+/* Inici: una porta */
+#sStart .big1{margin:14px 0 0;font:800 30px/1.08 "Schibsted Grotesk",sans-serif;letter-spacing:-.015em;text-shadow:none}
+#sStart .big1 em{font-style:normal;color:var(--fx)}
+#sStart .demo{display:flex;align-items:center;gap:6px;margin:14px 0 0}
+#sStart .demo .t{width:38px;flex:none;font-size:20px;border-radius:8px 7px 9px 7px/7px 9px 7px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #9c958a,0 4px 2px rgba(0,0,0,.35),0 9px 9px -5px rgba(0,0,0,.4)}
+#sStart .demo .x{font:800 20px "Schibsted Grotesk",sans-serif;color:var(--mute);margin:0 2px 0 6px}
+#sStart .demo .r{font:800 22px "Schibsted Grotesk",sans-serif;white-space:nowrap}
+#sStart .demo .r b{color:var(--fx)}
+#sStart .demo .p{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fx)}
+#sStart .lead{margin:12px 0 0;color:var(--ink2);font-size:14.5px;max-width:none}
+#sStart #dailyBtn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;margin:20px 0 0;padding:14px 18px;border-radius:16px;text-align:left;min-height:0}
+#sStart #dailyBtn .k{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+#sStart #dailyBtn b{display:block;font:800 22px/1.15 "Schibsted Grotesk",sans-serif;margin-top:2px}
+#sStart #dailyBtn .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#E8735A;color:#fff}
+#sStart #dailyBtn .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sStart .dhint{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12.5px;color:var(--mute)}
+#sStart .dhint b{color:var(--fx);font-weight:700}
+#sStart .free{position:relative;margin:22px calc(-1 * max(4vw,14px)) 0;padding:14px 16px 16px;background:var(--tray);color:var(--trayink);box-shadow:inset 0 1px 0 var(--trayhi),inset 0 10px 16px -10px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.4)}
+#sStart .free::before{content:"";position:absolute;inset:0;background:url(pedres/pedra-pissarra.webp) 0 0/220px;opacity:.35;mix-blend-mode:screen;pointer-events:none}
+#sStart .free>*{position:relative}
+#sStart .free h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e9e3d8}
+#sStart .free h2 em{font-style:normal;color:#a39d95;letter-spacing:.08em}
+#sStart #bags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 4px;margin:0}
+#sStart #bags .bg{position:relative;min-height:0;height:auto;background:none;box-shadow:none;padding:6px 0 4px;border-radius:12px;display:grid;place-items:center;justify-content:center;outline:0}
+#sStart #bags .bg img.s{width:46px;height:auto;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55));transition:transform .15s}
+#sStart #bags .bg .lv{position:absolute;right:1px;top:3px;font:900 9.5px "Schibsted Grotesk",sans-serif;color:#141312;background:#ece7e0;border-radius:6px;padding:1px 4px;box-shadow:0 1px 0 rgba(0,0,0,.5);line-height:1.3}
+#sStart #bags .bg.sel{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px #E8735A;transform:none}
+#sStart #bags .bg.sel img.s{transform:translateY(-3px) scale(1.08)}
+#sStart #bags .bg.lockd{opacity:1}
+#sStart #bags .bg.lockd img.s{filter:grayscale(1) brightness(.45) drop-shadow(0 4px 3px rgba(0,0,0,.55))}
+#sStart #bags .bg.lockd img.cera{position:absolute;width:20px;left:50%;top:52%;transform:translate(-50%,-50%)}
+#sStart #bags .bg .lock{position:absolute;right:3px;bottom:4px;top:auto;width:15px;height:15px;color:#a39d95}
+#sStart .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 12px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.10)}
+#sStart .pick .nm{font:800 22px/1.1 "Schibsted Grotesk",sans-serif;color:#f4f0e9}
+#sStart .pick .nm small{font:700 11px Roboto,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8735A;margin-left:6px;white-space:nowrap}
+#sStart #bagDesc{grid-column:1/-1;font-size:13px;color:#bdb6ad;margin:0;min-height:0}
+#sStart .lvl{display:flex;align-items:center;gap:4px;margin:0;background:none;box-shadow:none;padding:0}
+#sStart .lvl button{width:34px;height:34px;min-height:0;border-radius:50%;background:none;color:#e9e3d8;box-shadow:inset 0 0 0 1.5px #5a554e;font:700 18px Roboto,sans-serif;display:grid;place-items:center;padding:0}
+#sStart .lvl button:disabled{opacity:1;color:#5a554e;box-shadow:inset 0 0 0 1.5px #3a3631}
+#sStart #lvlV{min-width:44px;text-align:center;font:900 22px "Schibsted Grotesk",sans-serif;color:#f4f0e9;text-shadow:none}
+#sStart #lvlDesc{grid-column:1/-1;font-size:12.5px;color:#a39d95;margin:0;min-height:0}
+#sStart #freeBtn{display:block;width:100%;height:54px;margin-top:14px;border-radius:14px;font:700 16px Roboto,sans-serif;background:none;color:#f4f0e9;box-shadow:inset 0 0 0 1.5px #cfc8be}
+#sStart #freeBtn:disabled{opacity:1;color:#6b645c;box-shadow:inset 0 0 0 1.5px #3a3631}
+#sStart .doors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+#sStart .doors button{display:flex;align-items:center;gap:10px;height:52px;min-height:0;padding:0 14px;border-radius:13px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font:700 15px Roboto,sans-serif}
+#sStart .doors svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--ink2)}
+#sStart .patsb{margin-top:24px}
+#sStart .patsb>.cap{display:block;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+#sStart #patList{display:grid;margin:0;font-size:15px}
+#sStart #patList .pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+#sStart #patList .pr b{font-weight:700}
+#sStart #patList .pr .ex{font:800 14px "Schibsted Grotesk",sans-serif;letter-spacing:.08em;color:var(--ink2);text-align:right}
+#sStart #patList .pr .m{font:800 15px "Schibsted Grotesk",sans-serif;color:var(--fx);min-width:28px;text-align:right}
+#sStart #patList .pr .d{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sShop #nextBtn:not(:disabled){background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}}:root[data-theme=dark] #sShop #nextBtn:not(:disabled){background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sStart #dailyBtn{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}}:root[data-theme=dark] #sStart #dailyBtn{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #sStart #dailyBtn .go{background:#B2321B}}:root[data-theme=dark] #sStart #dailyBtn .go{background:#B2321B}
+
+/* ═══ Pantalla Llibre (Steve, 7-12-2026): una col·lecció, no una llista ═══ */
+#sBook{--back:light-dark(#2b2a28,#121110)}
+#sBook .ttl{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}
+#sBook .ttl h1{margin:0;font:800 34px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.015em}
+#sBook #bookBack{border:0;background:none;box-shadow:none;padding:6px 0;width:auto;height:auto;min-height:0;font:700 14px Roboto,sans-serif;color:var(--ink2);display:flex;align-items:center;gap:4px}
+#sBook #bookBack svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sBook .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:16px 0 0;padding:3px;border-radius:13px;background:var(--groove);box-shadow:inset 0 1px 3px var(--groove),0 1px 0 var(--glip)}
+#sBook .tabs button{height:42px;min-height:0;border:0;border-radius:10px;background:none;box-shadow:none;font:700 14px Roboto,sans-serif;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;padding:0}
+#sBook .tabs button small{font:700 11px "Schibsted Grotesk",sans-serif;color:var(--mute);opacity:.8}
+#sBook .tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 0 rgba(0,0,0,.15),0 4px 8px -4px rgba(0,0,0,.35)}
+#sBook .tabs button[aria-selected=true] small{color:var(--fx);opacity:1}
+#sBook .prog{display:flex;align-items:center;gap:10px;margin:16px 0 14px}
+#sBook .prog .pb{flex:1;height:8px;border-radius:4px;background:var(--groove);box-shadow:inset 0 1px 2px var(--groove),0 1px 0 var(--glip);overflow:hidden}
+#sBook .prog .pb i{display:block;height:100%;background:var(--ink);border-radius:4px}
+#sBook .prog b{font:800 15px "Schibsted Grotesk",sans-serif}
+#sBook .lhint{font-size:12.5px;color:var(--mute);margin:-6px 0 14px}
+/* teoremes: un àlbum; cada lloc amb el seu marc de raresa; els que falten, de revers */
+#sBook .alb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#sBook .lcd{position:relative;border-radius:12px;padding:10px 6px 9px;text-align:center;background:var(--card);color:var(--cardink);min-height:150px;display:flex;flex-direction:column;align-items:center;cursor:pointer;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px var(--cardline),0 2px 0 rgba(0,0,0,.14),0 8px 12px -8px rgba(0,0,0,.4)}
+#sBook .lcd::before{content:"";position:absolute;inset:4px;border-radius:8px;border:1px solid var(--cardline);pointer-events:none}
+#sBook .lcd.r-rar::before{border:3px double var(--cardline)}
+#sBook .lcd.r-risc::before{border:1.5px solid #B2321B;opacity:.8}
+#sBook .lcd.r-leg{background:url(pedres/pedra-pissarra.webp) center/200px #121110;color:#ece7e0;box-shadow:inset 0 0 0 1px rgba(232,115,90,.6),0 2px 0 #050505,0 8px 12px -8px rgba(0,0,0,.6)}
+#sBook .lcd.r-leg::before{border-color:rgba(232,115,90,.45)}
+#sBook .lcd .med,#sBook .lcd .tme{margin:2px 0 7px}
+#sBook .lcd .tme{width:54px;height:54px;display:grid;place-items:center}
+#sBook .lcd .tme svg{width:30px;height:30px}
+#sBook .lcd .r{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+#sBook .lcd.r-leg .r{color:#E8735A}#sBook .lcd.r-risc .r{color:light-dark(#B2321B,#E8735A)}
+#sBook .lcd b{display:block;font:800 14.5px/1.1 "Schibsted Grotesk",sans-serif;margin:2px 0 3px}
+#sBook .lcd .e{font-size:11px;line-height:1.25;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#sBook .lcd.r-leg .e{color:#bdb6ad}
+#sBook .lcd em{margin-top:auto;padding-top:6px;font:800 12px "Schibsted Grotesk",sans-serif;font-style:normal;color:var(--fx)}
+#sBook .lcd.back{cursor:default;background:linear-gradient(160deg,rgba(255,255,255,.06),transparent 50%),var(--back);color:#a39d95;justify-content:center;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.5),0 8px 12px -8px rgba(0,0,0,.5)}
+#sBook .lcd.back::before{border-color:rgba(255,255,255,.12)}
+#sBook .lcd.back .sg{width:26px;height:36px;opacity:.5;color:#a39d95}
+#sBook .lcd.back .r{color:#8a847c}
+/* el Llibre no hereta el marbre, els punts de cantonada ni la ratlla de foc globals de .r-leg/.r-risc */
+#sBook .lcd::after{content:none}
+#sBook .lcd.r-leg{background:url(pedres/pedra-pissarra.webp) center/200px #121110!important;color:#ece7e0!important}
+#sBook .lcd.r-leg::before{background:none;opacity:1}
+#sBook .lcd.r-leg .r{color:#E8735A!important}
+#sBook .lcd.back,#sBook .lcd.back.r-leg{background:linear-gradient(160deg,rgba(255,255,255,.06),transparent 50%),var(--back)!important;color:#a39d95!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.5),0 8px 12px -8px rgba(0,0,0,.5)}
+#sBook .lcd.back::before,#sBook .lcd.back.r-leg::before,#sBook .lcd.back.r-risc::before{border:1px solid rgba(255,255,255,.12);background:none;opacity:1}
+#sBook .lcd.back .r,#sBook .lcd.back.r-leg .r{color:#8a847c!important}#sBook .lcd.back.r-risc .r{color:#E8735A!important}
+/* combos: cada combo són les seves fitxes; els que falten, forats amb la pista */
+#sBook .lcb{display:grid;gap:10px}
+#sBook .cbr{display:grid;gap:8px;padding:12px 12px 13px;border-radius:13px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px var(--cardline),0 2px 0 rgba(0,0,0,.12)}
+#sBook .cbr .n{font:800 16px/1.2 "Schibsted Grotesk",sans-serif;color:var(--cardink)}
+#sBook .cbr .n i{font-style:normal;color:var(--fx);margin:0 3px}
+#sBook .tiles{display:flex;gap:5px;flex-wrap:wrap}
+#sBook .lt{--sx:0;--sy:0;width:30px;aspect-ratio:3/4;border-radius:7px 6px 8px 6px/6px 8px 6px 7px;display:grid;place-items:center;font:900 15px "Schibsted Grotesk",sans-serif;color:#1a1917;
+ background:radial-gradient(130% 90% at 25% 12%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),url(pedres/pedra-calcaria.webp) #ece8e1;background-size:auto,160px;background-position:0 0,calc(var(--sx)*1px) calc(var(--sy)*1px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 #9c958a,0 3px 2px rgba(0,0,0,.3)}
+#sBook .lt.big{font-size:12.5px}
+#sBook .cbr.off{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+#sBook .cbr.off .n{color:var(--mute)}
+#sBook .hole{width:30px;aspect-ratio:3/4;border-radius:7px;box-shadow:inset 0 2px 3px var(--groove),0 1px 0 var(--glip);background:var(--groove);display:grid;place-items:center;font:800 14px "Schibsted Grotesk",sans-serif;color:var(--mute)}
+#sBook .cbr .h{font-size:12.5px;color:var(--mute)}#sBook .cbr .h b{color:var(--ink2);font-weight:700}
+/* rècords: el número gran; els fets en un llibre de comptes; la lleixa de bosses */
+#sBook .hero{padding:6px 0 16px;border-bottom:1px solid var(--line);margin-top:14px}
+#sBook .hero .v{font:800 64px/.95 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em;margin-top:4px}
+#sBook .lrec{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#sBook .lrec>div{padding:12px 0;border-bottom:1px solid var(--line)}
+#sBook .lrec>div.w{grid-column:1/-1}
+#sBook .lrec b{display:block;font:800 24px/1.1 "Schibsted Grotesk",sans-serif;margin-top:3px}
+#sBook .lrec b small{font:600 14px Roboto,sans-serif;color:var(--mute);margin-left:4px}
+#sBook .lrec .tiles{margin-top:7px;align-items:center}#sBook .lrec .tiles .fq{font:800 15px "Schibsted Grotesk",sans-serif;margin-left:6px}#sBook .lrec .tiles .fq em{font-style:normal;color:var(--fx)}
+#sBook .mini{height:6px;border-radius:3px;background:var(--groove);margin-top:8px;overflow:hidden}#sBook .mini i{display:block;height:100%;background:var(--ink)}
+#sBook .shelf{margin:22px 0 0}
+#sBook .shelf>.cap{display:block;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+#sBook .bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-top:12px}
+#sBook .bgs div{text-align:center;font-size:11.5px;font-weight:700;line-height:1.15;color:var(--ink)}
+#sBook .bgs img{display:block;width:52px;margin:0 auto 3px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+#sBook .bgs span{display:block;font:800 11px "Schibsted Grotesk",sans-serif;color:var(--fx);margin-top:1px}
+#sBook .bgs .lockd img{filter:grayscale(1) brightness(.5) drop-shadow(0 4px 3px rgba(0,0,0,.35));opacity:.75}
+#sBook .bgs .lockd{color:var(--mute)}#sBook .bgs .lockd span{color:var(--mute);font-family:Roboto,sans-serif;font-weight:600}
+#sBook .bgs .open span{color:var(--mute)}
+
+/* ═══ Efectes de la jugada per graus (Steve, 7-12-2026): 0 Pols · 1 Espurna · 2 Brasa · 3 Esquerda · 4 Esclat ═══ */
+#pcr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#pdark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
+#pflash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:6}
+.pop[data-g="0"] .chip.lit:not(.zero){color:var(--tink);text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.35);transform:translateY(-2px)}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <button class="ghost" id="sndBtn" aria-pressed="true">So: sí</button>
-  <div class="lk"><svg width="77.9" height="32" viewBox="0 0 77.9 32" role="img" aria-label="AnurSigma"><defs><clipPath id="hcs0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="hcs1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="hcs2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="hcs3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hcs4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hca0"><rect x="-9" y="0" width="78" height="70"/></clipPath><clipPath id="hca1"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca2"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca3"><rect x="-9" y="0" width="73" height="70"/></clipPath></defs><g transform="translate(2.00 1.00) scale(0.21429)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#hcs0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(18.43 1.00) scale(0.21429)"><path d="M0 0 L0 70" clip-path="url(#hcs1)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(25.43 1.00) scale(0.21429)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#hcs2)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(43.14 1.00) scale(0.21429)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#hcs3)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(63.00 1.00) scale(0.21429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hcs4)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(19.14 23.00) scale(0.11429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hca0)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(31.00 23.00) scale(0.11429)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#hca1)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(41.71 23.00) scale(0.11429)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#hca2)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(52.43 23.00) scale(0.11429)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#hca3)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg><small>prototip v0.10.4</small></div>
-  <button class="ghost" id="helpBtn">Patrons</button>
+  <button class="ib" id="sndBtn" aria-pressed="true" aria-label="So"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <div class="lk"><svg width="77.9" height="32" viewBox="0 0 77.9 32" role="img" aria-label="AnurSigma"><defs><clipPath id="hcs0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="hcs1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="hcs2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="hcs3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hcs4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hca0"><rect x="-9" y="0" width="78" height="70"/></clipPath><clipPath id="hca1"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca2"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca3"><rect x="-9" y="0" width="73" height="70"/></clipPath></defs><g transform="translate(2.00 1.00) scale(0.21429)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#hcs0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(18.43 1.00) scale(0.21429)"><path d="M0 0 L0 70" clip-path="url(#hcs1)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(25.43 1.00) scale(0.21429)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#hcs2)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(43.14 1.00) scale(0.21429)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#hcs3)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(63.00 1.00) scale(0.21429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hcs4)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(19.14 23.00) scale(0.11429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hca0)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(31.00 23.00) scale(0.11429)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#hca1)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(41.71 23.00) scale(0.11429)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#hca2)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(52.43 23.00) scale(0.11429)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#hca3)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg></div>
+  <button class="ib" id="helpBtn" aria-label="Patrons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9.5" width="7" height="10" rx="1.8"/><rect x="11.5" y="9.5" width="7" height="10" rx="1.8"/><path d="M17.6 2.8l3.6 3.6M21.2 2.8l-3.6 3.6"/></svg></button>
 </header>
 
 <section class="screen on" id="sStart">
-  <p class="big1">Juga números que formin un patró. El patró multiplica.</p>
-  <p class="lead">Tria fins a 5 fitxes de la mà. Puntues la suma per el multiplicador del patró. Supera els 6 trams.</p>
-  <div class="pats" id="patList"></div>
-  <div class="row" style="margin-top:18px"><button class="main" id="dailyBtn">Partida del dia</button></div>
-  <div class="hint">La del dia és igual per a tothom: bossa Clàssica, nivell Σ1.</div>
-  <h2>Partida lliure</h2>
-  <div class="bags" id="bags"></div>
-  <div class="hint" id="bagDesc"></div>
-  <div class="lvl"><span>Nivell</span><button class="ghost" id="lvlDn" aria-label="Baixa el nivell">−</button><b id="lvlV">Σ1</b><button class="ghost" id="lvlUp" aria-label="Puja el nivell">+</button></div>
-  <div class="hint" id="lvlDesc"></div>
-  <div class="row" style="margin-top:8px"><button class="ghost" id="freeBtn">Juga la partida lliure</button></div>
-  <div class="row" style="margin-top:8px"><button class="ghost" id="bookBtn">Llibre</button><button class="ghost" id="howBtn">Com es juga</button></div>
+  <p class="big1">Juga números que facin un patró. <em>El patró multiplica.</em></p>
+  <div class="demo" aria-hidden="true">
+    <span class="t" style="--sx:20;--sy:40">2</span><span class="t" style="--sx:90;--sy:10">3</span><span class="t" style="--sx:150;--sy:120">5</span><span class="t" style="--sx:60;--sy:170">7</span>
+    <span class="x">→</span><span class="r"><span class="p">Primers ×4</span>17 × 4 = <b>68</b></span>
+  </div>
+  <p class="lead">Tria fins a 5 fitxes de la mà. Puntues la suma pel multiplicador del patró. Supera els 6 trams.</p>
+  <button class="main" id="dailyBtn"><div><span class="k" id="dDate"></span><b>Partida del dia</b></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+  <div class="dhint"><span>Igual per a tothom: Clàssica Σ1</span><span id="dStreak"></span></div>
+  <div class="free">
+    <h2>Partida lliure<em id="bagsOpen"></em></h2>
+    <div id="bags"></div>
+    <div class="pick">
+      <div class="nm" id="selName"></div>
+      <div class="lvl"><button id="lvlDn" aria-label="Baixa el nivell">−</button><b id="lvlV">Σ1</b><button id="lvlUp" aria-label="Puja el nivell">+</button></div>
+      <p id="bagDesc"></p>
+      <p id="lvlDesc"></p>
+    </div>
+    <button id="freeBtn">Juga la partida lliure</button>
+  </div>
+  <div class="doors">
+    <button id="bookBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Llibre</button>
+    <button id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17v.3"/></svg>Com es juga</button>
+  </div>
+  <div class="patsb"><span class="cap">Els 6 patrons</span><div id="patList"></div></div>
+  <p class="ver">prototip v0.11</p>
 </section>
 
 <section class="screen" id="sPlay">
-  <div class="stats">
-    <div class="stat"><span>Tram</span><b id="vTram">1/6</b></div>
-    <div class="stat"><span>Jugades</span><div class="dots" id="vPlays"></div></div>
-    <div class="stat"><span>Descarts</span><div class="dots" id="vDisc"></div></div>
-    <div class="stat"><span>Σ</span><b id="vSig">0</b></div>
+  <div class="tram">
+    <div class="l"><span class="cap">Tram <b id="vTram" style="color:var(--ink)">1</b> de 6</span><span class="ticks" id="vTicks" aria-hidden="true"></span></div>
+    <div class="sigc" title="Σ"><span class="coin">Σ</span><b id="vSig" class="num">0</b></div>
   </div>
-  <div class="para" id="vPara" hidden></div>
   <div class="score">
-    <div><span>Punts del tram</span><b><span id="vScore">0</span> <em>/ <span id="vTarget">260</span></em></b></div>
-    <div class="left"><span>Falten</span><b id="vLeft">260</b></div>
+    <div class="v" id="vScoreW"><span id="vScore">0</span><em>/ <span id="vTarget">260</span></em></div>
+    <div class="left"><span class="cap">falten</span><b id="vLeft">260</b></div>
   </div>
   <div class="bar"><i id="vBar2"></i><i id="vBar"></i></div>
+  <div class="res">
+    <div><span class="cap">Jugades</span><div class="dots" id="vPlays"></div></div>
+    <div><span class="cap">Descarts</span><div class="dots" id="vDisc"></div></div>
+  </div>
+  <div class="para" id="vPara" hidden></div>
   <div class="eq">
     <div class="pat" id="ePat"></div>
-    <div class="formula" id="eForm">0</div>
-    <div class="hint" id="eHint">Toca fitxes per triar-les</div>
+    <div class="formula" id="eForm"></div>
+    <div class="hint" id="eHint"></div>
   </div>
   <div class="theos" id="theos" aria-label="Teoremes"></div>
-  <div class="hand" id="hand"></div>
-  <div class="row3">
-    <button class="hot" id="playBtn" disabled>Juga</button>
-    <button class="ghost" id="discBtn" disabled>Descarta</button>
-    <button class="ghost" id="hintBtn">Pista</button>
+  <div class="tray">
+    <div class="bi" id="bagInfo"></div>
+    <div class="hand" id="hand"></div>
   </div>
-  <h2>Jugades d'aquest tram</h2>
+  <div class="acts">
+    <button class="hot" id="playBtn" disabled>Juga</button>
+    <button class="out" id="discBtn" disabled>Descarta</button>
+    <button class="ib2" id="hintBtn" aria-label="Pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+  </div>
   <ul class="hist" id="hist"></ul>
-  <div class="hint" id="bagInfo" style="margin-top:8px"></div>
 </section>
 
 <section class="screen" id="sShop">
-  <p class="big1" id="shopTitle">Tram superat</p>
-  <div class="sig" id="sigLine"></div>
-  <h2>Tria un teorema (gratis)</h2>
-  <div id="shopCards"></div>
-  <h2>Botiga Σ</h2>
-  <div class="buy" id="buy"></div>
-  <h2>Forja: fusiona dues fitxes de la bossa</h2>
-  <div class="hint" id="forgeHint">Toca dues fitxes. El resultat no pot passar de 99.</div>
-  <div class="bag" id="bag"></div>
-  <div class="row">
-    <button class="ghost" id="fSum" disabled>Suma</button>
-    <button class="ghost" id="fMul" disabled>Producte</button>
+  <div class="top">
+    <div><span class="cap">El taller</span><p id="shopTitle"></p></div>
+    <div id="sigLine"></div>
   </div>
-  <div class="next" id="nextInfo"></div>
-  <div class="row" style="margin-top:12px"><button class="main" id="nextBtn">Següent tram</button></div>
+  <h2><span><i class="n">1</i>Tria un teorema</span><em>gratis · <span class="slots" id="shopSlots"></span></em></h2>
+  <div id="shopCards"></div>
+  <div id="shopNone"></div>
+  <h2><span><i class="n">2</i>Botiga</span><em>amb Σ</em></h2>
+  <div id="buy"></div>
+  <div class="forge">
+    <h2><span><i class="n">3</i>Forja</span><em class="fl" id="forgeFl"></em></h2>
+    <p id="forgeHint"></p>
+    <div id="bag"></div>
+    <div class="ops"><button id="fSum" disabled></button><button id="fMul" disabled></button></div>
+  </div>
+  <div id="nextInfo"></div>
+  <button class="main" id="nextBtn">Següent tram</button>
 </section>
 
 <section class="screen" id="sEnd">
-  <p class="big1" id="endTitle"></p>
-  <p class="lead" id="endText"></p>
-  <div class="unl" id="endUnl" hidden></div>
-  <h2>Totes les jugades</h2>
-  <div id="endHist"></div>
-  <div class="row" style="margin-top:16px">
-    <button class="main" id="againBtn">Torna a jugar</button>
-    <button class="ghost" id="copyBtn">Copia el resultat</button>
+  <span class="ctx cap" id="endCtx"></span>
+  <p id="endTitle"></p>
+  <div class="climb" id="endClimb"></div>
+  <div class="climbl"><span class="cap">Sortida</span><span class="cap">Cim · tram 6</span></div>
+  <div class="total">
+    <div><span class="cap">Punts totals</span><div class="v" id="vTotal">0</div></div>
+    <div class="r" id="endRight"></div>
   </div>
-  <div class="hint" id="copyMsg"></div>
+  <ul id="endText"></ul>
+  <div id="endUnl" hidden></div>
+  <div class="share">
+    <div class="h"><span class="cap">El teu resultat</span><span class="cap" id="endDate"></span></div>
+    <pre id="endShare"></pre>
+    <div class="ft"><span id="copyMsg"></span><button id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>Copia</button></div>
+  </div>
+  <button class="main" id="againBtn">Torna a jugar</button>
+  <div class="allh"><span class="cap">Totes les jugades</span><div id="endHist"></div></div>
 </section>
 
 <section class="screen" id="sBook">
-  <p class="big1">Llibre</p>
-  <div class="tabs" role="tablist"><button class="ghost" data-t="th" role="tab" aria-selected="true">Teoremes</button><button class="ghost" data-t="cb" role="tab" aria-selected="false">Combos</button><button class="ghost" data-t="rc" role="tab" aria-selected="false">Rècords</button></div>
+  <div class="ttl"><h1>Llibre</h1><button id="bookBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Inici</button></div>
+  <div class="tabs" role="tablist"><button data-t="th" role="tab" aria-selected="true">Teoremes<small id="bkTh"></small></button><button data-t="cb" role="tab" aria-selected="false">Combos<small id="bkCb"></small></button><button data-t="rc" role="tab" aria-selected="false">Rècords</button></div>
   <div id="bookBody"></div>
-  <div class="row" style="margin-top:16px"><button class="main" id="bookBack">Tornar</button></div>
 </section>
 
 <section class="screen" id="sHelp">
@@ -423,7 +802,7 @@ span.med,.r-leg span.med{color:#121110}
 </section>
 
 <div class="foot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000"/><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#F7F7F7"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#F7F7F7"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#F7F7F7"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#F7F7F7"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#CFCFCF"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#CFCFCF"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#CFCFCF"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#CFCFCF"/></svg></div>
-<p class="note">Prototip v0.10.4: direcció d’art «pedra, tinta i foc» de l’Steve (v2), cartes de teorema úniques, bosses de tela i fitxes de color (la pedra fa el color). Retrats a buril: els que ja ha dibuixat l’Steve; la resta, emblema. 30 teoremes, combos, Σ, trams Paradoxa, 8 bosses, 8 nivells i el Llibre. Les xifres d'equilibri són provisionals.</p>
+<p class="note">Prototip v0.11: direcció d’art «pedra, tinta i foc» de l’Steve (v2), cartes de teorema úniques, bosses de tela i fitxes de color (la pedra fa el color). Retrats a buril: els que ja ha dibuixat l’Steve; la resta, emblema. 30 teoremes, combos, Σ, trams Paradoxa, 8 bosses, 8 nivells i el Llibre. Les xifres d'equilibri són provisionals.</p>
 </main>
 <svg id="spr" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orla" viewBox="0 0 600 600"><g fill="none" stroke="currentColor"><path stroke-width="1.3" d="M578 300l2 4 2 3 2 4 1 4 1 4 1 4-1 3 0 4-2 4-2 3-2 4-3 3-3 3-3 3-3 3-2 3-3 4-2 3-2 3-1 3 0 4-1 3 1 4 0 4 1 4 1 4 1 4 1 5 1 4 0 4 0 4-1 4-1 3-1 4-3 3-2 3-4 2-3 3-4 2-4 2-4 2-3 2-4 2-3 2-3 2-3 2-2 3-1 3-2 4-1 4 0 3-1 5 0 4-1 4 0 5-1 4-2 4-1 3-2 4-3 2-2 3-4 2-3 1-4 2-4 1-5 0-4 1-4 0-5 1-3 0-4 1-4 2-3 1-3 2-2 3-2 3-2 3-2 4-2 3-2 4-2 4-2 4-3 3-2 4-3 2-3 3-4 1-3 1-4 1-4 0-4 0-4-1-5-1-4-1-4-1-4-1-4 0-4-1-3 1-4 0-3 1-3 2-3 2-4 3-3 2-3 3-3 3-3 3-3 3-4 2-3 2-4 2-4 0-3 1-4-1-4-1-4-1-4-2-3-2-4-2-4-3-3-2-4-2-3-2-4-1-3-1-3-1-4 0-4 1-3 1-4 1-4 2-4 2-4 1-4 2-4 1-4 1-4 1-4 0-3-1-4-1-3-2-4-3-3-2-2-4-3-3-3-3-2-4-3-3-2-3-3-3-3-2-3-2-3-2-4-1-3 0-4 0-4 0-4 0-5 0-4 1-4 0-5-1-4 0-3-1-4-2-3-2-3-3-2-3-2-3-2-4-2-4-1-4-1-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-1-4-1-4-2-4-2-3-2-3-2-3-3-2-3-2-4-1-3 0-4-1-5 0-4 1-4 0-5 0-4 0-4 0-4 0-3-1-4-2-3-2-3-2-3-3-3-3-2-3-3-4-2-3-3-3-3-4-2-2-3-3-4-2-3-1-4-1-3 0-4 1-4 1-4 1-4 2-4 1-4 2-4 2-4 1-4 1-3 1-4 0-4-1-3-1-3-1-4-2-3-2-4-2-3-2-4-3-4-2-3-2-4-1-4-1-4-1-4 1-3 0-4 2-4 2-3 2-4 3-3 3-3 3-3 3-3 2-3 3-4 2-3 2-3 1-3 0-4 1-3-1-4 0-4-1-4-1-4-1-4-1-5-1-4 0-4 0-4 1-4 1-3 1-4 3-3 2-3 4-2 3-3 4-2 4-2 4-2 3-2 4-2 3-2 3-2 3-2 2-3 1-3 2-4 1-4 0-3 1-5 0-4 1-4 0-5 1-4 2-4 1-3 2-4 3-2 2-3 4-2 3-1 4-2 4-1 5 0 4-1 4 0 5-1 3 0 4-1 4-2 3-1 3-2 2-3 2-3 2-3 2-4 2-3 2-4 2-4 2-4 3-3 2-4 3-2 3-3 4-1 3-1 4-1 4 0 4 0 4 1 5 1 4 1 4 1 4 1 4 0 4 1 3-1 4 0 3-1 3-2 3-2 4-3 3-2 3-3 3-3 3-3 3-3 4-2 3-2 4-2 4 0 3-1 4 1 4 1 4 1 4 2 3 2 4 2 4 3 3 2 4 2 3 2 4 1 3 1 3 1 4 0 4-1 3-1 4-1 4-2 4-2 4-1 4-2 4-1 4-1 4-1 4 0 3 1 4 1 3 2 4 3 3 2 2 4 3 3 3 3 2 4 3 3 2 3 3 3 3 2 3 2 3 2 4 1 3 0 4 0 4 0 4 0 5 0 4-1 4 0 5 1 4 0 3 1 4 2 3 2 3 3 2 3 2 3 2 4 2 4 1 4 1 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 1 4 1 4 2 4 2 3 2 3 2 3 3 2 3 2 4 1 3 0 4 1 5 0 4-1 4 0 5 0 4 0 4 0 4 0 3 1 4 2 3 2 3 2 3 3 3 3 2 3 3 4 2 3 3 3 3 4 2 2 3 3 4 2 3 1 4 1 3 0 4-1 4-1 4-1 4-2 4-1 4-2 4-2 4-1 4-1 3-1 4 0 4 1 3 1 3 1 4 2 3 2 4 2 3 3 4M586 300l1 4 1 4-1 3-1 4-1 4-2 3-2 4-3 3-3 4-2 3-3 3-3 3-2 4-2 3-1 3 0 4-1 3 1 4 0 4 1 4 1 4 2 4 1 4 1 4 1 4 0 4 0 4-1 4-1 4-2 3-2 3-3 3-3 3-3 2-4 2-4 2-3 3-4 2-3 2-3 2-3 3-2 3-2 3-1 3-1 4-1 4 0 4 0 4 0 4-1 5 0 4-1 4-1 4-2 3-2 4-2 2-3 3-4 2-3 2-4 1-4 1-5 1-4 0-4 1-4 1-4 1-3 1-4 2-3 2-2 2-2 3-2 3-2 4-2 4-2 4-1 4-2 4-2 3-2 4-3 3-3 3-3 2-3 1-4 2-4 0-4 0-4 0-4-1-5 0-4-1-4-1-4 0-4-1-4 1-3 0-3 1-4 2-3 2-3 2-2 3-3 3-3 3-3 3-3 3-4 3-3 3-3 2-4 1-4 1-3 0-4-1-4 0-4-2-4-2-4-2-4-2-3-2-4-2-3-2-4-1-4-1-3-1-4 0-3 1-4 1-3 1-4 2-4 2-4 2-4 2-4 1-3 2-4 1-4 0-4 0-4-1-3-1-4-2-3-2-3-3-3-3-3-3-3-4-2-3-3-3-3-3-3-2-3-2-3-2-3-1-4 0-4 0-4 0-4 0-4 1-4 0-5 1-4 0-4 0-4-1-4-1-3-2-3-2-3-2-3-4-2-3-2-4-1-4-2-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-1-4-1-4-1-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-4-1-3 0-5-1-4 0-4 0-4 0-5 0-4 0-4-1-4-1-3-1-3-2-3-2-3-3-3-3-2-3-3-4-2-3-2-4-3-3-2-3-3-3-3-3-3-1-4-2-3 0-4 0-4 0-4 1-4 1-4 2-4 1-4 2-4 1-4 1-4 1-4 0-3-1-4 0-3-2-3-1-4-3-3-2-4-3-3-2-3-3-4-2-4-2-3-1-4-1-4-1-4 1-3 1-4 1-4 2-3 2-4 3-3 3-4 2-3 3-3 3-3 2-4 2-3 1-3 0-4 1-3-1-4 0-4-1-4-1-4-2-4-1-4-1-4-1-4 0-4 0-4 1-4 1-4 2-3 2-3 3-3 3-3 3-2 4-2 4-2 3-3 4-2 3-2 3-2 3-3 2-3 2-3 1-3 1-4 1-4 0-4 0-4 0-4 1-5 0-4 1-4 1-4 2-3 2-4 2-2 3-3 4-2 3-2 4-1 4-1 5-1 4 0 4-1 4-1 4-1 3-1 4-2 3-2 2-2 2-3 2-3 2-4 2-4 2-4 1-4 2-4 2-3 2-4 3-3 3-3 3-2 3-1 4-2 4 0 4 0 4 0 4 1 5 0 4 1 4 1 4 0 4 1 4-1 3 0 3-1 4-2 3-2 3-2 2-3 3-3 3-3 3-3 3-3 4-3 3-3 3-2 4-1 4-1 3 0 4 1 4 0 4 2 4 2 4 2 4 2 3 2 4 2 3 2 4 1 4 1 3 1 4 0 3-1 4-1 3-1 4-2 4-2 4-2 4-2 4-1 3-2 4-1 4 0 4 0 4 1 3 1 4 2 3 2 3 3 3 3 3 3 3 4 2 3 3 3 3 3 3 2 3 2 3 2 3 1 4 0 4 0 4 0 4 0 4-1 4 0 5-1 4 0 4 0 4 1 4 1 3 2 3 2 3 2 3 4 2 3 2 4 1 4 2 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 1 4 1 4 1 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 4 1 3 0 5 1 4 0 4 0 4 0 5 0 4 0 4 1 4 1 3 1 3 2 3 2 3 3 3 3 2 3 3 4 2 3 2 4 3 3 2 3 3 3 3 3 3 1 4 2 3 0 4 0 4 0 4-1 4-1 4-2 4-1 4-2 4-1 4-1 4-1 4 0 3 1 4 0 3 2 3 1 4 3 3 2 4 3 3 2 3 3 4 2 4 2 3 1 4M586 300l-1 4-2 3-2 4-3 4-2 3-3 3-2 4-3 3-1 4-2 3 0 3-1 4 0 3 1 4 1 4 1 4 2 4 1 4 2 4 1 4 1 4 0 4 0 4 0 4-2 3-1 4-3 3-3 3-3 3-3 2-4 3-3 2-4 2-3 3-3 2-3 3-2 3-2 3-1 3-1 3-1 4 0 4 0 4 0 5 0 4 0 4-1 4 0 5-1 3-2 4-2 3-3 3-3 2-3 2-4 2-4 1-4 2-4 1-4 1-4 1-4 1-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-2 4-1 4-2 4-1 4-2 4-2 3-3 4-3 2-3 2-3 2-4 1-4 1-4 0-4 0-5-1-4 0-4-1-4 0-4 0-4 0-4 0-3 1-3 2-3 2-3 2-3 3-3 3-2 3-3 4-3 3-3 3-3 3-3 2-4 2-3 1-4 1-4 0-4 0-4-1-3-2-4-1-4-2-4-2-4-2-4-2-3-1-4-1-3-1-4 0-3 1-4 1-4 1-3 2-4 2-3 2-4 2-4 2-4 2-4 2-4 0-4 1-3 0-4-1-4-1-3-2-3-3-4-3-3-3-3-3-3-3-3-3-2-3-3-2-3-2-4-2-3-1-3 0-4-1-4 1-4 0-4 1-4 1-5 0-4 1-4 0-4 0-4 0-4-2-3-1-3-2-3-3-3-3-2-4-2-3-2-4-1-4-2-4-2-4-2-4-2-3-2-3-2-2-3-2-4-2-3-1-4-1-4-1-4-1-4 0-5-1-4-1-4-1-3-2-4-2-3-3-2-2-2-4-2-3-1-4-1-4 0-4-1-5 0-4 0-4 0-4-1-4-1-4-1-3-2-3-2-3-3-3-3-2-3-2-4-2-3-3-4-2-4-2-3-2-3-3-3-3-2-3-2-3-1-4-1-4 0-4 0-4 1-4 1-4 1-4 2-4 1-4 1-4 0-4 1-4-1-3 0-4-1-3-2-3-2-4-3-3-3-3-2-3-3-4-3-3-2-4-2-3-1-4-1-4-1-3 1-4 1-4 1-4 2-3 2-4 3-4 2-3 3-3 2-4 3-3 1-4 2-3 0-3 1-4 0-3-1-4-1-4-1-4-2-4-1-4-2-4-1-4-1-4 0-4 0-4 0-4 2-3 1-4 3-3 3-3 3-3 3-2 4-3 3-2 4-2 3-3 3-2 3-3 2-3 2-3 1-3 1-3 1-4 0-4 0-4 0-5 0-4 0-4 1-4 0-5 1-3 2-4 2-3 3-3 3-2 3-2 4-2 4-1 4-2 4-1 4-1 4-1 4-1 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 2-4 1-4 2-4 1-4 2-4 2-3 3-4 3-2 3-2 3-2 4-1 4-1 4 0 4 0 5 1 4 0 4 1 4 0 4 0 4 0 4 0 3-1 3-2 3-2 3-2 3-3 3-3 2-3 3-4 3-3 3-3 3-3 3-2 4-2 3-1 4-1 4 0 4 0 4 1 3 2 4 1 4 2 4 2 4 2 4 2 3 1 4 1 3 1 4 0 3-1 4-1 4-1 3-2 4-2 3-2 4-2 4-2 4-2 4-2 4 0 4-1 3 0 4 1 4 1 3 2 3 3 4 3 3 3 3 3 3 3 3 3 2 3 3 2 3 2 4 2 3 1 3 0 4 1 4-1 4 0 4-1 4-1 5 0 4-1 4 0 4 0 4 0 4 2 3 1 3 2 3 3 3 3 2 4 2 3 2 4 1 4 2 4 2 4 2 4 2 3 2 3 2 2 3 2 4 2 3 1 4 1 4 1 4 1 4 0 5 1 4 1 4 1 3 2 4 2 3 3 2 2 2 4 2 3 1 4 1 4 0 4 1 5 0 4 0 4 0 4 1 4 1 4 1 3 2 3 2 3 3 3 3 2 3 2 4 2 3 3 4 2 4 2 3 2 3 3 3 3 2 3 2 3 1 4 1 4 0 4 0 4-1 4-1 4-1 4-2 4-1 4-1 4 0 4-1 4 1 3 0 4 1 3 2 3 2 4 3 3 3 3 2 3 3 4 3 3 2 4 2 3 1 4 1 4 1 3-1 4-1 4M578 300l-3 4-2 3-2 4-2 3-1 4-1 3-1 3 0 4 1 4 1 3 1 4 2 4 2 4 1 4 2 4 1 4 1 4 1 4 0 4-1 3-1 4-2 3-3 4-2 3-4 2-3 3-3 3-4 2-3 3-3 2-3 3-2 3-2 3-2 3-1 4 0 3 0 4 0 4 0 4 0 5 1 4 0 4-1 5 0 4-1 3-2 4-2 3-3 3-3 2-3 2-4 2-4 2-4 1-4 1-4 1-4 2-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-2 4-1 4-1 4-1 4-2 4-2 4-2 3-2 3-3 3-3 2-4 2-3 1-4 0-5 1-4 0-4-1-5 0-4 0-4 0-4 0-3 0-4 1-3 2-3 2-3 2-3 3-2 3-3 3-2 4-3 3-3 3-2 4-3 2-4 3-3 2-4 1-3 1-4 0-4-1-4-1-4-1-4-2-4-1-4-2-4-2-4-1-3-1-4-1-4 0-3 1-3 1-4 1-3 2-4 2-3 2-4 3-4 2-3 2-4 2-4 1-4 1-4 1-3-1-4 0-4-2-3-2-4-2-3-3-3-3-3-3-3-3-3-2-4-3-3-2-3-2-3-1-4 0-3-1-4 1-4 0-4 1-4 1-4 1-5 1-4 1-4 0-4 0-4-1-3-1-4-1-3-3-3-2-2-4-3-3-2-4-2-4-2-4-2-3-2-4-2-3-2-3-2-3-3-2-3-1-4-2-4-1-3 0-5-1-4 0-4-1-5 0-4-1-4-2-3-1-4-2-2-3-3-2-2-4-1-3-2-4-1-4 0-5-1-4 0-4-1-5 0-3-1-4-2-4-1-3-2-3-3-2-3-2-3-2-4-2-3-2-4-2-4-2-4-2-3-3-4-2-2-3-3-3-1-4-1-3-1-4 0-4 0-4 1-4 1-5 1-4 1-4 1-4 0-4 1-4-1-3 0-4-1-3-2-3-2-3-3-4-2-3-3-3-3-3-3-3-3-3-2-4-2-3-2-4 0-4-1-3 1-4 1-4 1-4 2-4 2-3 2-4 3-4 2-3 2-4 2-3 1-4 1-3 1-3 0-4-1-4-1-3-1-4-2-4-2-4-1-4-2-4-1-4-1-4-1-4 0-4 1-3 1-4 2-3 3-4 2-3 4-2 3-3 3-3 4-2 3-3 3-2 3-3 2-3 2-3 2-3 1-4 0-3 0-4 0-4 0-4 0-5-1-4 0-4 1-5 0-4 1-3 2-4 2-3 3-3 3-2 3-2 4-2 4-2 4-1 4-1 4-1 4-2 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 2-4 1-4 1-4 1-4 2-4 2-4 2-3 2-3 3-3 3-2 4-2 3-1 4 0 5-1 4 0 4 1 5 0 4 0 4 0 4 0 3 0 4-1 3-2 3-2 3-2 3-3 2-3 3-3 2-4 3-3 3-3 2-4 3-2 4-3 3-2 4-1 3-1 4 0 4 1 4 1 4 1 4 2 4 1 4 2 4 2 4 1 3 1 4 1 4 0 3-1 3-1 4-1 3-2 4-2 3-2 4-2 4-3 3-2 4-2 4-1 4-1 4-1 3 1 4 0 4 2 3 2 4 2 3 3 3 3 3 3 3 3 3 2 4 3 3 2 3 2 3 1 4 0 3 1 4-1 4 0 4-1 4-1 4-1 5-1 4-1 4 0 4 0 4 1 3 1 4 1 3 3 3 2 2 4 3 3 2 4 2 4 2 4 2 3 2 4 2 3 2 3 2 3 3 2 3 1 4 2 4 1 3 0 5 1 4 0 4 1 5 0 4 1 4 2 3 1 4 2 2 3 3 2 2 4 1 3 2 4 1 4 0 5 1 4 0 4 1 5 0 3 1 4 2 4 1 3 2 3 3 2 3 2 3 2 4 2 3 2 4 2 4 2 4 2 3 3 4 2 2 3 3 3 1 4 1 3 1 4 0 4 0 4-1 4-1 5-1 4-1 4-1 4 0 4-1 4 1 3 0 4 1 3 2 3 2 3 3 4 2 3 3 3 3 3 3 3 3 3 2 4 2 3 2 4 0 4 1 3-1 4-1 4-1 4-2 4-2 3-2 4M569 300l-1 4-1 3 0 4 1 3 1 4 1 3 2 4 2 4 2 4 2 4 1 4 2 3 1 4 0 4 0 4-1 4-1 3-2 4-2 3-3 3-3 3-3 3-4 3-3 2-3 3-3 3-2 3-2 3-2 3-1 3 0 4 0 4 0 4 0 4 1 4 0 4 1 5 0 4 0 4-1 4-1 4-2 3-2 3-2 3-4 3-3 2-4 2-4 1-4 2-4 1-4 2-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-1 4-1 4-1 4-1 4-2 4-1 4-2 4-2 3-2 3-3 3-3 2-4 2-3 1-5 0-4 1-4 0-4 0-5 0-4 0-4 0-4 1-3 1-3 1-3 2-3 2-3 3-2 3-3 3-2 4-2 3-3 4-2 3-3 3-3 3-3 3-4 1-3 2-4 0-4 0-4 0-4-1-4-1-4-2-4-1-4-2-4-1-4-1-4-1-3 0-4 1-3 0-3 2-4 1-3 3-4 2-3 3-3 2-4 3-4 2-3 2-4 1-4 1-4 1-3-1-4-1-4-1-3-2-4-2-3-3-4-3-3-2-3-3-3-3-4-2-3-2-3-1-4 0-3-1-4 1-4 0-4 1-4 1-4 2-4 1-4 1-4 1-4 0-4 0-4-1-4-1-3-2-3-2-3-3-3-3-2-3-2-4-2-4-3-3-2-4-2-3-2-3-3-3-3-2-3-2-3-1-4-1-4-1-4 0-4 0-4 0-5-1-4 0-4-1-4-1-3-2-4-2-2-2-3-3-2-4-2-3-1-4-1-4-1-5 0-4-1-4-1-4-1-4-1-3-2-4-2-3-2-2-3-2-3-2-4-2-4-2-4-2-4-1-4-2-3-2-4-2-3-3-3-3-2-3-1-3-2-4 0-4 0-4 0-4 1-4 0-5 1-4 1-4 0-4 1-4-1-4 0-3-1-3-2-4-2-3-2-3-3-2-3-3-3-3-3-3-3-3-3-4-3-3-2-3-1-4-1-4 0-3 1-4 0-4 2-4 2-4 2-4 2-4 2-3 2-4 2-3 1-4 1-4 1-3 0-4-1-3-1-4-1-3-2-4-2-4-2-4-2-4-1-4-2-3-1-4 0-4 0-4 1-4 1-3 2-4 2-3 3-3 3-3 3-3 4-3 3-2 3-3 3-3 2-3 2-3 2-3 1-3 0-4 0-4 0-4 0-4-1-4 0-4-1-5 0-4 0-4 1-4 1-4 2-3 2-3 2-3 4-3 3-2 4-2 4-1 4-2 4-1 4-2 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 1-4 1-4 1-4 1-4 2-4 1-4 2-4 2-3 2-3 3-3 3-2 4-2 3-1 5 0 4-1 4 0 4 0 5 0 4 0 4 0 4-1 3-1 3-1 3-2 3-2 3-3 2-3 3-3 2-4 2-3 3-4 2-3 3-3 3-3 3-3 4-1 3-2 4 0 4 0 4 0 4 1 4 1 4 2 4 1 4 2 4 1 4 1 4 1 3 0 4-1 3 0 3-2 4-1 3-3 4-2 3-3 3-2 4-3 4-2 3-2 4-1 4-1 4-1 3 1 4 1 4 1 3 2 4 2 3 3 4 3 3 2 3 3 3 3 4 2 3 2 3 1 4 0 3 1 4-1 4 0 4-1 4-1 4-2 4-1 4-1 4-1 4 0 4 0 4 1 4 1 3 2 3 2 3 3 3 3 2 3 2 4 2 4 3 3 2 4 2 3 2 3 3 3 3 2 3 2 3 1 4 1 4 1 4 0 4 0 4 0 5 1 4 0 4 1 4 1 3 2 4 2 2 2 3 3 2 4 2 3 1 4 1 4 1 5 0 4 1 4 1 4 1 4 1 3 2 4 2 3 2 2 3 2 3 2 4 2 4 2 4 2 4 1 4 2 3 2 4 2 3 3 3 3 2 3 1 3 2 4 0 4 0 4 0 4-1 4 0 5-1 4-1 4 0 4-1 4 1 4 0 3 1 3 2 4 2 3 2 3 3 2 3 3 3 3 3 3 3 3 3 4 3 3 2 3 1 4 1 4 0 3-1 4 0 4-2 4-2 4-2 4-2 4-2 3-2 4-2 3-1 4M569 300l1 4 2 3 2 4 2 3 2 4 2 4 2 4 2 4 0 4 1 4 0 3-1 4-1 4-2 3-3 3-3 4-3 3-3 3-3 3-3 3-3 2-2 3-2 3-2 4-1 3 0 3-1 4 1 4 0 4 1 4 1 4 0 5 1 4 0 4 0 4 0 4-2 4-1 3-2 3-3 3-3 3-4 2-3 2-4 2-4 1-4 2-4 2-4 2-3 2-3 2-2 2-2 3-2 4-1 3-1 4-1 4-1 4 0 4-1 5-1 4-1 4-2 3-2 4-3 3-2 2-4 2-3 2-4 1-4 1-4 0-5 1-4 0-4 0-4 0-4 1-4 1-3 1-3 2-3 2-3 3-2 3-2 3-2 4-3 3-2 4-2 4-2 3-3 3-3 3-3 2-3 2-4 1-4 1-4 0-4 0-4-1-4-1-4-1-4-2-4-1-4-1-4 0-4-1-3 1-4 0-3 1-3 2-4 2-3 3-3 3-3 2-4 3-3 3-4 2-3 2-4 1-4 1-3 1-4-1-4-1-4-1-3-2-4-2-4-3-3-2-3-3-4-2-3-3-4-1-3-2-3 0-4-1-3 0-4 1-4 1-4 1-4 2-4 1-4 2-4 1-4 1-4 0-4 0-4 0-3-2-4-1-3-3-3-3-3-3-2-3-3-4-2-3-2-4-3-3-2-3-3-3-3-2-3-2-3-1-3-1-4-1-4 0-4 0-5 0-4 0-4 0-4-1-5 0-3-1-4-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-1-4-1-4-1-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-2-4-1-4-2-3-2-4-3-2-3-2-3-2-3-1-4-1-4 0-4 0-4 1-5 0-4 1-4 0-4 0-4 0-4 0-4-1-3-2-3-2-3-2-3-3-3-3-3-3-2-4-3-3-3-3-3-3-3-2-3-2-4-1-3-1-4 0-4 0-4 1-4 2-3 1-4 2-4 2-4 2-4 2-4 1-3 1-4 1-3 0-4-1-3-1-4-1-4-2-3-2-4-2-3-2-4-2-4-2-4-2-4 0-4-1-4 0-3 1-4 1-4 2-3 3-3 3-4 3-3 3-3 3-3 3-3 3-2 2-3 2-3 2-4 1-3 0-3 1-4-1-4 0-4-1-4-1-4 0-5-1-4 0-4 0-4 0-4 2-4 1-3 2-3 3-3 3-3 4-2 3-2 4-2 4-1 4-2 4-2 4-2 3-2 3-2 2-2 2-3 2-4 1-3 1-4 1-4 1-4 0-4 1-5 1-4 1-4 2-3 2-4 3-3 2-2 4-2 3-2 4-1 4-1 4 0 5-1 4 0 4 0 4 0 4-1 4-1 3-1 3-2 3-2 3-3 2-3 2-3 2-4 3-3 2-4 2-4 2-3 3-3 3-3 3-2 3-2 4-1 4-1 4 0 4 0 4 1 4 1 4 1 4 2 4 1 4 1 4 0 4 1 3-1 4 0 3-1 3-2 4-2 3-3 3-3 3-2 4-3 3-3 4-2 3-2 4-1 4-1 3-1 4 1 4 1 4 1 3 2 4 2 4 3 3 2 3 3 4 2 3 3 4 1 3 2 3 0 4 1 3 0 4-1 4-1 4-1 4-2 4-1 4-2 4-1 4-1 4 0 4 0 4 0 3 2 4 1 3 3 3 3 3 3 2 3 3 4 2 3 2 4 3 3 2 3 3 3 3 2 3 2 3 1 3 1 4 1 4 0 4 0 5 0 4 0 4 0 4 1 5 0 3 1 4 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 1 4 1 4 1 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 2 4 1 4 2 3 2 4 3 2 3 2 3 2 3 1 4 1 4 0 4 0 4-1 5 0 4-1 4 0 4 0 4 0 4 0 4 1 3 2 3 2 3 2 3 3 3 3 3 3 2 4 3 3 3 3 3 3 3 2 3 2 4 1 3 1 4 0 4 0 4-1 4-2 3-1 4-2 4-2 4-2 4-2 4-1 3-1 4-1 3 0 4 1 3 1 4"/><circle cx="300" cy="300" r="296" stroke-width="4.2"/><circle cx="300" cy="300" r="263" stroke-width="1.8"/></g></symbol></svg>
 <div class="tcw" id="tcw" role="dialog" aria-modal="true" aria-label="Teorema"></div>
@@ -434,7 +813,7 @@ span.med,.r-leg span.med{color:#121110}
   <div class="n" id="tutN">1 de 3</div><h3 id="tutH"></h3><div id="tutBody"></div>
   <div class="row"><button class="ghost" id="tutSkip">Salta</button><button class="main" id="tutNext">Següent</button></div>
 </div></div>
-<div class="pop" id="pop" aria-live="polite"><canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="stage">
+<div class="pop" id="pop" aria-live="polite"><canvas id="pcr" aria-hidden="true"></canvas><canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="stage">
   <div class="pills" id="popPills"></div>
   <div class="scene"><div class="pk" id="popK"></div><p class="ptitle" id="popPat">&nbsp;</p><div class="chips" id="popChips"></div><div class="psum" id="popSum"></div><div class="stamps pst" id="popStamps"></div><div class="pths" id="popTh"></div><div class="pform" id="popForm">&nbsp;</div></div>
   <div class="numwrap"><svg class="xcrack" id="xcrack" viewBox="6.5 7.5 31 29" aria-hidden="true"><defs><radialGradient id="xbl"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".55"/><stop offset=".45" stop-color="#e8582a" stop-opacity=".2"/><stop offset="1" stop-color="#b2321b" stop-opacity="0"/></radialGradient></defs>
@@ -443,7 +822,7 @@ span.med,.r-leg span.med{color:#121110}
 <g class="cold" fill="none" stroke="#7a1d0e" stroke-width=".22" stroke-linejoin="round"><polygon points="11.06,12.02 18.28,17.00 18.28,20.44 17.41,21.02 12.92,18.61"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44 26.59,21.02 31.08,18.61"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56 17.41,22.98 12.92,25.39"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56 26.59,22.98 31.08,25.39"/><polyline points="18.6,21.6 20.2,22.4 21.3,21.7 22.7,22.3 23.9,21.6 25.4,22.3"/><polyline points="21.6,17.2 22.3,18.8 21.7,20.1 22.2,21.4"/><polyline points="22.2,22.6 21.6,24 22.3,25.3 21.8,26.8"/><polyline points="11.06,12.02 9.8,10.9 9.1,11.2 8.4,10.1"/><polyline points="32.94,31.98 34.1,32.9 34.8,32.6 35.6,33.7"/></g>
 <g class="sh" style="--dx:-.55px;--dy:-.5px"><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#48413c"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#252220"/></g><g class="sh" style="--dx:.55px;--dy:-.5px"><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#48413c"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#252220"/></g><g class="sh" style="--dx:-.55px;--dy:.5px"><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#48413c"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#252220"/></g><g class="sh" style="--dx:.55px;--dy:.5px"><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#48413c"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#252220"/></g></svg><strong id="popNum"></strong></div>
   <p class="why" id="popWhy"></p><p class="skip">Toca per continuar</p>
-</div></div>
+</div><div id="pdark" aria-hidden="true"></div><div id="pflash" aria-hidden="true"></div></div>
 
 <script>
 {
@@ -594,16 +973,17 @@ try{(()=>{const N=256,idx=(x,y)=>((y+N)%N)*N+((x+N)%N);
 })()}catch(e){}
 
 function makeFX(cv){
-  let ctx=null,W=0,H=0,ps=[],raf=0,last=0,rest=null;const R=Math.random;
+  let ctx=null,W=0,H=0,ps=[],raf=0,last=0,rest=null,rain=null;const R=Math.random;
   const spr=(sz,stops)=>{const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d'),g=x.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);stops.forEach(([o,col])=>g.addColorStop(o,col));x.fillStyle=g;x.fillRect(0,0,sz,sz);return c};
-  const EM=spr(32,[[0,'rgba(255,248,220,1)'],[.22,'rgba(255,196,110,.95)'],[.55,'rgba(240,120,60,.35)'],[1,'rgba(200,60,20,0)']]);
-  const DU=spr(64,[[0,'rgba(150,135,120,.32)'],[1,'rgba(150,135,120,0)']]),DH=spr(64,[[0,'rgba(210,120,70,.28)'],[1,'rgba(210,120,70,0)']]);
+  const EM=spr(64,[[0,'rgba(255,246,220,1)'],[.18,'rgba(255,196,107,.95)'],[.45,'rgba(255,110,40,.45)'],[1,'rgba(178,50,27,0)']]);
+  const DU=spr(64,[[0,'rgba(150,135,120,.32)'],[1,'rgba(150,135,120,0)']]),DH=spr(64,[[0,'rgba(210,120,70,.3)'],[1,'rgba(210,120,70,0)']]);
   function fit(){const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(w!==W||h!==H||!ctx){W=w;H=h;cv.width=w*d;cv.height=h*d;ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0)}}
   function run(){if(!raf){fit();last=performance.now();raf=requestAnimationFrame(tick)}}
   let ne=0;
-  function add(o){if(RM())return;if(o.k==='e'){if(ne>=80)return;ne++}o.t=0;ps.push(o);run()}
+  function add(o){if(RM())return;if(o.k==='e'){if(ne>=420)return;ne++}o.t=0;ps.push(o);run()}
   function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;ctx.clearRect(0,0,W,H);
-    if(rest&&ps.filter(p=>p.rise).length<6&&R()<dt*2.5)add({k:'e',rise:1,x:rest.x+(R()-.5)*rest.w,y:rest.y,vx:(R()-.5)*8,vy:-16-R()*14,g:0,dr:0,life:3+R()*2,s:.45+R()*.3});
+    if(rest&&R()<dt*rest.rate)add({k:'e',rise:1,x:rest.x+(R()-.5)*rest.w,y:rest.y,vx:(R()-.5)*8,vy:-16-R()*14,g:0,dr:0,life:3+R()*2,s:.45+R()*.3});
+    if(rain){const e=now-rain.t0;if(e<rain.dur){const k=Math.max(0,1-e/2600);if(R()<dt*70*k)add({k:'e',rain:1,x:R()*W,y:-8,vx:(R()-.5)*24,vy:70+R()*110,g:60,dr:0,life:3+R(),s:.3+R()*.45})}else rain=null}
     ps=ps.filter(p=>{if((p.t+=dt)<p.life)return true;if(p.k==='e')ne--;return false});
     ctx.globalCompositeOperation='source-over';
     for(const p of ps){if(p.k==='e')continue;p.vx*=1-p.dr*dt;p.vy=p.vy*(1-p.dr*dt)+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const a=1-p.t/p.life;
@@ -611,24 +991,47 @@ function makeFX(cv){
       else{p.rot+=p.vr*dt;ctx.globalAlpha=Math.min(1,a*2);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(-p.s,-p.s*.6);ctx.lineTo(p.s,-p.s*.2);ctx.lineTo(-p.s*.2,p.s*.8);ctx.closePath();ctx.fill();ctx.restore()}}
     ctx.globalCompositeOperation='lighter';
     for(const p of ps){if(p.k!=='e')continue;p.vx*=1-p.dr*dt;p.vy=p.vy*(1-p.dr*dt)+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-      let a=1-p.t/p.life;if(p.rise)a=Math.sin(Math.PI*p.t/p.life)*.8;const s=16*p.s;
+      let a=1-p.t/p.life;if(p.rise||p.rain)a=Math.sin(Math.PI*p.t/p.life)*.85;const s=16*p.s;
       ctx.globalAlpha=a;ctx.drawImage(EM,p.x-s/2,p.y-s/2,s,s);
       for(let j=1;j<3;j++){const q=s*(1-j*.2);ctx.globalAlpha=a*.4/j;ctx.drawImage(EM,p.x-p.vx*.014*j-q/2,p.y-p.vy*.014*j-q/2,q,q)}}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-    if(ps.length||rest)raf=requestAnimationFrame(tick);else{raf=0;ctx.clearRect(0,0,W,H)}}
-  const dust=(x,y,n=3,hot=0)=>{for(let i=0;i<n;i++)add({k:'d',x:x+(R()-.5)*30,y:y+(R()-.5)*10,vx:(R()-.5)*40,vy:-10-R()*20,g:0,dr:2,life:.6+R()*.5,s:40+R()*40,hot})};
+    if(ps.length||rest||rain)raf=requestAnimationFrame(tick);else{raf=0;ctx.clearRect(0,0,W,H)}}
+  const dust=(x,y,n=3,hot=0,big=1)=>{for(let i=0;i<n;i++)add({k:'d',x:x+(R()-.5)*30*big,y:y+(R()-.5)*10,vx:(R()-.5)*40*big,vy:-10-R()*20,g:0,dr:2,life:.6+R()*.5,s:(40+R()*40)*big,hot})};
   const chips=(x,y,n=2,c='#8f877b',sp=1)=>{for(let i=0;i<n;i++)add({k:'s',x,y,vx:(R()-.5)*160*sp,vy:(-60-R()*120)*sp,g:600,dr:.5,life:.6+R()*.3,s:2.5+R()*3,rot:R()*6,vr:(R()-.5)*20,c})};
   return {
     sparks(x,y,n=4,sp=140){for(let i=0;i<n;i++)add({k:'e',x:x+(R()-.5)*10,y,vx:(R()-.5)*sp,vy:-R()*sp-40,g:260,dr:1.5,life:.35+R()*.3,s:.35+R()*.35})},
     dust,chips,
+    shards(x,y,n,sp=1,col='#4d4844'){for(let i=0;i<n;i++){const a=R()*Math.PI*2,v=(120+R()*260)*sp;add({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.7-120*sp,g:700,dr:.4,life:.7+R()*.4,s:2.5+R()*4*sp,rot:R()*6,vr:(R()-.5)*24,c:col})}},
     ray(x0,y0,x1,y1){for(let i=0;i<6;i++){const k=.85+R()*.3;add({k:'e',x:x0,y:y0,vx:(x1-x0)/.25*k,vy:(y1-y0)/.25*k,g:0,dr:0,life:.25,s:.4+R()*.3})}},
-    burst(x,y,w){const D=[[-1,-1],[1,-1],[-1,1],[1,1]];
-      for(let i=0;i<56;i++){const d=D[i%4],sp=150+R()*380,j=(R()-.5)*.6;add({k:'e',x:x+d[0]*R()*w*.12,y:y+d[1]*R()*w*.08,vx:(d[0]+j)*sp*.8,vy:(d[1]+j)*sp*.6-40,g:220,dr:1.2,life:.5+R()*.6,s:.4+R()*.5})}
-      for(let i=0;i<10;i++)dust(x+(R()-.5)*w*.6,y+(R()-.5)*40,1,1);
-      for(let i=0;i<12;i++){const d=D[i%4];add({k:'s',x:x+d[0]*w*.08,y:y+d[1]*20,vx:d[0]*(80+R()*200),vy:d[1]*(60+R()*120)-120,g:700,dr:.4,life:.7+R()*.3,s:2.5+R()*4,rot:R()*6,vr:(R()-.5)*24,c:'#4d4844'})}},
-    rest(r){rest=r;if(r&&!RM())run()},
-    stop(){rest=null;ps=[];ne=0;if(raf){cancelAnimationFrame(raf);raf=0}if(ctx)ctx.clearRect(0,0,W,H)}};
+    burst(x,y,n,w,sp=1){const D=[[-1,-1],[1,-1],[-1,1],[1,1]];
+      for(let i=0;i<n;i++){const d=D[i%4],v=(150+R()*380)*sp,j=(R()-.5)*.6;add({k:'e',x:x+d[0]*R()*w*.12,y:y+d[1]*R()*w*.08,vx:(d[0]+j)*v*.8,vy:(d[1]+j)*v*.6-40,g:220,dr:1.2,life:.5+R()*.6*sp,s:.4+R()*.5})}},
+    ring(x,y,n,sp){for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+R()*.2,v=sp*(.7+R()*.6);add({k:'e',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.75,g:120,dr:1.6,life:.5+R()*.5,s:.5+R()*.5})}},
+    rest(r){rest=r?{rate:2.5,...r}:null;if(r&&!RM())run()},
+    rain(dur){if(RM())return;rain={t0:performance.now(),dur};run()},
+    stop(){rest=null;rain=null;ps=[];ne=0;if(raf){cancelAnimationFrame(raf);raf=0}if(ctx)ctx.clearRect(0,0,W,H)}};
 }
+// Esquerdes del grau 4: procedurals, fins a les vores de la pantalla, en un canvas darrere del número (cracks() i paint() de l'Steve)
+const CRK=(()=>{const cv=$('pcr');let ctx=null,W=0,H=0,lines=[];
+  function init(x0,y0){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);lines=[];const R=Math.random;
+    const walk=(x,y,a,L,d0,depth)=>{const pts=[[x,y]],base=a;let dd=0;
+      while(dd<L){const sg=9+R()*15;a+=(R()-.5)*.8;a=a*.65+base*.35;x+=Math.cos(a)*sg;y+=Math.sin(a)*sg;dd+=sg;pts.push([x,y]);
+        if(x<-30||x>W+30||y<-30||y>H+30)break;
+        if(depth<2&&R()<.16)walk(x,y,a+(R()<.5?-1:1)*(.5+R()*.5),50+R()*120,d0+dd,depth+1)}
+      const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+      lines.push({pts,cum,d0,w:depth?.7:1})};
+    for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2+(R()-.5)*.35;walk(x0+Math.cos(a)*60,y0+Math.sin(a)*34,a,900,0,0)}}
+  function draw(d,rm){if(!ctx)return;ctx.clearRect(0,0,W,H);const heat=Math.max(0,1-d/1500);ctx.globalAlpha=rm?Math.min(1,d/300):1;ctx.lineJoin='round';ctx.lineCap='round';
+    for(const r of lines){const L=rm?1e9:d*4.2-r.d0;if(L<=0)continue;
+      ctx.beginPath();ctx.moveTo(r.pts[0][0],r.pts[0][1]);
+      for(let i=1;i<r.pts.length;i++){if(r.cum[i]<=L)ctx.lineTo(r.pts[i][0],r.pts[i][1]);else{const k=(L-r.cum[i-1])/(r.cum[i]-r.cum[i-1]);ctx.lineTo(r.pts[i-1][0]+(r.pts[i][0]-r.pts[i-1][0])*k,r.pts[i-1][1]+(r.pts[i][1]-r.pts[i-1][1])*k);break}}
+      ctx.globalCompositeOperation='source-over';ctx.strokeStyle='rgba(8,6,5,.95)';ctx.lineWidth=2.6*r.w;ctx.stroke();
+      ctx.globalCompositeOperation='lighter';
+      ctx.strokeStyle=`rgba(255,110,45,${.22*heat+.05})`;ctx.lineWidth=8*r.w;ctx.stroke();
+      ctx.strokeStyle=`rgba(255,170,80,${.6*heat+.08})`;ctx.lineWidth=2.6*r.w;ctx.stroke();
+      ctx.strokeStyle=`rgba(255,232,180,${.9*heat})`;ctx.lineWidth=1*r.w;ctx.stroke()}
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
+  function stop(){lines=[];if(ctx)ctx.clearRect(0,0,W,H)}
+  return {init,draw,stop}})();
 const FXP=makeFX($('fx')),FXG=makeFX($('fxg'));
 const ctr=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r]};
 
@@ -666,14 +1069,52 @@ $('tcw').addEventListener('click',()=>$('tcw').classList.remove('on'));
 // ---------- So i vibració ----------
 let AC=null,snd=true;
 try{snd=localStorage.getItem('sigmaSo')!=='0'}catch(e){}
-function ac(){if(!snd)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function ac(){if(!snd)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();AC.M=AC.createDynamicsCompressor();AC.M.threshold.value=-10;AC.M.ratio.value=6;AC.M.connect(AC.destination)}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
 function tone(f,dur=.22,type='triangle',vol=.14,delay=0){const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
-  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(a.M||a.destination);o.start(t);o.stop(t+dur+.02)}
 const SCALE=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 const note=i=>tone(SCALE[Math.min(i,SCALE.length-1)],.25,'triangle',.13);
 function chord(big){const r=big?523.25:392;[1,1.26,1.5,2].forEach((k,i)=>tone(r*k,.6,'triangle',.07,i*.02));if(big){tone(98,.5,'sine',.25);tone(130.8,.5,'sine',.15)}}
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
-function sndLabel(){$('sndBtn').textContent=snd?'So: sí':'So: no';$('sndBtn').setAttribute('aria-pressed',snd)}
+
+// Guió de so per graus (sfx() de l'Steve). Cada jugada té el seu bus: si es salta, es talla el que ja estava programat.
+function sfxKit(){const a=ac();if(!a)return null;const bus=a.createGain();bus.connect(a.M||a.destination);
+  if(!a.NB){a.NB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const nd=a.NB.getChannelData(0);let s=777;for(let i=0;i<nd.length;i++){s=(s*16807)%2147483647;nd[i]=s/1073741823.5-1}}
+  const osc=(f,at,dur,type='triangle',vol=.1,f2)=>{const o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+dur);
+    gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(vol,at+.008);gn.gain.exponentialRampToValueAtTime(.0005,at+dur);o.connect(gn).connect(bus);o.start(at);o.stop(at+dur+.05)};
+  const noise=(at,dur,vol,type,f,f2,q=1,rise)=>{const sr=a.createBufferSource();sr.buffer=a.NB;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,at);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,at+dur);fl.Q.value=q;
+    const gn=a.createGain();if(rise){gn.gain.setValueAtTime(.0005,at);gn.gain.exponentialRampToValueAtTime(vol,at+dur);gn.gain.linearRampToValueAtTime(0,at+dur+.01)}
+    else{gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(vol,at+.005);gn.gain.exponentialRampToValueAtTime(.0005,at+dur)}
+    sr.connect(fl).connect(gn).connect(bus);sr.start(at);sr.stop(at+dur+.05)};
+  const knock=(at,vol)=>{noise(at,.07,vol,'bandpass',1300,700,3);osc(170,at,.09,'sine',vol*.5)};
+  const now=()=>a.currentTime+.01;
+  return {
+    tile(i,g){const at=now(),f=SCALE[Math.min(i,7)];if(g===0)knock(at,.3);else{osc(f,at,.25,'triangle',.12);knock(at,.1);if(g>=3)osc(f/2,at,.3,'sine',.07)}},
+    pat(g,hasP){const at=now();if(g===0||!hasP){osc(110,at,.25,'sine',.1);return}
+      if(g===1)[1,1.5].forEach((k,i)=>osc(392*k,at+i*.02,.5,'triangle',.06));
+      else{const r=g>=3?523.25:392;[1,1.26,1.5,2].forEach((k,i)=>osc(r*k,at+i*.02,.6,'triangle',.07));if(g>=3){osc(98,at,.5,'sine',.22);osc(130.8,at,.5,'sine',.13)}if(g===4)osc(2093,at+.08,.5,'sine',.025)}},
+    stamp(g){if(g<1)return;const at=now();osc(120,at,.16,'sine',.2,60);noise(at,.12,.16,'lowpass',500)},
+    th(i){osc(880+i*110,now(),.12,'triangle',.05)},
+    count(g,CNT){const K=[0,4,7,10,18][g],t0=now();for(let k=1;k<=K;k++){const u=Math.sqrt(k/K);osc(520*Math.pow(2,k/K*(g===4?1.6:1)),t0+Math.max(0,CNT*u-30)/1000,.05,'triangle',.045)}},
+    pre(){const pre=now(),tc=pre+.42;noise(pre,.42,.3,'bandpass',250,4200,1.2,1);
+      const o=a.createOscillator(),f=a.createBiquadFilter(),gn=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(110,pre);o.frequency.exponentialRampToValueAtTime(880,tc);f.type='lowpass';f.frequency.value=1800;
+      gn.gain.setValueAtTime(.0005,pre);gn.gain.exponentialRampToValueAtTime(.06,tc);gn.gain.linearRampToValueAtTime(0,tc+.01);o.connect(f).connect(gn).connect(bus);o.start(pre);o.stop(tc+.05)},
+    fin(g){const tc=now();
+      if(g===0)osc(220,tc,.2,'triangle',.06);
+      if(g===1){osc(784,tc,.5,'triangle',.09);osc(1568,tc,.4,'sine',.03)}
+      if(g===2){osc(140,tc,.38,'sine',.32,55);osc(1046.5,tc,.5,'triangle',.07);noise(tc,.25,.12,'lowpass',900)}
+      if(g===3){osc(1046.5,tc,.4,'triangle',.08);osc(73.4,tc,.6,'sine',.3);noise(tc,.22,.25,'highpass',2200);noise(tc,.5,.3,'lowpass',320)}
+      if(g===4){osc(130,tc,1.2,'sine',.55,34);osc(65,tc,.9,'triangle',.16,30);
+        noise(tc,1.5,.42,'lowpass',7000,700);noise(tc,.3,.35,'highpass',2600);
+        osc(95,tc+.12,.5,'sine',.25,45);noise(tc+.12,.4,.18,'lowpass',2500,400);
+        [1046.5,1318.5,1568,2093,2637].forEach((f,i)=>osc(f,tc+.07*i,.7,'triangle',.07));
+        [523.25,659.25,784,1046.5].forEach(f=>osc(f,tc+.36,1.9,'triangle',.055));osc(130.8,tc+.36,1.9,'sine',.12)}},
+    kill(){try{bus.disconnect()}catch(e){}}};
+}
+const VIB=[12,25,45,[30,30,90],[60,40,220]];
+const GRAUF=/[?&]grau=([0-4])\b/.exec(location.search);
+const grauOf=(e,tg)=>{if(GRAUF)return +GRAUF[1];const g=e.v>=tg?4:(e.v>=tg*.5||e.combo)?3:e.v>=tg*.25?2:e.v>=tg*.1?1:0;return e.p?g:Math.min(g,2)};
+function sndLabel(){$('sndBtn').setAttribute('aria-pressed',snd);$('sndBtn').setAttribute('aria-label',snd?'So activat':'So desactivat')}
 $('sndBtn').addEventListener('click',()=>{snd=!snd;try{localStorage.setItem('sigmaSo',snd?'1':'0')}catch(e){}sndLabel();if(snd)note(4)});
 sndLabel();
 
@@ -739,42 +1180,46 @@ function refill(){while(S.hand.length<(S.hs||7)&&S.pile.length)S.hand.push(S.pil
 function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)}
 
 function theoDesc(k){const t=TH[k];return t.p?`${PAT[t.p].n} +${S.bonus[t.p]||0}, potència ×${fm(power(t.p))}`:t.d}
-function theoSlot(k){const t=TH[k];let bd='';if(t.p){const pw=power(t.p);bd=`<span class="bd">+${S.bonus[t.p]||0}${pw>1?' ×'+fm(pw):''}</span>`}
-  return `<button class="ts r-${RK(t.r)}" data-k="${k}" aria-label="${k}: ${theoDesc(k)}">${emblem(k)}<span class="nm">${k}</span>${bd}</button>`}
+const medOr=(k,px)=>PORT.has(k)?medal(k,px+'px'):`<span class="tme">${emblem(k)}</span>`;
+function theoSlot(k){const t=TH[k];let bd='';if(t.p){const pw=power(t.p),b=S.bonus[t.p]||0;if(b||pw>1)bd=`<span class="k">${b?'+'+b:''}${pw>1?'×'+fm(pw):''}</span>`}
+  return `<button class="tm" data-k="${k}" title="${k}" aria-label="${k}: ${theoDesc(k)}">${medOr(k,42)}${bd}</button>`}
 function render(){
   const tgt=target(S.tram),R=rule();
-  $('vTram').textContent=`${S.tram+1}/6`;$('vTarget').textContent=fmt(tgt);
+  $('vTram').textContent=S.tram+1;$('vTicks').innerHTML=[0,1,2,3,4,5].map(i=>`<i${i<S.tram?' class="on"':i===S.tram?' class="now"':''}></i>`).join('');$('vTarget').textContent=fmt(tgt);
   const dots=(n,m)=>Array.from({length:Math.max(n,m||0)},(_,i)=>`<i class="dot${i<n?'':' o'}"></i>`).join('');
   $('vPlays').innerHTML=dots(S.plays,S.p0);$('vPlays').setAttribute('aria-label',S.plays+' jugades');$('vDisc').innerHTML=dots(S.disc,S.d0);$('vDisc').setAttribute('aria-label',S.disc+' descarts');$('vSig').textContent=S.sigma;
-  $('vPara').hidden=!R;if(R)$('vPara').innerHTML=`<b>PARADOXA</b> · ${R.d}`;
+  $('vPara').hidden=!R;if(R)$('vPara').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div>`;
   const sc=S.disp??S.score;$('vBar').style.width=Math.min(100,100*sc/tgt)+'%';
-  $('vScore').textContent=fmt(sc);const left=Math.max(0,tgt-sc);$('vLeft').textContent=left?fmt(left):'Fet!';$('vLeft').parentElement.classList.toggle('done',!left);
+  $('vScore').textContent=fmt(sc);{const n=(fmt(sc)+fmt(tgt)).length;$('vScoreW').className='v'+(n>9?' s':n>7?' m':'')}const left=Math.max(0,tgt-sc);$('vLeft').textContent=left?fmt(left):'Fet!';$('vLeft').parentElement.classList.toggle('done',!left);
   $('hand').style.gridTemplateColumns=`repeat(${Math.max(7,S.hand.length)},minmax(0,1fr))`;
   $('hand').innerHTML=S.hand.map((t,i)=>{const v=V(t),c=C(t);return `<button class="t${c?' '+STN[c]:''}${S.sel.has(i)?' sel':''}${v>9?' big':''}${S.fg[v]?' fg':''}" style="--sx:${(t*73)%220};--sy:${(t*151)%220}" data-i="${i}" aria-pressed="${S.sel.has(i)}"${c?` aria-label="${v}, ${STN[c].slice(2)}"`:''}>${v}</button>`}).join('');
   const vals=[...S.sel].map(i=>S.hand[i]);
   let pv=0;$('eHint').className='hint';
-  if(!vals.length){$('ePat').innerHTML='';$('eForm').innerHTML='0';$('eHint').textContent=`Toca fitxes per triar-les (fins a ${maxSel()})`}
+  if(!vals.length){$('ePat').textContent='';$('ePat').className='pat';$('eForm').innerHTML='';$('eForm').className='formula';$('eHint').innerHTML=`Tria <b>de 3 a ${maxSel()} fitxes</b> que facin un patró`}
   else{const e=evaluate(vals);pv=e.v;
-    $('ePat').innerHTML=e.p?(e.combo?'<span class="combo-k">COMBO</span>':'')+`<span class="stamps">${e.parts.map((x,i)=>`${i?'<span class="x">×</span>':''}<span class="stamp" style="--r:${i%2?1.2:-1.4}deg">${PAT[x.p].n} ×${fm(x.m)}</span>`).join('')}</span>`:'<span class="nopat">Sense patró</span>';
-    $('eForm').innerHTML=`${e.s} <em>×</em> ${fm(e.m)}<small>= ${fmt(e.v)} punts</small>`;
+    $('ePat').className='pat'+(e.p?'':' no');$('ePat').textContent=e.p?(e.combo?'Combo · ':'')+e.parts.map(x=>`${PAT[x.p].n} ×${fm(x.m)}`).join(' × ')+(e.extras.length?' · '+e.extras.join(' · '):''):'Sense patró';
+    const fl=(String(e.s)+fm(e.m)+fmt(e.v)).length;$('eForm').className='formula'+(fl>11?' s':fl>8?' m':'');
+    $('eForm').innerHTML=`${e.s}<span class="x">×</span>${fm(e.m)}<span class="x">=</span><span class="r">${fmt(e.v)}</span>`;
     if(sc<tgt&&sc+e.v>=tgt){$('eHint').className='hint ok';$('eHint').textContent='✓ N’hi ha prou per superar el tram'}
     else $('eHint').textContent=e.p?'':'Mira la llista de patrons: amb 3, 4 o 5 fitxes multipliques.'}
   $('vBar2').style.width=Math.min(100,100*(sc+pv)/tgt)+'%';$('vBar2').classList.toggle('reach',pv>0&&sc+pv>=tgt);
-  $('playBtn').disabled=!vals.length;$('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;
-  $('theos').innerHTML=S.owned.map(theoSlot).join('')+'<span class="ts empty" aria-hidden="true"></span>'.repeat(Math.max(0,SLOTS-S.owned.length));
+  $('playBtn').disabled=!vals.length;$('playBtn').innerHTML=vals.length?`Juga<span class="pts">+${fmt(pv)}</span>`:'Juga';
+  $('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;$('discBtn').innerHTML=`Descarta<small>${S.disc}</small>`;
+  $('theos').innerHTML='<span class="cap">Teoremes</span>'+S.owned.map(theoSlot).join('')+'<span class="sock" aria-hidden="true"></span>'.repeat(Math.max(0,SLOTS-S.owned.length));
   const hs=S.hist.filter(h=>h.tram===S.tram);
-  $('hist').innerHTML=hs.length?hs.map(histItem).join(''):'<li><span class="eqs">Encara no has jugat cap jugada en aquest tram.</span></li>';
-  $('bagInfo').textContent=`Bossa: ${S.bag.length} fitxes · en queden ${S.pile.length} per robar`;
+  $('hist').innerHTML=hs.length?'<span class="cap">Aquest tram</span>'+hs.map(h=>`<li><span class="tl">${h.t.join(' ')}</span><span class="p${h.p?'':' no'}">${h.p?(h.combo?'Combo · ':'')+h.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(h.m):'Sense patró'}</span><span class="v">${fmt(h.v)}</span></li>`).join(''):'';
+  $('bagInfo').innerHTML=`<img src="${bagImg(S.bagKey,'sencera')}" alt="">${S.pile.length} a la bossa`;
 }
 
 $('hand').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const i=+b.dataset.i;
   if(S.sel.has(i))S.sel.delete(i);else if(S.sel.size<maxSel()){S.sel.add(i);ac()}render()});
 
-$('theos').addEventListener('click',e=>{const b=e.target.closest('.ts[data-k]');if(!b)return;$('eHint').className='hint';$('eHint').textContent=`${b.dataset.k}: ${theoDesc(b.dataset.k)}`});
+$('theos').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;$('eHint').className='hint';$('eHint').textContent=`${b.dataset.k}: ${theoDesc(b.dataset.k)}`});
 let combosSeen=[];try{combosSeen=JSON.parse(localStorage.getItem('sigmaCombos')||'[]')}catch(e){}
 let bestEver=0;try{bestEver=+localStorage.getItem('sigmaBest')||0}catch(e){}
 
 $('playBtn').addEventListener('click',()=>{
+  if(S.plays<=0||!S.sel.size||S.disp!=null)return;
   const vals=[...S.sel].map(i=>S.hand[i]),e=evaluate(vals);
   S.score+=e.v;S.total+=e.v;S.plays--;S.played++;if(hasE('sigmapat'))S.sigma+=2*e.ps.length;
   for(const p of e.ps){S.log.push(p);for(const t of THEOS)if(t.p===p&&has(t.k)){S.bonus[p]=(S.bonus[p]||0)+1;S.uses[p]=(S.uses[p]||0)+1}}
@@ -794,6 +1239,7 @@ $('playBtn').addEventListener('click',()=>{
     else render()});
 });
 $('discBtn').addEventListener('click',()=>{
+  if(S.disc<=0||!S.sel.size||S.disp!=null)return;
   S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();S.disc--;refill();render()});
 
 function why(e,t){
@@ -823,9 +1269,10 @@ function contrib(e){const c=[];
   for(const x of e.extras){const [k,m]=x.split(' ');c.push([k,m])}
   return c.slice(0,5)}
 function playAnim(e,t,extra,done){
-  const p=$('pop'),num=$('popNum'),R=rule(),rm=RM(),xc=$('xcrack');
-  timers.forEach(clearTimeout);timers=[];FXP.stop();
-  const zero=x=>R?.k==='even0'&&x%2===0,big=e.combo||e.v>=target(S.tram)*.5,cs=contrib(e);
+  const p=$('pop'),num=$('popNum'),R=rule(),rm=RM(),xc=$('xcrack'),stage=p.querySelector('.stage'),dk=$('pdark'),fl=$('pflash');
+  timers.forEach(clearTimeout);timers=[];FXP.stop();CRK.stop();
+  const zero=x=>R?.k==='even0'&&x%2===0,g=grauOf(e,target(S.tram)),cs=contrib(e);
+  let K=sfxKit();
   $('popPills').innerHTML=(extra.includes('COMBO NOU')?'<span class="pill hot">COMBO NOU!</span>':'')+(extra.includes('Rècord')?'<span class="pill ln">Rècord personal</span>':'');$('popPills').classList.remove('in');
   $('popK').textContent=`TRAM ${S.tram+1} · ${S.plays?'JUGADA '+S.played:'ÚLTIMA JUGADA'}`;
   $('popPat').innerHTML='&nbsp;';
@@ -833,36 +1280,70 @@ function playAnim(e,t,extra,done){
   $('popSum').innerHTML='Suma <b>0</b>';
   $('popStamps').innerHTML=e.p?e.parts.map((x,i)=>`${i?'<span class="x">×</span>':''}<span class="stamp" style="--r:${i%2?1.2:-1.4}deg">${PAT[x.p].n} ×${fm(x.m)}</span>`).join(''):'';
   $('popTh').innerHTML=cs.map(([k,m])=>`<span class="pth">${emblem(k)}<b>${k}</b><i>${m}</i></span>`).join('');
-  $('popForm').innerHTML='&nbsp;';num.textContent='';num.className='';num.style.transform='';$('popWhy').textContent='';
-  xc.classList.remove('on','cool');p.classList.remove('shake','lit');p.classList.add('on');
+  $('popForm').innerHTML='&nbsp;';num.getAnimations().forEach(a=>a.cancel());num.textContent='';num.className='';num.style.cssText='';$('popWhy').textContent='';
+  stage.style.transform='';dk.style.opacity=0;fl.style.opacity=0;
+  xc.classList.remove('on','cool');p.classList.remove('shake','lit','hot');p.dataset.g=g;p.style.setProperty('--lit',[0,0,.5,1,1.6][g]);p.classList.add('on');
   const chips=[...$('popChips').children],stamps=[...$('popStamps').querySelectorAll('.stamp')],ths=[...$('popTh').children];
-  let run=0,closed=false,live=true,cracked=false;
+  let run=0,closed=false,live=true,tc=0,preAt=0,raf=0;
   const at=(ms,f)=>timers.push(setTimeout(f,ms));
   const title=()=>{$('popPat').textContent=e.p?e.ps.map(x=>PAT[x].n).join(' × '):'Sense patró'};
-  const crack=()=>{if(cracked)return;cracked=true;const [x,y,r]=ctr(num);xc.classList.add('on');p.classList.add('lit');
-    if(!rm){p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');FXP.burst(x,y,Math.min(innerWidth,560))}
-    tone(1046.5,.4,'triangle',.08);tone(73.4,.6,'sine',.22);buzz([30,30,90]);
-    at(rm?300:520,()=>{xc.classList.add('cool');FXP.rest({x,y:y+r.height*.4,w:Math.min(innerWidth,420)})})};
-  const final=()=>{live=false;chips.forEach(c=>c.classList.add('lit'));stamps.forEach(s=>s.classList.add('in'));ths.forEach(s=>s.classList.add('fire'));title();
+  // un sol rellotge per a la sacsejada, l'enfosquiment previ, el flaix i les esquerdes del grau 4
+  const SHK=[[0,0],[0,0],[2,160],[4,240],[13,750]][g];
+  const loop=now=>{let sx=0,sy=0;
+    if(preAt&&!tc){const k=Math.min(1,(now-preAt)/420);dk.style.opacity=.6*k*k;num.style.transform=`translateX(${Math.sin(now*1.7)*1.5}px) scale(${1-.07*k})`;sx=Math.sin(now*.9)*1.4*k;sy=Math.cos(now*1.13)*1.1*k}
+    if(tc){const d=now-tc;
+      if(!rm&&d<SHK[1]){const k=g===4?Math.exp(-d/210):1-d/SHK[1];sx=Math.sin(d*.21)*SHK[0]*k;sy=Math.cos(d*.27)*SHK[0]*.7*k}
+      if(g===4){if(!rm&&d<260){fl.style.background=d<60?'rgb(255,246,228)':'rgb(255,150,80)';fl.style.opacity=(d<60?.9:.55)*(1-d/260)}else fl.style.opacity=0;CRK.draw(d,rm)}
+      if(d>(g===4?1600:SHK[1]+20)){stage.style.transform='';fl.style.opacity=0;raf=0;return}}
+    stage.style.transform=sx||sy?`translate(${sx.toFixed(2)}px,${sy.toFixed(2)}px)`:'';
+    raf=requestAnimationFrame(loop)};
+  const tick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  const final=sk=>{if(!live)return;live=false;if(sk&&K){K.kill();K=sfxKit()}
+    preAt=0;dk.style.opacity=0;num.style.transform='';
+    chips.forEach(c=>c.classList.add('lit'));stamps.forEach(s=>s.classList.add('in'));ths.forEach(s=>s.classList.add('fire'));title();
     $('popSum').innerHTML=`Suma <b>${e.s}</b>`;$('popForm').textContent=`${e.s} × ${fm(e.m)} =`;
-    num.textContent=fmt(e.v);num.style.transform='';num.classList.toggle('huge',big);$('popWhy').textContent=why(e,t);$('popPills').classList.add('in');
-    if(big)crack()};
-  const close=()=>{if(closed)return;closed=true;timers.forEach(clearTimeout);timers=[];FXP.stop();p.classList.remove('on','shake','lit');xc.classList.remove('on','cool');p.onclick=null;done()};
-  const TS=rm?90:150;
-  chips.forEach((c,i)=>at(i*TS,()=>{c.classList.add('lit');run+=tileVal(t[i]);$('popSum').innerHTML=`Suma <b>${run}</b>`;num.textContent=fmt(run);note(i);buzz(12);
-    if(!zero(t[i])){const [x,,r]=ctr(c);FXP.sparks(x,r.top+4,3+(i%2))}}));
-  let T=t.length*TS+160;
-  at(T,()=>{title();if(e.p){chord(e.combo);buzz(e.combo?[40,40,80]:45)}});
-  stamps.forEach((s,i)=>at(T+i*130,()=>{s.classList.add('in');const [x,,r]=ctr(s);FXP.dust(x,r.bottom-4,3);FXP.chips(x,r.bottom,2)}));
+    num.textContent=fmt(e.v);$('popWhy').textContent=why(e,t);$('popPills').classList.add('in');
+    tc=performance.now();
+    const SH0='0 2px 0 rgba(0,0,0,.65),0 0 28px rgba(0,0,0,.9)',COL=['#cfc8be','#ece7e0','#f6dcc0','#f2805f','#f2805f'][g],
+      SH=[SH0,SH0,'0 2px 0 rgba(0,0,0,.65),0 0 18px rgba(255,140,60,.45)','0 3px 0 #8a2310,0 0 30px rgba(0,0,0,.95)','0 3px 0 #8a2310,0 0 30px rgba(255,106,42,.55)'][g];
+    num.style.color=COL;num.style.textShadow=SH;
+    const pk=[0,200,260,350,260][g],s0=[1,1.06,1.09,1.12,2.6][g];
+    if(pk&&!rm)num.animate([{transform:`scale(${s0})`},{transform:'scale(1)'}],{duration:pk,easing:g===4?'cubic-bezier(.34,1.56,.64,1)':'cubic-bezier(.33,1,.68,1)'});
+    if(g===4)num.animate([{color:'rgb(255,246,226)',textShadow:'0 3px 0 #8a2310,0 0 60px rgba(255,106,42,1)'},{color:COL,textShadow:SH}],{duration:900});
+    if(g>=2)p.classList.add('lit');if(g>=3)p.classList.add('hot');
+    K&&K.fin(g);buzz(VIB[g]);
+    const [x,y]=ctr(num),W=innerWidth,Rn=Math.random;
+    if(g===0)FXP.dust(x,y+20,2,0,.8);
+    if(g===1)FXP.sparks(x,y-30,10,170);
+    if(g===2){FXP.sparks(x,y-30,14,230);FXP.ring(x,y,18,170);FXP.rest({x,y:y+40,w:Math.min(W,220),rate:2.5})}
+    if(g===3){FXP.burst(x,y,56,Math.min(W,375));for(let i=0;i<10;i++)FXP.dust(x+(Rn()-.5)*220,y+(Rn()-.5)*40,1,1);FXP.shards(x,y,12);FXP.rest({x,y:y+50,w:Math.min(W,300),rate:4});
+      xc.classList.add('on');at(rm?300:520,()=>xc.classList.add('cool'))}
+    if(g===4){FXP.burst(x,y,150,Math.min(W,375),1.5);FXP.ring(x,y,40,520);for(let i=0;i<22;i++)FXP.dust(x+(Rn()-.5)*340,y+(Rn()-.5)*90,1,1,1.6);FXP.shards(x,y,38,1.5);
+      FXP.rest({x,y:y+60,w:Math.min(W,375),rate:9});FXP.rain(2800);CRK.init(x,y);
+      at(120,()=>{FXP.burst(x,y,80,Math.min(W,375),1.1);FXP.shards(x,y,14,1.1,'#6b645c')})}
+    if(g>=2)tick();
+    if(g<3)at(sk?900:[900,1100,1600][g],close)};
+  const close=()=>{if(closed)return;closed=true;timers.forEach(clearTimeout);timers=[];FXP.stop();CRK.stop();if(raf){cancelAnimationFrame(raf);raf=0}
+    stage.style.transform='';dk.style.opacity=0;fl.style.opacity=0;p.classList.remove('on','shake','lit','hot');xc.classList.remove('on','cool');p.onclick=null;done()};
+  // temps: plan(c,g) de l'Steve
+  const TS=g===0?110:150,T0=250;
+  chips.forEach((c,i)=>at(T0+i*TS,()=>{c.classList.add('lit');run+=tileVal(t[i]);$('popSum').innerHTML=`Suma <b>${run}</b>`;num.textContent=fmt(run);K&&K.tile(i,g);
+    if(!zero(t[i])){const [x,,r]=ctr(c);if(g===0)FXP.dust(x,r.bottom,1,0,.6);else FXP.sparks(x,r.top+4,[0,2,4,4,5][g]+(i%2))}}));
+  let T=T0+t.length*TS+160;
+  at(T,()=>{title();K&&K.pat(g,!!e.p)});
+  stamps.forEach((s,i)=>at(T+i*130,()=>{s.classList.add('in');K&&K.stamp(g);if(g<1)return;const [x,,r]=ctr(s);FXP.dust(x,r.bottom-4,3);if(g>=2)FXP.shards(x,r.bottom-4,2,.6,'#8f877b')}));
   T+=stamps.length*130+(stamps.length?80:0);
-  if(ths.length){ths.forEach((s,i)=>at(T+i*110,()=>{s.classList.add('fire');const [x,y]=ctr(s),[fx,fy]=ctr($('popForm'));FXP.ray(x,y,fx,fy);tone(880+i*110,.12,'triangle',.05)}));T+=ths.length*110+140}
+  if(ths.length){ths.forEach((s,i)=>at(T+i*110,()=>{s.classList.add('fire');const [x,y]=ctr(s),[fx,fy]=ctr($('popForm'));FXP.ray(x,y,fx,fy);K&&K.th(i)}));T+=ths.length*110+140}
   at(T,()=>{$('popForm').textContent=`${e.s} × ${fm(e.m)} =`;num.textContent=fmt(e.s)});
-  const T2=T+260,CNT=rm?600:650;
-  at(T2,()=>{const t0=performance.now();
-    const step=now=>{if(!live)return;const k=Math.min(1,(now-t0)/CNT),q=k*k;num.textContent=fmt(e.s+(e.v-e.s)*q);if(!rm)num.style.transform=`scale(${.9+.18*q})`;
-      if(k<1)requestAnimationFrame(step);else final()};requestAnimationFrame(step)});
-  if(!big)at(T2+CNT+1500,close);
-  p.onclick=()=>{if(live){timers.forEach(clearTimeout);timers=[];final();if(!big)at(900,close)}else close()};
+  const T2=T+260,CNT=[0,320,520,700,1150][g];
+  if(!CNT)at(T2,()=>final(false));
+  else at(T2,()=>{K&&K.count(g,CNT);const t0=performance.now();
+    const step=now=>{if(!live)return;const k=Math.min(1,(now-t0)/CNT);num.textContent=fmt(Math.round(e.s+(e.v-e.s)*k*k));
+      if(k<1)requestAnimationFrame(step);else final(false)};requestAnimationFrame(step)});
+  if(CNT)at(T2+CNT+40,()=>final(false));  // reserva: si el rAF s'atura (pestanya en segon pla), el clímax arriba igualment
+  // grau 4: la inspiració abans de l'esclat (420 ms)
+  if(g===4)at(T2+CNT-420,()=>{if(!live)return;K&&K.pre();if(!rm){preAt=performance.now();tick()}});
+  p.onclick=()=>{if(live){timers.forEach(clearTimeout);timers=[];final(true)}else close()};
 }
 
 // ---------- Taller ----------
@@ -877,39 +1358,44 @@ function drawOpts(){
 function shop(){
   const interest=Math.min(hasE('interest6')?6:3,Math.floor(S.sigma/5)),left=S.plays;
   const inc=S.level>=7?2:3;S.sigma+=inc+left+interest;
-  S.sigMsg=`+${inc} per superar el tram${left?`, +${left} per ${left===1?'la jugada':'les jugades'} que no has fet`:''}${interest?`, +${interest} d'interès`:''}`;
-  $('shopTitle').textContent=`Tram ${S.tram+1} superat · ${fmt(S.score)} punts`;
+  S.sigParts=[[inc,'tram']].concat(left>0?[[left,left===1?'jugada':'jugades']]:[],interest?[[interest,'interès']]:[]);
+  $('shopTitle').innerHTML=`Tram ${S.tram+1} superat<small>${fmt(S.score)} punts de ${fmt(target(S.tram))}</small>`;
   S.opts=drawOpts();
   const legs=THEOS.filter(t=>t.r==='llegendari'&&!has(t.k));S.leg=legs.length?legs[ri(0,legs.length-1)]:null;
-  shopPick=null;forgeSel=[];forgesLeft=1;show('sShop');renderShop();
+  shopPick=null;forgeSel=[];forgesLeft=1;forgesUsed=0;show('sShop');renderShop();
 }
 function tDesc(t){if(!t.p)return t.d;const P=PAT[t.p];return `Potencia el patró ${P.n} (${P.ex}…: ${P.d}). +2 al multiplicador, i cada cop que el jugues, +1 i ×1,25 de potència.`}
+let forgesUsed=0;
+const cardDesc=t=>t.p?`Potencia ${PAT[t.p].n}: +2, i creix cada cop.`:t.d;
 const slotsUsed=()=>S.owned.length+(shopPick!==null&&shopPick>=0?1:0);
 function renderShop(){
-  const full=S.owned.length>=SLOTS;
-  $('sigLine').innerHTML=`<b>${S.sigma} Σ</b><br>${S.sigMsg}.`;
+  const full=S.owned.length>=SLOTS,price=c=>`<span class="price"><span class="coin sm">Σ</span>${c}</span>`;
+  $('sigLine').innerHTML=`<span class="cap">Tens</span><div class="bal"><span class="coin">Σ</span><span>${S.sigma}</span></div><div class="how">${S.sigParts.map(([n,t])=>`<span><b>+${n}</b> ${t}</span>`).join('')}</div>`;
+  $('shopSlots').innerHTML=Array.from({length:SLOTS},(_,i)=>`<i${i<slotsUsed()?'':' class="o"'}></i>`).join('');
   $('shopCards').innerHTML=full?'<div class="empty">Ja tens 5 teoremes, el màxim.</div>':
-    S.opts.map((t,i)=>`<button class="card r-${RK(t.r)}${PORT.has(t.k)?' hasp':''}${shopPick===i?' sel':''}" data-i="${i}">${PORT.has(t.k)?medal(t.k):`<div class="emb">${emblem(t.k)}</div>`}<div><span class="rar${t.r==='de risc'?' l':''}">${t.r}</span><b>${t.k}</b><span>${tDesc(t)}</span></div></button>`).join('')+
-    `<button class="card nocard${shopPick===-1?' sel':''}" data-i="-1"><b>Cap</b><span>No me n'emporto cap.</span></button>`;
-  const L=S.leg,room=slotsUsed()<SLOTS;
+    S.opts.map((t,i)=>`<button class="card r-${RK(t.r)}${shopPick===i?' sel':shopPick!==null&&shopPick>=0?' dim':''}" data-i="${i}">${medOr(t.k,62)}<span class="rar">${t.r}</span><b>${t.k}</b><span class="d">${cardDesc(t)}</span></button>`).join('');
+  $('shopNone').innerHTML=full?'':`<button class="none${shopPick===-1?' sel':''}" data-i="-1">No me n’emporto cap</button>`;
+  const L=S.leg,room=slotsUsed()<SLOTS,lc=legCost();
   $('buy').innerHTML=
-    `<button class="ghost" id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div>Remena els teoremes<span>Tres cartes noves per triar</span></div><i>${COST.reroll} Σ</i></button>`+
-    (L?`<button class="ghost leg" id="bLeg" ${S.sigma<legCost()||!room?'disabled':''}><div><span class="rar l">llegendari</span>${L.k}<span>${L.d}${room?'':' (no et queda cap lloc lliure)'}</span></div><i>${legCost()} Σ</i><span class="shn" aria-hidden="true"></span></button>`:'')+
-    `<button class="ghost" id="bForge" ${S.sigma<COST.forge?'disabled':''}><div>Una forja més<span>Fusiona dues fitxes més en aquest taller</span></div><i>${COST.forge} Σ</i></button>`;
-  $('forgeHint').textContent=forgesLeft?`Toca dues fitxes. El resultat no pot passar de 99. ${forgesLeft===1?'Et queda 1 forja.':`Et queden ${forgesLeft} forges.`}`:'Ja has forjat. Pots comprar una forja més amb Σ.';
+    `<button id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div><b>Remena els teoremes</b><span class="s">Tres cartes noves</span></div>${price(COST.reroll)}</button>`+
+    (L?`<button class="leg" id="bLeg" ${S.sigma<lc||!room?'disabled':''}>${medOr(L.k,48)}<div><span class="rar">Llegendari</span><b>${L.k}</b><span class="s">${L.d}</span>${!room?'<span class="need">No et queda cap lloc lliure</span>':S.sigma<lc?`<span class="need">Et falten ${lc-S.sigma} Σ</span>`:''}</div>${price(lc)}</button>`:'')+
+    `<button id="bForge" ${S.sigma<COST.forge?'disabled':''}><div><b>Una forja més</b><span class="s">Fusiona dues fitxes més aquí</span></div>${price(COST.forge)}</button>`;
+  $('forgeFl').innerHTML='<i></i>'.repeat(forgesLeft)+'<i class="o"></i>'.repeat(forgesUsed);
+  const [a,b]=forgeSel.map(i=>V(S.bag[i])),two=forgeSel.length===2&&forgesLeft>0;
+  $('forgeHint').innerHTML=!forgesLeft?'Ja has forjat. Pots comprar una forja més amb Σ.':two?`${forgesLeft===1?'Et queda <b>1 forja</b>':`Et queden <b>${forgesLeft} forges</b>`}. El ${a} i el ${b}: tria si les sumes o les multipliques.`:'Fusiona dues fitxes de la bossa en una. Toca’n dues: el resultat no pot passar de <b>99</b>.';
   const hi=S.hot!=null?S.bag.lastIndexOf(S.hot):-1;
   $('bag').innerHTML=S.bag.map((t,i)=>{const v=V(t),c=C(t);return `<button class="t${c?' '+STN[c]:''}${forgeSel.includes(i)?' sel':''}${v>9?' big':''}${S.fg[v]?' fg':''}${i===hi?' molten':''}" style="--sx:${(t*73)%220};--sy:${(t*151)%220}" data-i="${i}" ${forgesLeft||i===hi?'':'disabled'}><span>${v}</span></button>`}).join('');
   if(hi>=0){S.hot=null;const el=$('bag').children[hi];requestAnimationFrame(()=>{const r=el.getBoundingClientRect();FXG.sparks(r.left+r.width/2,r.top+r.height*.3,7,180)})}
-  const [a,b]=forgeSel.map(i=>V(S.bag[i])),two=forgeSel.length===2&&forgesLeft>0;
-  $('fSum').textContent=two?`Suma ${a}+${b} = ${a+b}`:'Suma';$('fMul').textContent=two?`Producte ${a}×${b} = ${a*b}`:'Producte';
-  $('fSum').disabled=!two||a+b>CAP;$('fMul').disabled=!two||a*b>CAP;
+  const op=(id,n,sym,v)=>{const el=$(id),over=two&&v>CAP;el.disabled=!two||over;el.classList.toggle('over',over);el.innerHTML=two?`<span class="fq">${a}${sym}${b}<em>=${v}</em></span>`:`<span class="op">${n}</span>`;el.setAttribute('aria-label',two?`${n}: ${a}${sym}${b} = ${v}`:n)};
+  op('fSum','Suma','+',a+b);op('fMul','Producte','×',a*b);
   const nt=S.tram+1,R=rule(nt);
-  $('nextInfo').innerHTML=`<b>Tram ${nt+1}</b> · objectiu ${fmt(target(nt))} punts${R?`<br><b style="color:var(--acc)">PARADOXA</b> · ${R.d}`:''}`;
+  $('nextInfo').innerHTML=`<span class="cap">Ara ve</span><span></span><div class="tg">Tram ${nt+1}<small>objectiu ${fmt(target(nt))}</small></div>`+(R?`<div class="para"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div></div>`:'');
   $('nextBtn').disabled=!full&&shopPick===null;
   $('nextBtn').textContent=!full&&shopPick===null?'Tria un teorema (o cap)':'Següent tram';
 }
 function applyTheo(t){S.owned.push(t.k);if(!(t.k in P.th)){P.th[t.k]=0;S.newTh.push(t.k);saveP()}if(t.p)S.bonus[t.p]=(S.bonus[t.p]||0)+2;else if(t.e==='flat1')S.flat+=1;else if(t.e==='factor1.5')S.factor*=1.5;else if(t.e==='x3minusplay')S.factor*=2;else if(t.e==='x2nodisc')S.factor*=1.5;else if(t.e==='interest6')S.sigma+=5;else if(t.e==='cubes')S.bonus.quadrats=(S.bonus.quadrats||0)+2}
 $('shopCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;shopPick=+c.dataset.i;renderShop()});
+$('shopNone').addEventListener('click',e=>{const c=e.target.closest('.none');if(!c)return;shopPick=-1;renderShop()});
 $('buy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.id==='bReroll'){S.sigma-=COST.reroll;S.opts=drawOpts();shopPick=null}
   else if(b.id==='bLeg'){S.sigma-=legCost();applyTheo(S.leg);S.leg=null;chord(true)}
@@ -918,7 +1404,7 @@ $('buy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 $('bag').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||!forgesLeft)return;const i=+b.dataset.i;
   forgeSel=forgeSel.includes(i)?forgeSel.filter(x=>x!==i):[...forgeSel,i].slice(-2);renderShop()});
 function forge(op){const [i,j]=forgeSel,a=V(S.bag[i]),b=V(S.bag[j]);const v=op==='+'?a+b:a*b,nt=v+1000*C(S.bag[i]);
-  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(nt);S.bag.sort(tsort);forgeSel=[];forgesLeft--;P.forged++;saveP();S.fg[v]=(S.fg[v]||0)+1;S.hot=nt;note(5);tone(196,.35,'sine',.12);buzz(30);renderShop()}
+  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(nt);S.bag.sort(tsort);forgeSel=[];forgesLeft--;forgesUsed++;P.forged++;saveP();S.fg[v]=(S.fg[v]||0)+1;S.hot=nt;note(5);tone(196,.35,'sine',.12);buzz(30);renderShop()}
 $('fSum').addEventListener('click',()=>forge('+'));$('fMul').addEventListener('click',()=>forge('×'));
 $('nextBtn').addEventListener('click',()=>{
   if(shopPick!==null&&shopPick>=0&&S.owned.length<SLOTS)applyTheo(S.opts[shopPick]);
@@ -928,15 +1414,23 @@ $('nextBtn').addEventListener('click',()=>{
 function end(won){
   const main=Object.entries(S.log.reduce((m,p)=>(m[p]=(m[p]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0];
   const passed=won?6:S.tram;
-  $('endTitle').textContent=won?`Pujada completa: ${fmt(S.total)}`:`Fi al tram ${S.tram+1}`;
-  $('endText').textContent=(won?'Has superat els 6 trams. ':`T'han faltat ${fmt(target(S.tram)-S.score)} punts. `)+
-    `Punts totals: ${fmt(S.total)}.`+(S.best?` Millor jugada: ${S.best.t.join(' ')}, ${fmt(S.best.v)} punts.`:'')+(main?` El teu patró: ${PAT[main[0]].n}.`:'')+(S.owned.length?` Teoremes: ${S.owned.join(', ')}.`:'');
+  const MES=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'],MC=['gen.','febr.','març','abr.','maig','juny','jul.','ag.','set.','oct.','nov.','des.'];
+  const dd=S.daily?new Date(Math.floor(S.seed/1e4),Math.floor(S.seed/100)%100-1,S.seed%100):new Date();
+  $('endCtx').textContent=S.daily?`Partida del dia · ${dd.getDate()} ${/^[aeiou]/.test(MES[dd.getMonth()])?"d'":'de '}${MES[dd.getMonth()]}`:`Partida lliure · ${BG[S.bagKey].n} Σ${S.level}`;
+  $('endTitle').textContent=won?'Pujada completa':`Fi al tram ${S.tram+1}`;
+  $('endClimb').className='climb'+(won?' won':'');$('endClimb').setAttribute('aria-label',`${passed} de 6 trams`);
+  $('endClimb').innerHTML=[0,1,2,3,4,5].map(i=>i<passed?'<i class="on"></i>':i===passed&&!won?'<i class="fell"></i>':'<i></i>').join('');
+  const tt=fmt(S.total);$('vTotal').textContent=tt;$('vTotal').className='v'+(tt.length>6?' s':tt.length>5?' m':'');
+  const B0=S.best,lbl=h=>h.p?(h.combo?'Combo · ':'')+h.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(h.m):'Sense patró';
+  $('endText').innerHTML=(B0?`<li><span class="cap">Millor jugada</span><div class="best"><span class="tl">${B0.t.join(' ')}</span><span class="p">${lbl(B0)}</span><span class="eqs">${B0.s} × ${fm(B0.m)} = <b>${fmt(B0.v)}</b></span></div></li>`:'')+
+    (main?`<li><span class="cap">El teu patró</span><span class="nm">${PAT[main[0]].n}</span></li>`:'')+
+    (S.owned.length?`<li><span class="cap">Teoremes</span><div class="meds">${S.owned.map(k=>`<span title="${k}">${medOr(k,34)}</span>`).join('')}</div></li>`:'');
   P.games++;if(won)P.wins++;
   for(const k of S.owned)P.th[k]=Math.max(P.th[k]||0,S.total);
   if(S.total>P.bestGame)P.bestGame=S.total;
-  const lines=S.newTh.map(k=>`Teorema nou al Llibre: ${k}`).concat(S.newCombos.map(k=>`Combo nou: ${comboName(k)}`));
-  if(won&&S.level>(P.lv[S.bagKey]||0)){P.lv[S.bagKey]=S.level;lines.push(S.level<8?`Σ${S.level+1} obert a la bossa ${BG[S.bagKey].n}`:`Has guanyat la bossa ${BG[S.bagKey].n} a Σ8`)}
-  const unlock=k=>{if(!P.unl.includes(k)){P.unl.push(k);lines.push(`Bossa nova: ${BG[k].n}`)}};
+  const lines=[];
+  if(won&&S.level>(P.lv[S.bagKey]||0)){P.lv[S.bagKey]=S.level;lines.push(S.level<8?{im:`<span class="sg">Σ${S.level+1}</span>`,k:'Nivell nou',n:`Σ${S.level+1} obert a la bossa ${BG[S.bagKey].n}`}:{im:'<span class="sg">Σ8</span>',k:'Bossa guanyada',n:`Has guanyat la bossa ${BG[S.bagKey].n} a Σ8`})}
+  const unlock=k=>{if(!P.unl.includes(k)){P.unl.push(k);lines.push({im:`<img src="${bagImg(k,'sencera')}" alt="">`,k:'Bossa nova',n:BG[k].n})}};
   const MAP={paritat:'senars',progressio:'parells',primers:'primers',fibonacci:'fibonacci',quadrats:'quadrats'};
   if(won&&main&&MAP[main[0]])unlock(MAP[main[0]]);
   if(P.forged>=15)unlock('duesxifres');
@@ -948,19 +1442,31 @@ function end(won){
   if((P.mono||0)>=10)unlock('desiguals');
   if(S.daily&&P.lastDay!==S.seed){P.streak=P.lastDay===prevDay(S.seed)?P.streak+1:1;P.lastDay=S.seed}
   saveP();
-  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML=lines.map(l=>`<p>${l}</p>`).join('');
+  for(const k of S.newTh)lines.push({im:medOr(k,46),k:'Teorema nou al Llibre',n:k});
+  for(const k of S.newCombos)lines.push({im:'<span class="sg">×</span>',k:'Combo nou',n:comboName(k)});
+  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');
+  $('endRight').innerHTML=won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
+  if(!won&&S.daily&&P.streak>1)$('endRight').innerHTML+=`<span class="cap" style="display:block;margin-top:6px">ratxa ${P.streak} dies</span>`;
   const B=S.best;
-  S.share=`AnurSigma ${S.daily?'· partida del dia '+S.seed:`· partida lliure · ${BG[S.bagKey].n} Σ${S.level}`}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
+  S.share=`AnurSigma ${S.daily?'· partida del dia '+String(S.seed).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):`· partida lliure · ${BG[S.bagKey].n} Σ${S.level}`}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
     (B&&B.p?`Millor: ${B.ps.map(p=>PAT[p].n).join(' × ')} ×${fm(B.m)} = ${fmt(B.v)}`:'');
-  $('endHist').innerHTML=[0,1,2,3,4,5].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>`<h4>Tram ${t+1}</h4><ul class="hist">${S.hist.filter(h=>h.tram===t).map(histItem).join('')}</ul>`).join('');
+  $('endDate').textContent=`${dd.getDate()} ${MC[dd.getMonth()]}`;
+  const sl=S.share.split('\n');$('endShare').innerHTML=esc(sl[0])+'\n'+`<span class="big">${fmt(S.total)}</span> punts  <span class="bl" aria-label="${passed} de 6 trams">${'<i class="f"></i>'.repeat(passed)}${won?'':'<i class="w"></i>'}${'<i></i>'.repeat(Math.max(0,6-passed-(won?0:1)))}</span> ${passed}/6`+(sl[2]?'\n'+esc(sl[2]):'');
+  $('endHist').innerHTML=[0,1,2,3,4,5].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>{const hs=S.hist.filter(h=>h.tram===t),f=!won&&t===S.tram;
+    return `<h4${f?' class="fell"':''}>Tram ${t+1}<span>${fmt(hs.reduce((a,h)=>a+h.v,0))}${f?' · no arriba':''}</span></h4><ul class="hist">${hs.map(h=>`<li><span class="tl">${h.t.join(' ')}</span><span class="pt${h.p?'':' no'}">${lbl(h)}</span><span class="v">${fmt(h.v)}</span><span class="eqs">${h.s} × ${fm(h.m)} = ${fmt(h.v)}</span></li>`).join('')}</ul>`}).join('');
+  document.querySelector('#sEnd .allh').hidden=!S.hist.length;
   $('copyMsg').textContent='';show('sEnd');
 }
-$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=S.share}});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent='No s’ha pogut copiar: selecciona el text de la targeta.'}});
 $('againBtn').addEventListener('click',()=>{renderPick();show('sStart')});
 const prevDay=d=>{const x=new Date(Math.floor(d/1e4),Math.floor(d/100)%100-1,d%100-1);return x.getFullYear()*1e4+(x.getMonth()+1)*100+x.getDate()};
 let selBag='classica',selLvl=1;
 function renderPick(){
-  $('bags').innerHTML=BAGS.map(b=>{const u=P.unl.includes(b.k),on=selBag===b.k;return `<button class="bg${u?'':' lockd'}${on?' sel':''}" data-k="${b.k}" aria-pressed="${on}"${u?'':` aria-label="${b.n}, tancada"`}><span class="bimg${BAGIMG.has(b.k)?'':' jute'}" aria-hidden="true"><img class="s" src="${bagImg(b.k,'sencera')}" alt="">${u?'':'<img class="cera" src="bosses/cera.webp" alt="">'}${u&&P.lv[b.k]?`<img class="plq" src="bosses/plaqueta.webp" alt=""><span class="plt">Σ${P.lv[b.k]}</span>`:''}</span>${u?'':'<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/><circle cx="12" cy="15.3" r="1.6" fill="var(--lockh)"/><path d="M12 16.2v2.3" stroke="var(--lockh)" stroke-width="1.6" stroke-linecap="round"/></svg>'}<b>${b.n}</b>${u&&P.lv[b.k]?`<span>Σ${P.lv[b.k]} guanyat</span>`:''}</button>`}).join('');
+  $('bags').innerHTML=BAGS.map(b=>{const u=P.unl.includes(b.k),on=selBag===b.k;return `<button class="bg${u?'':' lockd'}${on?' sel':''}" data-k="${b.k}" aria-pressed="${on}" aria-label="${b.n}${u?(P.lv[b.k]?', Σ'+P.lv[b.k]+' guanyat':''):', tancada'}" title="${b.n}"><img class="s${BAGIMG.has(b.k)?'':' jute'}" src="${bagImg(b.k,'sencera')}" alt="">${u&&P.lv[b.k]?`<span class="lv">Σ${P.lv[b.k]}</span>`:''}${u?'':'<img class="cera" src="bosses/cera.webp" alt=""><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/></svg>'}</button>`}).join('');
+  {const n=BAGS.filter(b=>P.unl.includes(b.k)).length;$('bagsOpen').textContent=`${n} de ${BAGS.length} ${n===1?'oberta':'obertes'}`}
+  $('selName').innerHTML=esc(BG[selBag].n)+(P.lv[selBag]?`<small>Σ${P.lv[selBag]} guanyat</small>`:'');
+  {const d=new Date(),DS=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'],MS=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];$('dDate').textContent=`${DS[d.getDay()]} ${d.getDate()} ${/^[aeiou]/.test(MS[d.getMonth()])?"d'":'de '}${MS[d.getMonth()]}`;
+   $('dStreak').innerHTML=P.streak>0?`Ratxa: <b>${P.streak} ${P.streak===1?'dia':'dies'}</b>`:''}
   const B=BG[selBag],u=P.unl.includes(selBag),mx=Math.min(8,(P.lv[selBag]||0)+1);
   $('bagDesc').textContent=u?B.d+(B.col?' Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':'')+(B.f>1?` Objectius ×${String(B.f).replace('.',',')}.`:''):`Tancada. ${B.u}.`;
   selLvl=Math.max(1,Math.min(selLvl,mx));
@@ -989,17 +1495,17 @@ function clack(at, vol, pitch) {          // pitch 1: pedra contra pedra; <1: co
   const s = a.createBufferSource(); s.buffer = noise(a);
   const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = (1500 + Math.random() * 1500) * pitch; f.Q.value = 4;
   const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.0015); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.06);
-  s.connect(f).connect(g).connect(a.destination); s.start(t, Math.random() * 0.4, 0.08);
+  s.connect(f).connect(g).connect(a.M||a.destination); s.start(t, Math.random() * 0.4, 0.08);
   const o = a.createOscillator(), og = a.createGain(); o.type = 'triangle'; o.frequency.value = (420 + Math.random() * 300) * pitch;
   og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(vol * 0.5, t + 0.0015); og.gain.exponentialRampToValueAtTime(0.0005, t + 0.05);
-  o.connect(og).connect(a.destination); o.start(t); o.stop(t + 0.06);
+  o.connect(og).connect(a.M||a.destination); o.start(t); o.stop(t + 0.06);
 }
 function cloth(at, dur, vol) {
   const a = ac(); if (!a) return; const t = a.currentTime + at;
   const s = a.createBufferSource(); s.buffer = noise(a);
   const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
   const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-  s.connect(f).connect(g).connect(a.destination); s.start(t, 0, dur + 0.02);
+  s.connect(f).connect(g).connect(a.M||a.destination); s.start(t, 0, dur + 0.02);
 }
 
 /* ── utilitats ── */
@@ -1214,16 +1720,29 @@ $('lvlUp').addEventListener('click',()=>{selLvl++;renderPick()});
 let bookTab='th';
 function renderBook(){
   document.querySelectorAll('#sBook .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===bookTab));
+  const nTh=THEOS.filter(t=>t.k in P.th).length,nCb=COMBOS.filter(c=>combosSeen.includes(c.k)).length;
+  $('bkTh').textContent=nTh+'/'+THEOS.length;$('bkCb').textContent=nCb+'/'+COMBOS.length;
+  const prog=(n,m)=>`<div class="prog"><div class="pb"><i style="width:${(100*n/m).toFixed(1)}%"></i></div><b>${n} de ${m}</b></div>`;
+  const tiles=s=>s.split(/\s+/).filter(Boolean).map((v,i)=>`<span class="lt${v.length>1?' big':''}" style="--sx:${(+v*73+i*31)%160};--sy:${(+v*151)%160}">${v}</span>`).join('');
+  const SG='<svg class="sg" viewBox="199 406 42 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14"/></svg>';
   let h='';
-  if(bookTab==='th'){const n=THEOS.filter(t=>t.k in P.th).length;
-    h=`<p class="hint">${n} de ${THEOS.length} descoberts. Els descobreixes agafant-los al taller. Toca’n un per veure la carta.</p><div class="bk">`+THEOS.map(t=>t.k in P.th?
-      `<div class="r-${RK(t.r)}" data-k="${t.k}" role="button" tabindex="0">${emblem(t.k)}<span class="r">${t.r}</span><b>${t.k}</b>${t.p?'Potencia '+PAT[t.p].n:t.d}${P.th[t.k]?`<br><em>Millor: ${fmt(P.th[t.k])}</em>`:''}</div>`:
-      `<div class="back r-${RK(t.r)}" aria-label="${t.r}, encara no descobert"><span class="r">${t.r}</span><svg class="sg" viewBox="199 406 42 58" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14" stroke="rgba(255,255,255,.2)" transform="translate(-.9 -.9)"/><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14" stroke="rgba(0,0,0,.75)" transform="translate(1 1.3)"/><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14" stroke="#3b3835"/></svg><svg class="seal" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000"/><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#F7F7F7"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#F7F7F7"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#F7F7F7"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#F7F7F7"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#CFCFCF"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#CFCFCF"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#CFCFCF"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#CFCFCF"/></svg></div>`).join('')+'</div>'}
-  else if(bookTab==='cb'){const n=COMBOS.filter(c=>combosSeen.includes(c.k)).length;
-    h=`<p class="hint">${n} de ${COMBOS.length} descoberts. Un combo és una jugada que fa dos patrons (o tres) alhora.</p><div class="bk one">`+COMBOS.map(c=>combosSeen.includes(c.k)?
-      `<div><b>${c.n}</b>${c.ex}</div>`:`<div class="off"><b>???</b>Pista: ${c.h}.</div>`).join('')+'</div>'}
-  else h=`<div class="rec"><span>Millor partida</span><b>${fmt(P.bestGame)}</b><span>Millor jugada</span><b>${P.bestPlay?`${P.bestPlay.t.join(' ')} · ${fmt(P.bestPlay.v)}`:bestEver?fmt(bestEver):'–'}</b><span>Ratxa de partides del dia</span><b>${P.streak}</b><span>Partides guanyades</span><b>${P.wins} de ${P.games}</b><span>Fitxes forjades</span><b>${P.forged}</b></div><h2>Bosses</h2><div class="rec">`+
-    BAGS.map(b=>`<span>${b.n}</span><b>${P.unl.includes(b.k)?(P.lv[b.k]?'Σ'+P.lv[b.k]+' guanyat':'oberta'):'tancada'}</b>`).join('')+'</div>';
+  if(bookTab==='th'){
+    h=prog(nTh,THEOS.length)+'<p class="lhint">Els descobreixes agafant-los al taller. Toca’n un per veure la carta.</p><div class="alb">'+THEOS.map(t=>t.k in P.th?
+      `<div class="lcd r-${RK(t.r)}" data-k="${t.k}" role="button" tabindex="0">${medOr(t.k,54)}<span class="r">${t.r}</span><b>${t.k}</b><span class="e">${t.p?'Potencia '+PAT[t.p].n:t.d}</span>${P.th[t.k]?`<em>Millor: ${fmt(P.th[t.k])}</em>`:''}</div>`:
+      `<div class="lcd back r-${RK(t.r)}" aria-label="${t.r}, encara no descobert">${SG}<span class="r">${t.r}</span></div>`).join('')+'</div>'}
+  else if(bookTab==='cb'){
+    h=prog(nCb,COMBOS.length)+'<p class="lhint">Un combo és una jugada que fa dos patrons (o tres) alhora.</p><div class="lcb">'+COMBOS.map(c=>{const ex=c.ex.split(',')[0];return combosSeen.includes(c.k)?
+      `<div class="cbr"><span class="n">${c.n.replace(/ × /g,'<i>×</i>')}</span><div class="tiles">${tiles(ex)}</div></div>`:
+      `<div class="cbr off"><span class="n">???</span><div class="tiles">${'<span class="hole">?</span>'.repeat(ex.trim().split(/\s+/).length)}</div><span class="h"><b>Pista:</b> ${c.h}.</span></div>`}).join('')+'</div>'}
+  else{
+    const bp=P.bestPlay,nU=BAGS.filter(b=>P.unl.includes(b.k)).length;
+    h=`<div class="hero"><span class="cap">Millor partida</span><div class="v">${P.bestGame?fmt(P.bestGame):'–'}</div></div><div class="lrec">`+
+      `<div class="w"><span class="cap">Millor jugada</span>${bp?`<div class="tiles">${tiles(bp.t.join(' '))}<span class="fq">= <em>${fmt(bp.v)}</em></span></div>`:`<b>${bestEver?fmt(bestEver):'–'}</b>`}</div>`+
+      `<div><span class="cap">Ratxa del dia</span><b>${P.streak}<small>${P.streak===1?'dia':'dies'}</small></b></div>`+
+      `<div><span class="cap">Fitxes forjades</span><b>${P.forged}</b></div>`+
+      `<div class="w"><span class="cap">Partides guanyades</span><b>${P.wins}<small>de ${P.games}</small></b><div class="mini"><i style="width:${P.games?(100*P.wins/P.games).toFixed(1):0}%"></i></div></div></div>`+
+      `<div class="shelf"><span class="cap">Bosses · ${nU} de ${BAGS.length} ${nU===1?'oberta':'obertes'}</span><div class="bgs">`+
+      BAGS.map(b=>{const u=P.unl.includes(b.k),lv=P.lv[b.k];return `<div class="${u?(lv?'':'open'):'lockd'}"><img src="${bagImg(b.k,'sencera')}" alt="">${b.n}<span>${u?(lv?'Σ'+lv+' guanyat':'oberta'):'tancada'}</span></div>`}).join('')+'</div></div>'}
   $('bookBody').innerHTML=h;
 }
 $('bookBody').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d)bigCard(d.dataset.k)});
@@ -1253,7 +1772,7 @@ let back='sStart';
 $('helpBtn').addEventListener('click',()=>{back=document.querySelector('.screen.on').id;if(back!=='sHelp')show('sHelp')});
 $('helpBack').addEventListener('click',()=>{show(back);if(back==='sPlay')render()});
 const pl=PATS.map(p=>`<b>${p.n}</b><i>${p.ex} · ${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`} · teorema: ${THEOS.find(t=>t.p===p.k).k}</i><span>×${p.m}</span>`).join('');
-$('patList').innerHTML=pl;$('patList2').innerHTML=pl;
+$('patList').innerHTML=PATS.map(p=>`<div class="pr"><b>${p.n}</b><span class="ex">${p.ex}</span><span class="m">×${p.m}</span><span class="d">${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</span></div>`).join('');$('patList2').innerHTML=pl;
 const splOff=()=>{const s=$('spl');if(!s||s.classList.contains('off'))return;s.classList.add('off');setTimeout(()=>s.remove(),900)};
 $('spl').addEventListener('click',splOff);setTimeout(splOff,matchMedia('(prefers-reduced-motion: reduce)').matches?1200:2000);
 }
