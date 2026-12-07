@@ -212,12 +212,28 @@ span.med,.r-leg span.med{color:#121110}
 .bfx{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,#000 55%,transparent);z-index:7;padding:12px;cursor:pointer}
 .bfx.on{display:grid}
 .bst{position:relative;width:min(330px,92vw);height:556px;max-height:calc(100vh - 24px);border-radius:18px;overflow:hidden}
-.bst .bw{position:absolute;top:16px;left:calc(50% - 52.75px);width:105.5px;height:122px;transform-origin:50% 50%}
-.bst .bw img{position:absolute;filter:drop-shadow(0 4px 3px rgba(30,20,10,.3))}
-.bst .bw .bs{inset:0;width:100%;height:100%}.bst .bw .be{left:-11px;top:11.5px;width:127.5px;height:99px;opacity:0}
-.bst .t{position:absolute;font-size:22px;transition:none}.bst .t.big{font-size:18px}
-.bst .bcap{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;color:var(--ink);font-size:14px;line-height:1.3}
-.bst .bcap b{display:block;font-size:18px;font-weight:900;margin-bottom:2px}.bst .bcap em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:6px}
+.bst.ebst{width:330px;height:556px;max-height:none;flex:none;perspective:820px;perspective-origin:50% 42%;transform-origin:50% 50%;
+ background:radial-gradient(120% 70% at 45% 38%,#4b4741 0,#37342f 58%,#262420 100%);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ebst::before{content:"";position:absolute;inset:0;background:url(pedres/pedra-pissarra.webp) 0 0/260px;opacity:.18;mix-blend-mode:screen;pointer-events:none}
+.ebst .sc{position:absolute;inset:0;transform-style:preserve-3d}
+.ebst .ob{position:absolute;left:0;top:0;width:166.5px;height:166.5px;margin:-83.25px 0 0 -83.25px;pointer-events:none;will-change:transform,opacity}
+.ebst .bw{position:absolute;left:0;top:0;overflow:hidden;will-change:transform}
+.ebst .bw img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;will-change:transform}
+.ebst .sh{position:absolute;left:0;top:0;width:52px;height:66px;margin:-33px 0 0 -26px;border-radius:14px;background:rgba(8,5,2,.62);will-change:transform,opacity;box-shadow:0 0 10px 6px rgba(8,5,2,.35)}
+.ebst .tb{position:absolute;left:0;top:0;width:46px;height:61.33px;margin:-30.67px 0 0 -23px;transform-style:preserve-3d;will-change:transform}
+.ebst .tb>*{position:absolute;backface-visibility:hidden}
+.ebst .tb .t{inset:0;width:100%;height:100%;font-size:22px;transform:translateZ(3.5px);transition:none;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),inset 0 0 0 1px rgba(60,45,30,.12)}
+.ebst .tb .t.big{font-size:18px}
+.ebst .tb .bk{inset:0;border-radius:11px 10px 12px 10px/10px 12px 10px 11px;transform:rotateY(180deg) translateZ(3.5px);
+ background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(0,0,0,.12)),var(--pface,#e6e1d8) url(pedres/pedra-calcaria.webp) 0 0/220px;background-blend-mode:normal,multiply}
+.ebst .tb .sd{background:var(--pedge,#a59d90)}
+.ebst .tb .sl,.ebst .tb .sr{width:7px;top:5px;bottom:5px;left:19.5px}
+.ebst .tb .sl{transform:rotateY(-90deg) translateZ(23px);filter:brightness(.85)}.ebst .tb .sr{transform:rotateY(90deg) translateZ(23px);filter:brightness(.7)}
+.ebst .tb .st,.ebst .tb .sb{height:7px;left:5px;right:5px;top:27.17px}
+.ebst .tb .st{transform:rotateX(90deg) translateZ(30.67px);filter:brightness(1.05)}.ebst .tb .sb{transform:rotateX(-90deg) translateZ(30.67px);filter:brightness(.6)}
+.bst .bcap{position:absolute;left:16px;right:16px;bottom:12px;text-align:center;color:#e9e3d8;font-size:13px;line-height:1.3;transform:translateZ(0)}
+.bst .bcap b{display:block;font-size:18px;font-weight:900;margin-bottom:2px}.bst .bcap em{display:block;font-style:normal;color:#b9b1a4;font-size:12px;margin-top:5px}
 @media (prefers-reduced-motion:no-preference){.tcard.u .brasa{animation:brasa 2.4s ease-in-out infinite alternate}}
 @media (prefers-reduced-motion:reduce){.bfx.on{animation:fadein .2s}}
 @keyframes fadein{from{opacity:0}}
@@ -245,7 +261,7 @@ span.med,.r-leg span.med{color:#121110}
 /* fitxes forjades sobre pedra fosca: el contorn, de calç (proposta de l'Steve) */
 .t.p-mao.fg,.t.p-pissarra.fg{outline-color:rgba(238,232,220,.8)}
 /* bosses de color sense imatge pròpia encara: la tela de la Clàssica, tenyida de jute */
-.bimg.jute img.s,.bst .bw.jute img{filter:sepia(.7) saturate(.8) brightness(.72) hue-rotate(-8deg) drop-shadow(0 3px 2px rgba(30,20,10,.3))}
+.bimg.jute img.s{filter:sepia(.7) saturate(.8) brightness(.72) hue-rotate(-8deg) drop-shadow(0 3px 2px rgba(30,20,10,.3))}
 .bg.lockd .bimg.jute img.s{filter:sepia(.7) saturate(.35) brightness(.6) drop-shadow(0 3px 2px rgba(30,20,10,.3))}
 .bstn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:2px}.bstn i{width:7px;height:7px;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .bg .lock{position:absolute;top:6px;right:6px;width:17px;height:17px;color:var(--ink);opacity:.8;--lockh:var(--bg);filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
@@ -307,7 +323,7 @@ span.med,.r-leg span.med{color:#121110}
 <main>
 <header>
   <button class="ghost" id="sndBtn" aria-pressed="true">So: sí</button>
-  <div class="lk"><svg width="77.9" height="32" viewBox="0 0 77.9 32" role="img" aria-label="AnurSigma"><defs><clipPath id="hcs0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="hcs1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="hcs2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="hcs3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hcs4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hca0"><rect x="-9" y="0" width="78" height="70"/></clipPath><clipPath id="hca1"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca2"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca3"><rect x="-9" y="0" width="73" height="70"/></clipPath></defs><g transform="translate(2.00 1.00) scale(0.21429)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#hcs0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(18.43 1.00) scale(0.21429)"><path d="M0 0 L0 70" clip-path="url(#hcs1)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(25.43 1.00) scale(0.21429)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#hcs2)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(43.14 1.00) scale(0.21429)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#hcs3)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(63.00 1.00) scale(0.21429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hcs4)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(19.14 23.00) scale(0.11429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hca0)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(31.00 23.00) scale(0.11429)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#hca1)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(41.71 23.00) scale(0.11429)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#hca2)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(52.43 23.00) scale(0.11429)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#hca3)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg><small>prototip v0.10.3</small></div>
+  <div class="lk"><svg width="77.9" height="32" viewBox="0 0 77.9 32" role="img" aria-label="AnurSigma"><defs><clipPath id="hcs0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="hcs1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="hcs2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="hcs3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hcs4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="hca0"><rect x="-9" y="0" width="78" height="70"/></clipPath><clipPath id="hca1"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca2"><rect x="-9" y="0" width="68" height="70"/></clipPath><clipPath id="hca3"><rect x="-9" y="0" width="73" height="70"/></clipPath></defs><g transform="translate(2.00 1.00) scale(0.21429)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#hcs0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(18.43 1.00) scale(0.21429)"><path d="M0 0 L0 70" clip-path="url(#hcs1)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(25.43 1.00) scale(0.21429)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#hcs2)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(43.14 1.00) scale(0.21429)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#hcs3)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(63.00 1.00) scale(0.21429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hcs4)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(19.14 23.00) scale(0.11429)"><path d="M0 70 L30 0 L60 70" clip-path="url(#hca0)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(31.00 23.00) scale(0.11429)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#hca1)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(41.71 23.00) scale(0.11429)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#hca2)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(52.43 23.00) scale(0.11429)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#hca3)" fill="none" class="g" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/></g></svg><small>prototip v0.10.4</small></div>
   <button class="ghost" id="helpBtn">Patrons</button>
 </header>
 
@@ -407,11 +423,11 @@ span.med,.r-leg span.med{color:#121110}
 </section>
 
 <div class="foot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000"/><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#F7F7F7"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#F7F7F7"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#F7F7F7"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#F7F7F7"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#CFCFCF"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#CFCFCF"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#CFCFCF"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#CFCFCF"/></svg></div>
-<p class="note">Prototip v0.10.3: direcció d’art «pedra, tinta i foc» de l’Steve (v2), cartes de teorema úniques, bosses de tela i fitxes de color (la pedra fa el color). Retrats a buril: els que ja ha dibuixat l’Steve; la resta, emblema. 30 teoremes, combos, Σ, trams Paradoxa, 8 bosses, 8 nivells i el Llibre. Les xifres d'equilibri són provisionals.</p>
+<p class="note">Prototip v0.10.4: direcció d’art «pedra, tinta i foc» de l’Steve (v2), cartes de teorema úniques, bosses de tela i fitxes de color (la pedra fa el color). Retrats a buril: els que ja ha dibuixat l’Steve; la resta, emblema. 30 teoremes, combos, Σ, trams Paradoxa, 8 bosses, 8 nivells i el Llibre. Les xifres d'equilibri són provisionals.</p>
 </main>
 <svg id="spr" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orla" viewBox="0 0 600 600"><g fill="none" stroke="currentColor"><path stroke-width="1.3" d="M578 300l2 4 2 3 2 4 1 4 1 4 1 4-1 3 0 4-2 4-2 3-2 4-3 3-3 3-3 3-3 3-2 3-3 4-2 3-2 3-1 3 0 4-1 3 1 4 0 4 1 4 1 4 1 4 1 5 1 4 0 4 0 4-1 4-1 3-1 4-3 3-2 3-4 2-3 3-4 2-4 2-4 2-3 2-4 2-3 2-3 2-3 2-2 3-1 3-2 4-1 4 0 3-1 5 0 4-1 4 0 5-1 4-2 4-1 3-2 4-3 2-2 3-4 2-3 1-4 2-4 1-5 0-4 1-4 0-5 1-3 0-4 1-4 2-3 1-3 2-2 3-2 3-2 3-2 4-2 3-2 4-2 4-2 4-3 3-2 4-3 2-3 3-4 1-3 1-4 1-4 0-4 0-4-1-5-1-4-1-4-1-4-1-4 0-4-1-3 1-4 0-3 1-3 2-3 2-4 3-3 2-3 3-3 3-3 3-3 3-4 2-3 2-4 2-4 0-3 1-4-1-4-1-4-1-4-2-3-2-4-2-4-3-3-2-4-2-3-2-4-1-3-1-3-1-4 0-4 1-3 1-4 1-4 2-4 2-4 1-4 2-4 1-4 1-4 1-4 0-3-1-4-1-3-2-4-3-3-2-2-4-3-3-3-3-2-4-3-3-2-3-3-3-3-2-3-2-3-2-4-1-3 0-4 0-4 0-4 0-5 0-4 1-4 0-5-1-4 0-3-1-4-2-3-2-3-3-2-3-2-3-2-4-2-4-1-4-1-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-1-4-1-4-2-4-2-3-2-3-2-3-3-2-3-2-4-1-3 0-4-1-5 0-4 1-4 0-5 0-4 0-4 0-4 0-3-1-4-2-3-2-3-2-3-3-3-3-2-3-3-4-2-3-3-3-3-4-2-2-3-3-4-2-3-1-4-1-3 0-4 1-4 1-4 1-4 2-4 1-4 2-4 2-4 1-4 1-3 1-4 0-4-1-3-1-3-1-4-2-3-2-4-2-3-2-4-3-4-2-3-2-4-1-4-1-4-1-4 1-3 0-4 2-4 2-3 2-4 3-3 3-3 3-3 3-3 2-3 3-4 2-3 2-3 1-3 0-4 1-3-1-4 0-4-1-4-1-4-1-4-1-5-1-4 0-4 0-4 1-4 1-3 1-4 3-3 2-3 4-2 3-3 4-2 4-2 4-2 3-2 4-2 3-2 3-2 3-2 2-3 1-3 2-4 1-4 0-3 1-5 0-4 1-4 0-5 1-4 2-4 1-3 2-4 3-2 2-3 4-2 3-1 4-2 4-1 5 0 4-1 4 0 5-1 3 0 4-1 4-2 3-1 3-2 2-3 2-3 2-3 2-4 2-3 2-4 2-4 2-4 3-3 2-4 3-2 3-3 4-1 3-1 4-1 4 0 4 0 4 1 5 1 4 1 4 1 4 1 4 0 4 1 3-1 4 0 3-1 3-2 3-2 4-3 3-2 3-3 3-3 3-3 3-3 4-2 3-2 4-2 4 0 3-1 4 1 4 1 4 1 4 2 3 2 4 2 4 3 3 2 4 2 3 2 4 1 3 1 3 1 4 0 4-1 3-1 4-1 4-2 4-2 4-1 4-2 4-1 4-1 4-1 4 0 3 1 4 1 3 2 4 3 3 2 2 4 3 3 3 3 2 4 3 3 2 3 3 3 3 2 3 2 3 2 4 1 3 0 4 0 4 0 4 0 5 0 4-1 4 0 5 1 4 0 3 1 4 2 3 2 3 3 2 3 2 3 2 4 2 4 1 4 1 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 1 4 1 4 2 4 2 3 2 3 2 3 3 2 3 2 4 1 3 0 4 1 5 0 4-1 4 0 5 0 4 0 4 0 4 0 3 1 4 2 3 2 3 2 3 3 3 3 2 3 3 4 2 3 3 3 3 4 2 2 3 3 4 2 3 1 4 1 3 0 4-1 4-1 4-1 4-2 4-1 4-2 4-2 4-1 4-1 3-1 4 0 4 1 3 1 3 1 4 2 3 2 4 2 3 3 4M586 300l1 4 1 4-1 3-1 4-1 4-2 3-2 4-3 3-3 4-2 3-3 3-3 3-2 4-2 3-1 3 0 4-1 3 1 4 0 4 1 4 1 4 2 4 1 4 1 4 1 4 0 4 0 4-1 4-1 4-2 3-2 3-3 3-3 3-3 2-4 2-4 2-3 3-4 2-3 2-3 2-3 3-2 3-2 3-1 3-1 4-1 4 0 4 0 4 0 4-1 5 0 4-1 4-1 4-2 3-2 4-2 2-3 3-4 2-3 2-4 1-4 1-5 1-4 0-4 1-4 1-4 1-3 1-4 2-3 2-2 2-2 3-2 3-2 4-2 4-2 4-1 4-2 4-2 3-2 4-3 3-3 3-3 2-3 1-4 2-4 0-4 0-4 0-4-1-5 0-4-1-4-1-4 0-4-1-4 1-3 0-3 1-4 2-3 2-3 2-2 3-3 3-3 3-3 3-3 3-4 3-3 3-3 2-4 1-4 1-3 0-4-1-4 0-4-2-4-2-4-2-4-2-3-2-4-2-3-2-4-1-4-1-3-1-4 0-3 1-4 1-3 1-4 2-4 2-4 2-4 2-4 1-3 2-4 1-4 0-4 0-4-1-3-1-4-2-3-2-3-3-3-3-3-3-3-4-2-3-3-3-3-3-3-2-3-2-3-2-3-1-4 0-4 0-4 0-4 0-4 1-4 0-5 1-4 0-4 0-4-1-4-1-3-2-3-2-3-2-3-4-2-3-2-4-1-4-2-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-1-4-1-4-1-4-1-4-2-4-1-4-2-3-2-3-2-3-3-2-3-2-4-1-3 0-5-1-4 0-4 0-4 0-5 0-4 0-4-1-4-1-3-1-3-2-3-2-3-3-3-3-2-3-3-4-2-3-2-4-3-3-2-3-3-3-3-3-3-1-4-2-3 0-4 0-4 0-4 1-4 1-4 2-4 1-4 2-4 1-4 1-4 1-4 0-3-1-4 0-3-2-3-1-4-3-3-2-4-3-3-2-3-3-4-2-4-2-3-1-4-1-4-1-4 1-3 1-4 1-4 2-3 2-4 3-3 3-4 2-3 3-3 3-3 2-4 2-3 1-3 0-4 1-3-1-4 0-4-1-4-1-4-2-4-1-4-1-4-1-4 0-4 0-4 1-4 1-4 2-3 2-3 3-3 3-3 3-2 4-2 4-2 3-3 4-2 3-2 3-2 3-3 2-3 2-3 1-3 1-4 1-4 0-4 0-4 0-4 1-5 0-4 1-4 1-4 2-3 2-4 2-2 3-3 4-2 3-2 4-1 4-1 5-1 4 0 4-1 4-1 4-1 3-1 4-2 3-2 2-2 2-3 2-3 2-4 2-4 2-4 1-4 2-4 2-3 2-4 3-3 3-3 3-2 3-1 4-2 4 0 4 0 4 0 4 1 5 0 4 1 4 1 4 0 4 1 4-1 3 0 3-1 4-2 3-2 3-2 2-3 3-3 3-3 3-3 3-3 4-3 3-3 3-2 4-1 4-1 3 0 4 1 4 0 4 2 4 2 4 2 4 2 3 2 4 2 3 2 4 1 4 1 3 1 4 0 3-1 4-1 3-1 4-2 4-2 4-2 4-2 4-1 3-2 4-1 4 0 4 0 4 1 3 1 4 2 3 2 3 3 3 3 3 3 3 4 2 3 3 3 3 3 3 2 3 2 3 2 3 1 4 0 4 0 4 0 4 0 4-1 4 0 5-1 4 0 4 0 4 1 4 1 3 2 3 2 3 2 3 4 2 3 2 4 1 4 2 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 1 4 1 4 1 4 1 4 2 4 1 4 2 3 2 3 2 3 3 2 3 2 4 1 3 0 5 1 4 0 4 0 4 0 5 0 4 0 4 1 4 1 3 1 3 2 3 2 3 3 3 3 2 3 3 4 2 3 2 4 3 3 2 3 3 3 3 3 3 1 4 2 3 0 4 0 4 0 4-1 4-1 4-2 4-1 4-2 4-1 4-1 4-1 4 0 3 1 4 0 3 2 3 1 4 3 3 2 4 3 3 2 3 3 4 2 4 2 3 1 4M586 300l-1 4-2 3-2 4-3 4-2 3-3 3-2 4-3 3-1 4-2 3 0 3-1 4 0 3 1 4 1 4 1 4 2 4 1 4 2 4 1 4 1 4 0 4 0 4 0 4-2 3-1 4-3 3-3 3-3 3-3 2-4 3-3 2-4 2-3 3-3 2-3 3-2 3-2 3-1 3-1 3-1 4 0 4 0 4 0 5 0 4 0 4-1 4 0 5-1 3-2 4-2 3-3 3-3 2-3 2-4 2-4 1-4 2-4 1-4 1-4 1-4 1-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-2 4-1 4-2 4-1 4-2 4-2 3-3 4-3 2-3 2-3 2-4 1-4 1-4 0-4 0-5-1-4 0-4-1-4 0-4 0-4 0-4 0-3 1-3 2-3 2-3 2-3 3-3 3-2 3-3 4-3 3-3 3-3 3-3 2-4 2-3 1-4 1-4 0-4 0-4-1-3-2-4-1-4-2-4-2-4-2-4-2-3-1-4-1-3-1-4 0-3 1-4 1-4 1-3 2-4 2-3 2-4 2-4 2-4 2-4 2-4 0-4 1-3 0-4-1-4-1-3-2-3-3-4-3-3-3-3-3-3-3-3-3-2-3-3-2-3-2-4-2-3-1-3 0-4-1-4 1-4 0-4 1-4 1-5 0-4 1-4 0-4 0-4 0-4-2-3-1-3-2-3-3-3-3-2-4-2-3-2-4-1-4-2-4-2-4-2-4-2-3-2-3-2-2-3-2-4-2-3-1-4-1-4-1-4-1-4 0-5-1-4-1-4-1-3-2-4-2-3-3-2-2-2-4-2-3-1-4-1-4 0-4-1-5 0-4 0-4 0-4-1-4-1-4-1-3-2-3-2-3-3-3-3-2-3-2-4-2-3-3-4-2-4-2-3-2-3-3-3-3-2-3-2-3-1-4-1-4 0-4 0-4 1-4 1-4 1-4 2-4 1-4 1-4 0-4 1-4-1-3 0-4-1-3-2-3-2-4-3-3-3-3-2-3-3-4-3-3-2-4-2-3-1-4-1-4-1-3 1-4 1-4 1-4 2-3 2-4 3-4 2-3 3-3 2-4 3-3 1-4 2-3 0-3 1-4 0-3-1-4-1-4-1-4-2-4-1-4-2-4-1-4-1-4 0-4 0-4 0-4 2-3 1-4 3-3 3-3 3-3 3-2 4-3 3-2 4-2 3-3 3-2 3-3 2-3 2-3 1-3 1-3 1-4 0-4 0-4 0-5 0-4 0-4 1-4 0-5 1-3 2-4 2-3 3-3 3-2 3-2 4-2 4-1 4-2 4-1 4-1 4-1 4-1 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 2-4 1-4 2-4 1-4 2-4 2-3 3-4 3-2 3-2 3-2 4-1 4-1 4 0 4 0 5 1 4 0 4 1 4 0 4 0 4 0 4 0 3-1 3-2 3-2 3-2 3-3 3-3 2-3 3-4 3-3 3-3 3-3 3-2 4-2 3-1 4-1 4 0 4 0 4 1 3 2 4 1 4 2 4 2 4 2 4 2 3 1 4 1 3 1 4 0 3-1 4-1 4-1 3-2 4-2 3-2 4-2 4-2 4-2 4-2 4 0 4-1 3 0 4 1 4 1 3 2 3 3 4 3 3 3 3 3 3 3 3 3 2 3 3 2 3 2 4 2 3 1 3 0 4 1 4-1 4 0 4-1 4-1 5 0 4-1 4 0 4 0 4 0 4 2 3 1 3 2 3 3 3 3 2 4 2 3 2 4 1 4 2 4 2 4 2 4 2 3 2 3 2 2 3 2 4 2 3 1 4 1 4 1 4 1 4 0 5 1 4 1 4 1 3 2 4 2 3 3 2 2 2 4 2 3 1 4 1 4 0 4 1 5 0 4 0 4 0 4 1 4 1 4 1 3 2 3 2 3 3 3 3 2 3 2 4 2 3 3 4 2 4 2 3 2 3 3 3 3 2 3 2 3 1 4 1 4 0 4 0 4-1 4-1 4-1 4-2 4-1 4-1 4 0 4-1 4 1 3 0 4 1 3 2 3 2 4 3 3 3 3 2 3 3 4 3 3 2 4 2 3 1 4 1 4 1 3-1 4-1 4M578 300l-3 4-2 3-2 4-2 3-1 4-1 3-1 3 0 4 1 4 1 3 1 4 2 4 2 4 1 4 2 4 1 4 1 4 1 4 0 4-1 3-1 4-2 3-3 4-2 3-4 2-3 3-3 3-4 2-3 3-3 2-3 3-2 3-2 3-2 3-1 4 0 3 0 4 0 4 0 4 0 5 1 4 0 4-1 5 0 4-1 3-2 4-2 3-3 3-3 2-3 2-4 2-4 2-4 1-4 1-4 1-4 2-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-2 4-1 4-1 4-1 4-2 4-2 4-2 3-2 3-3 3-3 2-4 2-3 1-4 0-5 1-4 0-4-1-5 0-4 0-4 0-4 0-3 0-4 1-3 2-3 2-3 2-3 3-2 3-3 3-2 4-3 3-3 3-2 4-3 2-4 3-3 2-4 1-3 1-4 0-4-1-4-1-4-1-4-2-4-1-4-2-4-2-4-1-3-1-4-1-4 0-3 1-3 1-4 1-3 2-4 2-3 2-4 3-4 2-3 2-4 2-4 1-4 1-4 1-3-1-4 0-4-2-3-2-4-2-3-3-3-3-3-3-3-3-3-2-4-3-3-2-3-2-3-1-4 0-3-1-4 1-4 0-4 1-4 1-4 1-5 1-4 1-4 0-4 0-4-1-3-1-4-1-3-3-3-2-2-4-3-3-2-4-2-4-2-4-2-3-2-4-2-3-2-3-2-3-3-2-3-1-4-2-4-1-3 0-5-1-4 0-4-1-5 0-4-1-4-2-3-1-4-2-2-3-3-2-2-4-1-3-2-4-1-4 0-5-1-4 0-4-1-5 0-3-1-4-2-4-1-3-2-3-3-2-3-2-3-2-4-2-3-2-4-2-4-2-4-2-3-3-4-2-2-3-3-3-1-4-1-3-1-4 0-4 0-4 1-4 1-5 1-4 1-4 1-4 0-4 1-4-1-3 0-4-1-3-2-3-2-3-3-4-2-3-3-3-3-3-3-3-3-3-2-4-2-3-2-4 0-4-1-3 1-4 1-4 1-4 2-4 2-3 2-4 3-4 2-3 2-4 2-3 1-4 1-3 1-3 0-4-1-4-1-3-1-4-2-4-2-4-1-4-2-4-1-4-1-4-1-4 0-4 1-3 1-4 2-3 3-4 2-3 4-2 3-3 3-3 4-2 3-3 3-2 3-3 2-3 2-3 2-3 1-4 0-3 0-4 0-4 0-4 0-5-1-4 0-4 1-5 0-4 1-3 2-4 2-3 3-3 3-2 3-2 4-2 4-2 4-1 4-1 4-1 4-2 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 2-4 1-4 1-4 1-4 2-4 2-4 2-3 2-3 3-3 3-2 4-2 3-1 4 0 5-1 4 0 4 1 5 0 4 0 4 0 4 0 3 0 4-1 3-2 3-2 3-2 3-3 2-3 3-3 2-4 3-3 3-3 2-4 3-2 4-3 3-2 4-1 3-1 4 0 4 1 4 1 4 1 4 2 4 1 4 2 4 2 4 1 3 1 4 1 4 0 3-1 3-1 4-1 3-2 4-2 3-2 4-2 4-3 3-2 4-2 4-1 4-1 4-1 3 1 4 0 4 2 3 2 4 2 3 3 3 3 3 3 3 3 3 2 4 3 3 2 3 2 3 1 4 0 3 1 4-1 4 0 4-1 4-1 4-1 5-1 4-1 4 0 4 0 4 1 3 1 4 1 3 3 3 2 2 4 3 3 2 4 2 4 2 4 2 3 2 4 2 3 2 3 2 3 3 2 3 1 4 2 4 1 3 0 5 1 4 0 4 1 5 0 4 1 4 2 3 1 4 2 2 3 3 2 2 4 1 3 2 4 1 4 0 5 1 4 0 4 1 5 0 3 1 4 2 4 1 3 2 3 3 2 3 2 3 2 4 2 3 2 4 2 4 2 4 2 3 3 4 2 2 3 3 3 1 4 1 3 1 4 0 4 0 4-1 4-1 5-1 4-1 4-1 4 0 4-1 4 1 3 0 4 1 3 2 3 2 3 3 4 2 3 3 3 3 3 3 3 3 3 2 4 2 3 2 4 0 4 1 3-1 4-1 4-1 4-2 4-2 3-2 4M569 300l-1 4-1 3 0 4 1 3 1 4 1 3 2 4 2 4 2 4 2 4 1 4 2 3 1 4 0 4 0 4-1 4-1 3-2 4-2 3-3 3-3 3-3 3-4 3-3 2-3 3-3 3-2 3-2 3-2 3-1 3 0 4 0 4 0 4 0 4 1 4 0 4 1 5 0 4 0 4-1 4-1 4-2 3-2 3-2 3-4 3-3 2-4 2-4 1-4 2-4 1-4 2-4 1-3 2-3 2-3 2-2 3-2 3-2 3-1 4-1 4-1 4-1 4-1 4-2 4-1 4-2 4-2 3-2 3-3 3-3 2-4 2-3 1-5 0-4 1-4 0-4 0-5 0-4 0-4 0-4 1-3 1-3 1-3 2-3 2-3 3-2 3-3 3-2 4-2 3-3 4-2 3-3 3-3 3-3 3-4 1-3 2-4 0-4 0-4 0-4-1-4-1-4-2-4-1-4-2-4-1-4-1-4-1-3 0-4 1-3 0-3 2-4 1-3 3-4 2-3 3-3 2-4 3-4 2-3 2-4 1-4 1-4 1-3-1-4-1-4-1-3-2-4-2-3-3-4-3-3-2-3-3-3-3-4-2-3-2-3-1-4 0-3-1-4 1-4 0-4 1-4 1-4 2-4 1-4 1-4 1-4 0-4 0-4-1-4-1-3-2-3-2-3-3-3-3-2-3-2-4-2-4-3-3-2-4-2-3-2-3-3-3-3-2-3-2-3-1-4-1-4-1-4 0-4 0-4 0-5-1-4 0-4-1-4-1-3-2-4-2-2-2-3-3-2-4-2-3-1-4-1-4-1-5 0-4-1-4-1-4-1-4-1-3-2-4-2-3-2-2-3-2-3-2-4-2-4-2-4-2-4-1-4-2-3-2-4-2-3-3-3-3-2-3-1-3-2-4 0-4 0-4 0-4 1-4 0-5 1-4 1-4 0-4 1-4-1-4 0-3-1-3-2-4-2-3-2-3-3-2-3-3-3-3-3-3-3-3-3-4-3-3-2-3-1-4-1-4 0-3 1-4 0-4 2-4 2-4 2-4 2-4 2-3 2-4 2-3 1-4 1-4 1-3 0-4-1-3-1-4-1-3-2-4-2-4-2-4-2-4-1-4-2-3-1-4 0-4 0-4 1-4 1-3 2-4 2-3 3-3 3-3 3-3 4-3 3-2 3-3 3-3 2-3 2-3 2-3 1-3 0-4 0-4 0-4 0-4-1-4 0-4-1-5 0-4 0-4 1-4 1-4 2-3 2-3 2-3 4-3 3-2 4-2 4-1 4-2 4-1 4-2 4-1 3-2 3-2 3-2 2-3 2-3 2-3 1-4 1-4 1-4 1-4 1-4 2-4 1-4 2-4 2-3 2-3 3-3 3-2 4-2 3-1 5 0 4-1 4 0 4 0 5 0 4 0 4 0 4-1 3-1 3-1 3-2 3-2 3-3 2-3 3-3 2-4 2-3 3-4 2-3 3-3 3-3 3-3 4-1 3-2 4 0 4 0 4 0 4 1 4 1 4 2 4 1 4 2 4 1 4 1 4 1 3 0 4-1 3 0 3-2 4-1 3-3 4-2 3-3 3-2 4-3 4-2 3-2 4-1 4-1 4-1 3 1 4 1 4 1 3 2 4 2 3 3 4 3 3 2 3 3 3 3 4 2 3 2 3 1 4 0 3 1 4-1 4 0 4-1 4-1 4-2 4-1 4-1 4-1 4 0 4 0 4 1 4 1 3 2 3 2 3 3 3 3 2 3 2 4 2 4 3 3 2 4 2 3 2 3 3 3 3 2 3 2 3 1 4 1 4 1 4 0 4 0 4 0 5 1 4 0 4 1 4 1 3 2 4 2 2 2 3 3 2 4 2 3 1 4 1 4 1 5 0 4 1 4 1 4 1 4 1 3 2 4 2 3 2 2 3 2 3 2 4 2 4 2 4 2 4 1 4 2 3 2 4 2 3 3 3 3 2 3 1 3 2 4 0 4 0 4 0 4-1 4 0 5-1 4-1 4 0 4-1 4 1 4 0 3 1 3 2 4 2 3 2 3 3 2 3 3 3 3 3 3 3 3 3 4 3 3 2 3 1 4 1 4 0 3-1 4 0 4-2 4-2 4-2 4-2 4-2 3-2 4-2 3-1 4M569 300l1 4 2 3 2 4 2 3 2 4 2 4 2 4 2 4 0 4 1 4 0 3-1 4-1 4-2 3-3 3-3 4-3 3-3 3-3 3-3 3-3 2-2 3-2 3-2 4-1 3 0 3-1 4 1 4 0 4 1 4 1 4 0 5 1 4 0 4 0 4 0 4-2 4-1 3-2 3-3 3-3 3-4 2-3 2-4 2-4 1-4 2-4 2-4 2-3 2-3 2-2 2-2 3-2 4-1 3-1 4-1 4-1 4 0 4-1 5-1 4-1 4-2 3-2 4-3 3-2 2-4 2-3 2-4 1-4 1-4 0-5 1-4 0-4 0-4 0-4 1-4 1-3 1-3 2-3 2-3 3-2 3-2 3-2 4-3 3-2 4-2 4-2 3-3 3-3 3-3 2-3 2-4 1-4 1-4 0-4 0-4-1-4-1-4-1-4-2-4-1-4-1-4 0-4-1-3 1-4 0-3 1-3 2-4 2-3 3-3 3-3 2-4 3-3 3-4 2-3 2-4 1-4 1-3 1-4-1-4-1-4-1-3-2-4-2-4-3-3-2-3-3-4-2-3-3-4-1-3-2-3 0-4-1-3 0-4 1-4 1-4 1-4 2-4 1-4 2-4 1-4 1-4 0-4 0-4 0-3-2-4-1-3-3-3-3-3-3-2-3-3-4-2-3-2-4-3-3-2-3-3-3-3-2-3-2-3-1-3-1-4-1-4 0-4 0-5 0-4 0-4 0-4-1-5 0-3-1-4-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-1-4-1-4-1-4-1-4-2-3-2-3-2-3-3-2-3-2-3-2-4-1-4-2-4-1-4-2-4-1-4-2-3-2-4-3-2-3-2-3-2-3-1-4-1-4 0-4 0-4 1-5 0-4 1-4 0-4 0-4 0-4 0-4-1-3-2-3-2-3-2-3-3-3-3-3-3-2-4-3-3-3-3-3-3-3-2-3-2-4-1-3-1-4 0-4 0-4 1-4 2-3 1-4 2-4 2-4 2-4 2-4 1-3 1-4 1-3 0-4-1-3-1-4-1-4-2-3-2-4-2-3-2-4-2-4-2-4-2-4 0-4-1-4 0-3 1-4 1-4 2-3 3-3 3-4 3-3 3-3 3-3 3-3 3-2 2-3 2-3 2-4 1-3 0-3 1-4-1-4 0-4-1-4-1-4 0-5-1-4 0-4 0-4 0-4 2-4 1-3 2-3 3-3 3-3 4-2 3-2 4-2 4-1 4-2 4-2 4-2 3-2 3-2 2-2 2-3 2-4 1-3 1-4 1-4 1-4 0-4 1-5 1-4 1-4 2-3 2-4 3-3 2-2 4-2 3-2 4-1 4-1 4 0 5-1 4 0 4 0 4 0 4-1 4-1 3-1 3-2 3-2 3-3 2-3 2-3 2-4 3-3 2-4 2-4 2-3 3-3 3-3 3-2 3-2 4-1 4-1 4 0 4 0 4 1 4 1 4 1 4 2 4 1 4 1 4 0 4 1 3-1 4 0 3-1 3-2 4-2 3-3 3-3 3-2 4-3 3-3 4-2 3-2 4-1 4-1 3-1 4 1 4 1 4 1 3 2 4 2 4 3 3 2 3 3 4 2 3 3 4 1 3 2 3 0 4 1 3 0 4-1 4-1 4-1 4-2 4-1 4-2 4-1 4-1 4 0 4 0 4 0 3 2 4 1 3 3 3 3 3 3 2 3 3 4 2 3 2 4 3 3 2 3 3 3 3 2 3 2 3 1 3 1 4 1 4 0 4 0 5 0 4 0 4 0 4 1 5 0 3 1 4 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 1 4 1 4 1 4 1 4 2 3 2 3 2 3 3 2 3 2 3 2 4 1 4 2 4 1 4 2 4 1 4 2 3 2 4 3 2 3 2 3 2 3 1 4 1 4 0 4 0 4-1 5 0 4-1 4 0 4 0 4 0 4 0 4 1 3 2 3 2 3 2 3 3 3 3 3 3 2 4 3 3 3 3 3 3 3 2 3 2 4 1 3 1 4 0 4 0 4-1 4-2 3-1 4-2 4-2 4-2 4-2 4-1 3-1 4-1 3 0 4 1 3 1 4"/><circle cx="300" cy="300" r="296" stroke-width="4.2"/><circle cx="300" cy="300" r="263" stroke-width="1.8"/></g></symbol></svg>
 <div class="tcw" id="tcw" role="dialog" aria-modal="true" aria-label="Teorema"></div>
-<div class="bfx" id="bfx" role="dialog" aria-modal="true" aria-label="Bossa"><div class="bst" id="bst"></div></div>
+<div class="bfx" id="bfx" role="dialog" aria-modal="true" aria-label="Bossa"><div class="bst ebst" id="bst"></div></div>
 <canvas class="fxg" id="fxg" aria-hidden="true"></canvas>
 <div class="spl" id="spl" aria-label="AnurSigma"><svg class="splsvg" viewBox="0 0 440 560" role="img" aria-label="AnurSigma"><rect width="440" height="560" fill="#000"/><defs><clipPath id="ps0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="ps1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="ps2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="ps3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="ps4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="pa0"><rect x="-10" y="0" width="80" height="70"/></clipPath><clipPath id="pa1"><rect x="-10" y="0" width="70" height="70"/></clipPath><clipPath id="pa2"><rect x="-10" y="0" width="70" height="70"/></clipPath><clipPath id="pa3"><rect x="-10" y="0" width="75" height="70"/></clipPath></defs><polygon points="161.41,116.53 200.08,143.19 200.08,161.65" fill="#F7F7F7"/><polygon points="278.59,116.53 239.92,143.19 239.92,161.65" fill="#F7F7F7"/><polygon points="161.41,223.47 200.08,196.81 200.08,178.35" fill="#F7F7F7"/><polygon points="278.59,223.47 239.92,196.81 239.92,178.35" fill="#F7F7F7"/><polygon points="161.41,116.53 200.08,161.65 195.39,164.73 171.37,151.84" fill="#CFCFCF"/><polygon points="278.59,116.53 239.92,161.65 244.61,164.73 268.63,151.84" fill="#CFCFCF"/><polygon points="161.41,223.47 200.08,178.35 195.39,175.27 171.37,188.16" fill="#CFCFCF"/><polygon points="278.59,223.47 239.92,178.35 244.61,175.27 268.63,188.16" fill="#CFCFCF"/><g transform="translate(154.26 295.00) scale(0.37143)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#ps0)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(183.60 295.00) scale(0.37143)"><path d="M0 0 L0 70" clip-path="url(#ps1)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(196.60 295.00) scale(0.37143)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#ps2)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(228.17 295.00) scale(0.37143)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#ps3)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(263.46 295.00) scale(0.37143)"><path d="M0 70 L30 0 L60 70" clip-path="url(#ps4)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(182.04 352.00) scale(0.18571)"><path d="M0 70 L30 0 L60 70" clip-path="url(#pa0)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(205.18 352.00) scale(0.18571)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#pa1)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(226.46 352.00) scale(0.18571)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#pa2)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(247.75 352.00) scale(0.18571)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#pa3)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14" fill="none" stroke="#E8735A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutH"><div class="tbox">
@@ -953,29 +969,246 @@ function renderPick(){
   $('freeBtn').disabled=!u;$('freeBtn').textContent=u?`Juga: ${B.n} Σ${selLvl}`:'Bossa tancada';
 }
 $('bags').addEventListener('click',e=>{const b=e.target.closest('.bg');if(!b)return;selBag=b.dataset.k;selLvl=99;renderPick();if(P.unl.includes(selBag))emptyBag(selBag)});
-// Efecte de buidar la bossa (Steve, 1,1 s): s'aixeca, es bolca, cauen les 20 fitxes i s'ordenen en una graella de 5 × 4
+// Efecte de buidar la bossa v2 (Steve, física, 1,5 s; aprovat per en Toni). Codi de 04_Art_i_So/direccio-art/bosses/prod/efecte.html
+const TIRA={"classica":{"fitxer":"classica-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"senars":{"fitxer":"senars-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"parells":{"fitxer":"parells-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"primers":{"fitxer":"primers-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"fibonacci":{"fitxer":"fibonacci-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"quadrats":{"fitxer":"quadrats-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"duesxifres":{"fitxer":"duesxifres-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"atzar":{"fitxer":"atzar-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"dospedres":{"fitxer":"dospedres-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"trespedres":{"fitxer":"trespedres-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"quatrepedres":{"fitxer":"quatrepedres-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]},"desiguals":{"fitxer":"desiguals-tira.webp","mida":[255,253],"boca":[[128,30],[128,30],[128,30],[128,32],[128,37],[128,44],[128,52],[128,61],[128,69],[128,77],[128,84],[128,89]],"centre":[128,136]}};
+const BagFX=(()=>{
+const D = 2000;
+const PFACE = {calcaria: '#f0ece2', ocre: '#cea462', mao: '#a44a32', pissarra: '#383c42'};
+const PEDGE = {calcaria: '#94928c', ocre: '#7f653c', mao: '#652d1f', pissarra: '#222528'};
+
+/* ── so (WebAudio) ── */
+let NOISE = null;
+function noise(a) {
+  if (NOISE) return NOISE;
+  const b = a.createBuffer(1, a.sampleRate * 0.5, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return (NOISE = b);
+}
+function clack(at, vol, pitch) {          // pitch 1: pedra contra pedra; <1: contra la taula
+  const a = ac(); if (!a) return; const t = a.currentTime + at;
+  const s = a.createBufferSource(); s.buffer = noise(a);
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = (1500 + Math.random() * 1500) * pitch; f.Q.value = 4;
+  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.0015); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.06);
+  s.connect(f).connect(g).connect(a.destination); s.start(t, Math.random() * 0.4, 0.08);
+  const o = a.createOscillator(), og = a.createGain(); o.type = 'triangle'; o.frequency.value = (420 + Math.random() * 300) * pitch;
+  og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(vol * 0.5, t + 0.0015); og.gain.exponentialRampToValueAtTime(0.0005, t + 0.05);
+  o.connect(og).connect(a.destination); o.start(t); o.stop(t + 0.06);
+}
+function cloth(at, dur, vol) {
+  const a = ac(); if (!a) return; const t = a.currentTime + at;
+  const s = a.createBufferSource(); s.buffer = noise(a);
+  const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
+  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(t, 0, dur + 0.02);
+}
+
+/* ── utilitats ── */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eio = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;   // ease in-out
+const eo = u => 1 - Math.pow(1 - u, 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+
+/* ── la coreografia de la bossa (ms) ── */
+function bagAt(t, B0, C, P) {
+  // retorna {x, y, z, a (graus, al pla), tx (graus, cap a la taula), s, sy, f (fotograma)}
+  // La càmera mira de dalt: la bossa s'acosta a la càmera (més gran, ombra lluny) i s'inclina cap avall (rotateX),
+  // amb la boca cap a la taula. No gira pla com un adhesiu.
+  const lift = eio(seg(t, 40, 300)), tip = eio(seg(t, 220, 480)), back = eio(seg(t, 900, 1240));
+  let tx = 58 * tip, a = P.a * eio(seg(t, 240, 500));      // gira alhora que s'inclina, mai pla i de cap per avall
+  let x = lerp(B0.x, P.x, lift), y = lerp(B0.y, P.y, lift);
+  if (t > 480 && t < 880) {                                  // la sacsegen: amunt i avall, i una mica de costat
+    const k = (t - 480) / 400, fade = 1 - seg(t, 800, 880);
+    tx += 9 * Math.sin(k * Math.PI * 4) * fade;
+    x += 5 * Math.sin(k * Math.PI * 4 + 1) * fade; y += 3 * Math.sin(k * Math.PI * 8) * fade;
+  }
+  tx *= 1 - back; a *= 1 - back;
+  x = lerp(x, C.x, back); y = lerp(y, C.y, back);
+  const z = 150 * lift * (1 - back);                         // s'aixeca uns 10 cm sobre la taula
+  const squash = t < 60 ? 1 - 0.05 * Math.sin(t / 60 * Math.PI) : 1;
+  const land = back >= 1 ? 1 - 0.06 * Math.sin(seg(t, 1240, 1320) * Math.PI) : 1;
+  const s = lerp(1, P.s, lift) * (1 - back) + C.s * back;
+  const f = t < 220 ? 0 : t < 450 ? 3 * seg(t, 220, 450) : 3 + 8 * eo(seg(t, 450, 880));
+  return {x, y, z, a, tx, s, sy: squash * land, f};
+}
+
+/* ── la simulació de les fitxes (es calcula abans, sencera) ── */
+function simulate(n, W, B0, C, P, tira, rnd) {
+  const g = 0.0147;            // px/ms² (9,8 m/s² amb 1 cm = 15 px: la fitxa fa 3 × 4 cm)
+  const TH = 7, R = 25;        // gruix i radi de xoc (px)
+  const emitA = 470, emitB = 860, dt = 1, T1 = 1320, step = 4;
+  const order = [...Array(n).keys()].sort(() => rnd() - .5);
+  const tiles = [];
+  const ev = [];
+  for (let k = 0; k < n; k++) {
+    const i = order[k];
+    const te = emitA + (emitB - emitA) * (k / (n - 1)) ** 0.85 + rnd() * 8;
+    tiles[i] = {i, te, on: false, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rz: 0, wz: 0, rx: 0, wx: 0, ry: 0, wy: 0, rest: false, hist: []};
+  }
+  const mouth = t => {
+    const b = bagAt(t, B0, C, P), fi = Math.min(11, Math.round(b.f));
+    const m = tira.boca[fi], c = tira.centre, ar = b.a * Math.PI / 180, at = b.tx * Math.PI / 180;
+    const lx = (m[0] - c[0]) / 2 * b.s, ly0 = (m[1] - c[1]) / 2 * b.s;
+    const ly = ly0 * Math.cos(at), lz = ly0 * Math.sin(at);             // rotateX: la boca s'allunya cap a la taula
+    return {x: b.x + lx * Math.cos(ar) - ly * Math.sin(ar), y: b.y + lx * Math.sin(ar) + ly * Math.cos(ar),
+            z: Math.max(20, b.z + lz - 18), dx: Math.sin(ar), dy: -Math.cos(ar)};
+  };
+  for (let t = 0; t <= T1; t += dt) {
+    for (const p of tiles) {
+      if (!p.on) {
+        if (t >= p.te) {        // surt de la boca, amb la velocitat del raig
+          // cauen de la boca gairebé a plom: poca velocitat de costat, la que porta el raig
+          const m = mouth(t), sp = 0.12 + rnd() * 0.12, spread = (rnd() - .5) * 1.2;
+          p.on = true; p.x = m.x + (rnd() - .5) * 14; p.y = m.y + (rnd() - .5) * 10; p.z = m.z;
+          p.vx = (m.dx * Math.cos(spread) - m.dy * Math.sin(spread)) * sp; p.vy = (m.dx * Math.sin(spread) + m.dy * Math.cos(spread)) * sp;
+          p.vz = -0.05 - rnd() * 0.1;
+          p.rz = rnd() * 360; p.wz = (rnd() - .5) * 1.1;
+          // el gir en l'aire: el que calgui perquè toqui terra de cara (múltiple de 360) en el temps de caiguda
+          const tf = (p.vz + Math.sqrt(p.vz * p.vz + 2 * g * p.z)) / g;
+          p.rx = (rnd() - .5) * 70; p.ry = (rnd() - .5) * 50;
+          p.wx = ((rnd() < .4 ? 360 : 0) * Math.sign(rnd() - .5) - p.rx) / tf; p.wy = (-p.ry) / tf;
+        }
+        continue;
+      }
+      if (p.rest) continue;
+      // el terra: la taula, o una fitxa de sota
+      let floor = 0, under = null;
+      for (const q of tiles) if (q !== p && q.on && q.z < p.z - 2 && Math.hypot(q.x - p.x, q.y - p.y) < R) { if (q.z + TH > floor) { floor = q.z + TH; under = q; } }
+      p.vz -= g * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      p.rz += p.wz * dt; p.rx += p.wx * dt; p.ry += p.wy * dt;
+      if (p.z <= floor) {        // el cop
+        const imp = -p.vz;
+        p.z = floor;
+        if (imp > 0.05) ev.push({t, v: imp, on: floor > 0 ? 'pedra' : 'taula'});
+        p.vz = imp > 0.12 ? imp * 0.22 : 0;                  // rebot de pedra sobre fusta: poc
+        p.vx *= 0.7; p.vy *= 0.7; p.wz *= 0.6;
+        if (imp > 0.3) {                                     // una pedra que cau d'alt no s'atura on toca: salta de costat
+          const ka = rnd() * Math.PI * 2, kv = imp * (0.12 + rnd() * 0.16);
+          p.vx += Math.cos(ka) * kv; p.vy += Math.sin(ka) * kv * 0.8; p.wz += (rnd() - .5) * imp * 0.8;
+        }
+        p.rx = Math.round(p.rx / 360) * 360; p.ry = 0; p.wx = 0; p.wy = 0;   // planes
+        if (under) {                                         // sobre una altra: si no hi cau centrada, en llisca
+          const ox = p.x - under.x, oy = p.y - under.y, od = Math.hypot(ox, oy) || 1;
+          if (od > R * 0.35) { p.vx += ox / od * 0.12; p.vy += oy / od * 0.12; p.vz = 0.02; }
+          else p.rx += (rnd() - .5) * 8;                     // ben recolzada: una mica torta
+        }
+      }
+      if (p.z <= floor + 0.01 && p.vz === 0) {               // a terra: fricció
+        const v = Math.hypot(p.vx, p.vy), dec = 0.0034 * dt;   // la pedra llisca sobre la fusta
+        if (v <= dec) { p.vx = 0; p.vy = 0; p.wz *= 0.9; if (Math.abs(p.wz) < 0.01 && t > p.te + 120) p.rest = true; }
+        else { p.vx -= p.vx / v * dec; p.vy -= p.vy / v * dec; p.wz *= 0.985; }
+      }
+    }
+    // xocs a la mateixa alçada (discos)
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+      const p = tiles[a], q = tiles[b];
+      if (!p.on || !q.on || Math.abs(p.z - q.z) > TH * 0.8) continue;
+      const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+      if (d > 0 && d < R * 1.6) {
+        const nx = dx / d, ny = dy / d, ov = R * 1.6 - d;
+        p.x -= nx * ov / 2; p.y -= ny * ov / 2; q.x += nx * ov / 2; q.y += ny * ov / 2;
+        const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+        if (rv < 0) {
+          const j = -(1 + 0.35) * rv / 2;
+          p.vx -= j * nx; p.vy -= j * ny; q.vx += j * nx; q.vy += j * ny;
+          p.wz += (rnd() - .5) * 0.4; q.wz += (rnd() - .5) * 0.4; p.rest = q.rest = false;
+          if (-rv > 0.05) ev.push({t, v: -rv * 0.6, on: 'pedra'});
+        }
+      }
+    }
+    for (const p of tiles) if (p.on) { p.x = clamp(p.x, 30, W - 30); p.y = clamp(p.y, 150, 470); }
+    if (t % step === 0) for (const p of tiles) p.hist.push(p.on ? [p.x, p.y, p.z, p.rz, p.rx, p.ry] : null);
+  }
+  return {tiles, ev, step, T1};
+}
+
+/* ── l'efecte ── */
+let RAF = 0;
+function emptyBag(st, k, tiles, opt = {}) {
+  cancelAnimationFrame(RAF);
+  const base = opt.base ?? '', rate = opt.rate ?? 1;
+  const meta = opt.meta;
+  const tira = meta.tira, FW = tira.mida[0] / 2, FH = tira.mida[1] / 2;
+  const W = 330, tw = 46, th = tw * 4 / 3, g = 10, x0 = (W - (5 * tw + 4 * g)) / 2, y0 = opt.y0 ?? 190;
+  const B0 = {x: W / 2, y: 96}, P = {x: W / 2 - 26, y: 150, s: 1.2, a: 148}, C = {x: 58, y: 56, s: 0.56};
+  // opt.cell(i) → {x, y}: la posició de cada cel·la de la graella del joc (si no, una 5×4 a partir de y0)
+  const cell = opt.cell ?? (i => ({x: x0 + i % 5 * (tw + g) + tw / 2, y: y0 + (i / 5 | 0) * (th + g) + th / 2}));
+  let seed = opt.seed ?? (Math.random() * 1e9 | 0);
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  st.innerHTML = `<div class="sc">` +
+    tiles.map((t, i) => `<i class="sh" data-i="${i}"></i>`).join('') +
+    `<img class="ob" src="${base}ombra-sencera.webp" alt="">` +
+    tiles.map((t, i) => `<div class="tb${t.p ? ' p-' + t.p : ''}" data-i="${i}" style="${t.p ? `--pface:${PFACE[t.p]};--pedge:${PEDGE[t.p]}` : ''}">` +
+      `<span class="t${t.p ? ' p-' + t.p : ''}${typeof t.v === 'number' && t.v > 9 ? ' big' : ''}" style="--sx:${(i * 73 + 37) % 220};--sy:${(i * 151 + 91) % 220}"><span>${t.v}</span></span>` +
+      `<i class="bk"></i><i class="sd sl"></i><i class="sd sr"></i><i class="sd st"></i><i class="sd sb"></i></div>`).join('') +
+    `<div class="bw" style="width:${FW}px;height:${FH}px;transform-origin:${tira.centre[0] / 2}px ${tira.centre[1] / 2}px"><img src="${base}${tira.fitxer}" alt=""></div>` +
+    `</div>` + (opt.cap ?? '');
+  const bw = st.querySelector('.bw'), bimg = bw.querySelector('img'), ob = st.querySelector('.ob');
+  const TB = [...st.querySelectorAll('.tb')], SH = [...st.querySelectorAll('.sh')];
+  const sim = simulate(tiles.length, W, B0, C, P, tira, rnd);
+  const cx = tira.centre[0] / 2, cy = tira.centre[1] / 2;
+
+  function paint(t) {
+    // la bossa
+    const b = bagAt(t, B0, C, P), fi = Math.min(11, Math.round(b.f)), pz = b.z;
+    bimg.style.transform = `translateX(${-fi * FW}px)`;
+    bw.style.transform = `translate3d(${b.x - cx}px,${b.y - cy}px,${pz}px) rotate(${b.a}deg) rotateX(${b.tx}deg) scale(${b.s},${b.s * b.sy})`;
+    const sk = Math.cos(b.tx * Math.PI / 180);
+    ob.style.transform = `translate3d(${b.x + pz * 0.32 + 4}px,${b.y + pz * 0.48 + 8}px,0) rotate(${b.a}deg) scale(${b.s * (1 + pz / 160)},${b.s * (1 + pz / 160) * (0.55 + 0.45 * sk)})`;
+    ob.style.opacity = 0.75 - pz / 220;
+    // les fitxes
+    const GA = 1300, GS = 18, GD = 320;                  // la recollida: comença, cascada, durada de cadascuna
+    TB.forEach((el, i) => {
+      const p = sim.tiles[i], hs = p.hist, hi = Math.min(hs.length - 1, Math.floor(t / sim.step));
+      let s = hs[hi];
+      if (!s) { el.style.opacity = 0; SH[i].style.opacity = 0; return; }
+      if (hi + 1 < hs.length && hs[hi + 1]) { const u = (t - hi * sim.step) / sim.step, s2 = hs[hi + 1]; s = s.map((v, j) => lerp(v, s2[j], clamp(u, 0, 1))); }
+      let [x, y, z, rz, rx, ry] = s;
+      const ts = GA + i * GS, u = seg(t, ts, ts + GD);
+      if (u > 0) {                                       // la mà: l'aixeca, la porta i la deixa
+        const c = cell(i), e = eio(u);
+        x = lerp(x, c.x, e); y = lerp(y, c.y, e);
+        z = z * (1 - e) + 26 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (u < .95 ? 1 : 0);
+        const rzn = Math.round(rz / 360) * 360; rz = lerp(rz, rzn, e); rx = lerp(rx, Math.round(rx / 360) * 360, e); ry = lerp(ry, 0, e);
+      }
+      el.style.opacity = 1;
+      el.style.transform = `translate3d(${x}px,${y}px,${z + 3.5}px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const sh = SH[i];
+      sh.style.opacity = clamp(0.62 - z / 160, 0.12, 0.62);
+      sh.style.transform = `translate3d(${x + z * 0.32 + 1.5}px,${y + z * 0.48 + 3}px,0) rotate(${rz}deg) scale(${(1 + z / 140) * (1 - Math.min(Math.abs(Math.sin(rx * Math.PI / 180)), .5) * .5)})`;
+    });
+  }
+  if (opt.rm) { paint(D); st.animate([{opacity: 0}, {opacity: 1}], {duration: 220}); return {paint}; }
+  if (opt.at != null) { paint(opt.at); return {paint}; }
+  if (opt.sound) {
+    try {
+      cloth(0.05, 0.32, 0.08); cloth(0.48, 0.4, 0.07); cloth(0.9, 0.36, 0.08);
+      const evs = sim.ev.sort((a, b) => a.t - b.t); let last = -99, nn = 0;
+      for (const e of evs) { if (e.t - last < 6 && nn > 2) continue; nn = e.t - last < 6 ? nn + 1 : 0; last = e.t;
+        clack(e.t / 1000 / rate, clamp(e.v * 0.9, 0.03, 0.32), e.on === 'taula' ? 0.75 : 1.15); }
+      for (let i = 0; i < tiles.length; i++) clack((1300 + i * 18 + 320) / 1000 / rate, 0.06, 0.9);   // les deixa a la graella
+    } catch (e) {}
+  }
+  const t0 = performance.now();
+  const loop = now => { const t = Math.min(D, (now - t0) * rate); paint(t); if (t < D) RAF = requestAnimationFrame(loop); };
+  RAF = requestAnimationFrame(loop);
+  return {paint};
+}
+
+
+return {emptyBag, stop: () => cancelAnimationFrame(RAF)};
+})();
 function emptyBag(k){
-  const B=BG[k],base=k==='atzar'?Array(20).fill('?'):k==='classica'||B.col?[...rep([1,2,3,4,5,6,7,8,9],2).sort((a,b)=>a-b),'?','?']:bagTiles(k).sort((a,b)=>a-b);
-  const cs=B.col?B.col.flatMap((n,i)=>Array(n).fill(i+1)):[];const tl=base;
+  const B=BG[k],tl=k==='atzar'?Array(20).fill('?'):k==='classica'||B.col?[...rep([1,2,3,4,5,6,7,8,9],2).sort((a,b)=>a-b),'?','?']:bagTiles(k).sort((a,b)=>a-b);
+  const cs=B.col?B.col.flatMap((n,i)=>Array(n).fill(i+1)):[];
   const st=$('bst');
-  st.innerHTML=`<div class="bw${BAGIMG.has(k)?'':' jute'}"><img class="bs" src="${bagImg(k,'sencera')}" alt=""><img class="be" src="${bagImg(k,'buida')}" alt=""></div>`+
-    tl.map((v,i)=>`<span class="t${cs[i]?' '+STN[cs[i]]:''}${v>9?' big':''}" style="--sx:${(v*73||37)%220};--sy:${(v*151||91)%220}"><span>${v}</span></span>`).join('')+
-    `<div class="bcap"><b>${B.n}</b>${B.col?B.d+' Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':k==='atzar'?'20 fitxes de l’1 al 20, diferents a cada partida.':k==='classica'?B.d:B.d}<em>Toca per tornar</em></div>`;
+  const cap=`<div class="bcap"><b>${B.n}</b>${B.col?B.d+' Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':k==='atzar'?'20 fitxes de l’1 al 20, diferents a cada partida.':B.d}<em>Toca per tornar</em></div>`;
   $('bfx').classList.add('on');
-  const W=st.clientWidth,tw=46,g=10,th=tw*4/3,x0=(W-(5*tw+4*g))/2,y0=160,D=1100,bw=st.querySelector('.bw');
-  const fin=`translate(${-(W/2-62)}px,-14px) rotate(100deg) scale(.6)`,cx=W/2+44.6,cy=16+61-23.7;
-  [...st.querySelectorAll('.t')].forEach((el,i)=>{const x=x0+i%5*(tw+g),y=y0+(i/5|0)*(th+g);el.style.left=x+'px';el.style.top=y+'px';el.style.width=tw+'px';
-    if(RM())return;
-    const ox=x+tw/2,oy=y+th/2,bx=cx-ox,by=cy-oy,sx=W*(.3+Math.random()*.55)-ox,sy=150+Math.random()*190-oy,r0=Math.random()*90-45,r1=Math.random()*70-35;
-    const s0=300+i*18,o1=s0/D,o3=(s0+220)/D,o4=Math.max(o3,700/D),A=`translate(${bx}px,${by}px) rotate(${r0}deg) scale(.55)`,S=`translate(${sx}px,${sy}px) rotate(${r1}deg)`;
-    el.animate([{transform:A,opacity:0,offset:0},{transform:A,opacity:0,offset:o1,easing:'cubic-bezier(.2,.9,.35,1.25)'},{transform:S,opacity:1,offset:o3},{transform:S,opacity:1,offset:o4,easing:'cubic-bezier(.3,.7,.3,1)'},{transform:'none',opacity:1,offset:1}],{duration:D,fill:'backwards'})});
-  const be=st.querySelector('.be'),bs=st.querySelector('.bs');
-  if(RM()){bw.style.transform=fin;be.style.opacity=1;bs.style.opacity=0;return}
-  bw.animate([{transform:'none'},{transform:'translateY(-3px)',offset:120/D,easing:'cubic-bezier(.5,0,.9,.5)'},{transform:'translateY(-3px) rotate(62deg)',offset:300/D},{transform:'translateY(-3px) rotate(62deg)',offset:700/D,easing:'cubic-bezier(.3,.7,.3,1)'},{transform:fin}],{duration:D,fill:'forwards'});
-  be.animate([{opacity:0,offset:0},{opacity:0,offset:200/D},{opacity:1,offset:450/D},{opacity:1}],{duration:D,fill:'forwards'});
-  bs.animate([{opacity:1,offset:0},{opacity:1,offset:200/D},{opacity:0,offset:450/D},{opacity:0}],{duration:D,fill:'forwards'});
-  tone(330,.08,'triangle',.04);for(let i=0;i<6;i++)setTimeout(()=>tone(700+i*40,.03,'square',.02),340+i*60)}
-$('bfx').addEventListener('click',()=>$('bfx').classList.remove('on'));
+  const fit=()=>{const s=Math.min(1,(innerWidth-24)/330,(innerHeight-24)/556);st.style.transform=s<1?`scale(${s})`:''};fit();
+  return BagFX.emptyBag(st,k,tl.map((v,i)=>({v,p:cs[i]?STN[cs[i]].slice(2):''})),{base:'bosses/',meta:{tira:TIRA[BAGIMG.has(k)?k:'classica']},cap,y0:158,rm:RM(),sound:snd,rate:1});
+}
+$('bfx').addEventListener('click',()=>{BagFX.stop();$('bfx').classList.remove('on')});
 $('lvlDn').addEventListener('click',()=>{selLvl--;renderPick()});
 $('lvlUp').addEventListener('click',()=>{selLvl++;renderPick()});
 let bookTab='th';
