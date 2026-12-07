@@ -921,6 +921,22 @@ body{background:var(--bg)}
 @keyframes zcool{0%{opacity:1}100%{opacity:0}}
 @keyframes zink{0%{color:#fff7e0}100%{color:var(--tink);text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(0,0,0,.35)}}
 @keyframes zshake{0%,100%{transform:none}25%{transform:translateY(3px)}60%{transform:translateY(-1px)}}
+
+/* clip de la jugada (Toni) */
+#sEnd #clipBtn{height:40px;min-height:0;padding:0 14px 0 12px;border-radius:11px;background:none;color:var(--cardink);box-shadow:inset 0 0 0 1.5px var(--cardink);font:700 14px Roboto,sans-serif;display:flex;align-items:center;gap:7px;flex:none;margin-left:auto}
+#sEnd #clipBtn[hidden]{display:none}
+#sEnd #clipBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#clipBox{position:fixed;inset:0;z-index:60;background:#0c0b0a;display:grid;place-items:center;padding:16px}
+#clipBox[hidden]{display:none}
+#clipBox .cin{width:min(100%,380px);display:grid;gap:12px;justify-items:center;color:#ece7e0}
+#clipCv{height:min(62vh,640px);width:auto;aspect-ratio:9/16;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#121110}
+#clipMsg{margin:0;font-size:14px;color:#bdb6ad;text-align:center}
+#clipBox .cbar{width:100%;height:3px;border-radius:2px;background:#3a3833;overflow:hidden}
+#clipBox .cbar i{display:block;height:100%;width:0;background:#E8735A}
+#clipBox .cbt{display:grid;grid-template-columns:1fr auto auto;gap:8px;width:100%}
+#clipBox .cbt button{min-height:46px;border-radius:12px}
+#clipBox .cbt button:not(.main){background:none;color:#ece7e0;box-shadow:inset 0 0 0 1.5px #6f6a63;padding:0 14px;font:700 14px Roboto,sans-serif}
+#clipBox .cbt button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -1035,13 +1051,16 @@ body{background:var(--bg)}
   <div class="share">
     <div class="h"><span class="cap">El teu resultat</span><span class="cap" id="endDate"></span></div>
     <pre id="endShare"></pre>
-    <div class="ft"><span id="copyMsg"></span><button id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>Copia</button></div>
+    <div class="ft"><span id="copyMsg"></span><button id="clipBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg>Vídeo</button><button id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>Copia</button></div>
   </div>
   <button class="inf" id="infBtn" hidden></button>
   <button class="main" id="againBtn">Torna a jugar</button>
   <div class="allh"><span class="cap">Totes les jugades</span><div id="endHist"></div></div>
 </section>
 
+<div id="clipBox" hidden><div class="cin"><canvas id="clipCv" width="720" height="1280"></canvas>
+  <p id="clipMsg">Preparant el vídeo…</p><div class="cbar"><i id="clipBar"></i></div>
+  <div class="cbt"><button class="main" id="clipShare" disabled>Comparteix</button><button id="clipSave" disabled>Desa</button><button id="clipClose">Tanca</button></div></div></div>
 <section class="screen" id="sBook">
   <div class="ttl"><h1>Llibre</h1><button id="bookBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Inici</button></div>
   <div class="tabs" role="tablist"><button data-t="th" role="tab" aria-selected="true">Teoremes<small id="bkTh"></small></button><button data-t="cb" role="tab" aria-selected="false">Combos<small id="bkCb"></small></button><button data-t="rc" role="tab" aria-selected="false">Rècords</button></div>
@@ -1490,7 +1509,7 @@ $('playBtn').addEventListener('click',()=>{
   if(e.combo&&hasE('combogrow'))S.flat++;
   S.hand=S.hand.filter((_,i)=>!S.sel.has(i));S.sel=new Set();refill();
   const ts=[...vals].sort(tsort),sorted=ts.map(V);S.chipC=ts.map(C);if(e.mono){P.mono=(P.mono||0)+1;saveP()}
-  const h={tram:S.tram,t:sorted,p:e.p,ps:e.ps,s:e.s,m:e.m,v:e.v,combo:e.combo};S.hist.push(h);
+  const h={tram:S.tram,t:sorted,c:S.chipC,p:e.p,ps:e.ps,s:e.s,m:e.m,v:e.v,combo:e.combo};S.hist.push(h);
   if(!S.best||e.v>S.best.v)S.best=h;
   let extra='';
   if(e.combo){const key=[...e.ps].sort().join('+');if(!combosSeen.includes(key)){combosSeen.push(key);extra='COMBO NOU! ';S.newCombos.push(key);try{localStorage.setItem('sigmaCombos',JSON.stringify(combosSeen))}catch(x){}}}
@@ -1679,6 +1698,7 @@ function end(won){
   $('endText').innerHTML=(B0?`<li><span class="cap">Millor jugada</span><div class="best"><span class="tl">${B0.t.join(' ')}</span><span class="p">${lbl(B0)}</span><span class="eqs">${B0.s} × ${fm(B0.m)} = <b>${fmt(B0.v)}</b></span></div></li>`:'')+
     (main?`<li><span class="cap">El teu patró</span><span class="nm">${PAT[main[0]].n}</span></li>`:'')+
     (S.owned.length?`<li><span class="cap">Teoremes</span><div class="meds">${S.owned.map(k=>`<span title="${k}">${medOr(k,34)}</span>`).join('')}</div></li>`:'');
+  $('clipBtn').hidden=!(S.best&&window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
   if(!S.inf){P.games++;if(won)P.wins++}
   for(const k of S.owned)P.th[k]=Math.max(P.th[k]||0,S.total);
   if(S.total>P.bestGame)P.bestGame=S.total;
@@ -2134,6 +2154,129 @@ function zStrike(op){
   },200);
   setTimeout(()=>{zBusy=false;if(S.tram!==tram||!$('sShop').classList.contains('on'))return;forge(op)},1500);
 }
+
+// ---------- Clip de la millor jugada (Toni) ----------
+const CLIP=(()=>{
+  const W=720,H=1280,D=9.2;
+  const svgEl=document.querySelector('#spl svg');let logo=null;
+  if(svgEl){let s=svgEl.outerHTML;if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+    logo=new Image();logo.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+  const STONE=[['#f0ece2','#282420','#94928c',''],['#f0ece2','#282420','#94928c','pedres/pedra-calcaria.webp'],['#cea462','#282420','#7f653c','pedres/pedra-ocre.webp'],
+    ['#a44a32','#eee8dc','#652d1f','pedres/pedra-mao.webp'],['#383c42','#eee8dc','#222528','pedres/pedra-pissarra.webp']];
+  const tex={};STONE.forEach(s=>{if(s[3]&&!tex[s[3]]){const im=new Image();im.src=s[3];tex[s[3]]=im}});
+  const ez=x=>x<=0?0:x>=1?1:x*x*(3-2*x),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function rr(x,c,X,Y,w,hh,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+hh,r);x.arcTo(X+w,Y+hh,X,Y+hh,r);x.arcTo(X,Y+hh,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+  function tile(x,v,c,X,Y,s,lit){const st=STONE[c]||STONE[0];
+    x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=s*.25;x.shadowOffsetY=s*.12;
+    rr(x,0,X,Y+s*.06,s,s,s*.2);x.fillStyle=st[2];x.fill();x.restore();
+    rr(x,0,X,Y,s,s,s*.2);x.fillStyle=st[0];x.fill();
+    const im=st[3]&&tex[st[3]];if(im&&im.complete&&im.naturalWidth){x.save();rr(x,0,X,Y,s,s,s*.2);x.clip();x.globalAlpha=.55;x.drawImage(im,X,Y,s,s);x.restore()}
+    const g=x.createLinearGradient(0,Y,0,Y+s);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.12)');
+    rr(x,0,X,Y,s,s,s*.2);x.fillStyle=g;x.fill();
+    if(lit){x.save();rr(x,0,X,Y,s,s,s*.2);x.lineWidth=4;x.strokeStyle='rgba(232,115,90,'+lit+')';x.shadowColor='rgba(232,115,90,.8)';x.shadowBlur=18*lit;x.stroke();x.restore()}
+    x.fillStyle=lit>.5?'#c8401f':st[1];x.font=`900 ${v>9?s*.42:s*.52}px Fraunces,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(v,X+s/2,Y+s*.53)}
+  function fitFont(x,txt,max,wt,fam,maxW){let f=max;x.font=`${wt} ${f}px ${fam}`;while(x.measureText(txt).width>maxW&&f>20){f-=4;x.font=`${wt} ${f}px ${fam}`}return f}
+  // ---- música (WebAudio, original) ----
+  function music(a,out,T,g){
+    const n2f=n=>440*2**((n-69)/12),t0=T.t0;
+    const env=(gn,at,a1,d,pk)=>{gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(pk,at+a1);gn.gain.exponentialRampToValueAtTime(.0001,at+a1+d)};
+    const osc=(type,f,at,dur,pk,dest,a1=.005)=>{const o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.value=f;env(gn,at,a1,dur,pk);o.connect(gn).connect(dest||out);o.start(at);o.stop(at+a1+dur+.05);return o};
+    const nbuf=a.createBuffer(1,a.sampleRate*2,a.sampleRate),nd=nbuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+    const noise=(at,dur,pk,ft,f0,f1,q=1)=>{const s=a.createBufferSource(),fl=a.createBiquadFilter(),gn=a.createGain();s.buffer=nbuf;s.loop=true;fl.type=ft;fl.Q.value=q;
+      fl.frequency.setValueAtTime(f0,at);fl.frequency.exponentialRampToValueAtTime(f1,at+dur);gn.gain.setValueAtTime(pk,at);gn.gain.exponentialRampToValueAtTime(.0001,at+dur);
+      s.connect(fl).connect(gn).connect(out);s.start(at);s.stop(at+dur+.05)};
+    // pad que creix fins a l'impacte
+    const pf=a.createBiquadFilter(),pg=a.createGain();pf.type='lowpass';pf.frequency.setValueAtTime(300,t0);pf.frequency.exponentialRampToValueAtTime(2400,t0+T.imp);
+    pg.gain.setValueAtTime(.0001,t0);pg.gain.exponentialRampToValueAtTime(.05,t0+.6);pg.gain.exponentialRampToValueAtTime(.22,t0+T.inh);pg.gain.linearRampToValueAtTime(.0001,t0+T.imp);
+    pf.connect(pg).connect(out);[50,57,62,65].forEach(m=>[-.004,.004].forEach(d=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=n2f(m)*(1+d);o.connect(pf);o.start(t0);o.stop(t0+T.imp+.1)}));
+    // una nota per fitxa, que puja
+    T.drops.forEach((d,i)=>{const m=[62,65,69,72,74,77][i]||74;osc('triangle',n2f(m),t0+d,.5,.16);osc('sine',n2f(m+12),t0+d,.2,.05)});
+    // pujada: redoble que s'accelera, soroll que s'obre, greu que puja
+    let t=T.c0,k=0;while(t<T.inh){const x=(t-T.c0)/(T.inh-T.c0);noise(t0+t,.06,.08+.25*x*x,'bandpass',1800,1200,.8);if(k%2==0)osc('sine',70,t0+t,.12,.25*x+.05);t+=.22*(1-x)**1.3+.035;k++}
+    noise(t0+T.c0,T.inh-T.c0,.2,'bandpass',300,6000,2);
+    {const o=a.createOscillator(),gn=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=900;
+     o.frequency.setValueAtTime(n2f(38),t0+T.c0);o.frequency.exponentialRampToValueAtTime(n2f(50),t0+T.inh);gn.gain.setValueAtTime(.0001,t0+T.c0);gn.gain.exponentialRampToValueAtTime(.12,t0+T.inh);gn.gain.linearRampToValueAtTime(0,t0+T.inh+.05);
+     o.connect(f).connect(gn).connect(out);o.start(t0+T.c0);o.stop(t0+T.inh+.1)}
+    // l'impacte, segons el grau
+    const ti=t0+T.imp,G=.5+g*.15;
+    {const o=a.createOscillator(),gn=a.createGain();o.frequency.setValueAtTime(120,ti);o.frequency.exponentialRampToValueAtTime(32,ti+.6);gn.gain.setValueAtTime(.9*G,ti);gn.gain.exponentialRampToValueAtTime(.0001,ti+1.6);o.connect(gn).connect(out);o.start(ti);o.stop(ti+1.7)}
+    noise(ti,1.4,.5*G,'lowpass',9000,800,.5);
+    const cf=a.createBiquadFilter(),cg=a.createGain();cf.type='lowpass';cf.frequency.setValueAtTime(5000,ti);cf.frequency.exponentialRampToValueAtTime(900,ti+3);
+    cg.gain.setValueAtTime(.0001,ti);cg.gain.linearRampToValueAtTime(.16*G,ti+.02);cg.gain.exponentialRampToValueAtTime(.07*G,ti+1.5);cg.gain.exponentialRampToValueAtTime(.0001,t0+D);cf.connect(cg).connect(out);
+    [38,50,57,62,66,69,74].forEach(m=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=n2f(m)*(1+(Math.random()-.5)*.008);o.connect(cf);o.start(ti);o.stop(t0+D)});
+    [74,78,81,86,90].forEach((m,i)=>osc('sine',n2f(m),ti+.12+i*.09,.7,.05+.01*g));
+    // final, amb el segell
+    [50,57,62,66,69].forEach(m=>osc('sine',n2f(m),t0+T.logo,1.4,.06,null,.3));
+  }
+  // ---- el vídeo ----
+  function make(hh,onProg){return new Promise(async(res,rej)=>{
+    const cv=$('clipCv'),x=cv.getContext('2d');
+    try{await Promise.all([document.fonts.load('900 100px Fraunces'),document.fonts.load('700 40px Roboto'),document.fonts.load('800 30px "Schibsted Grotesk"')])}catch(e){}
+    const n=hh.t.length,sz=Math.min(118,(W-120)/n-14),gap=14,row=n*sz+(n-1)*gap,x0=(W-row)/2;
+    const T={drops:hh.t.map((_,i)=>.25+i*.24)};T.c0=T.drops[n-1]+1.15;T.inh=T.c0+2.4;T.imp=T.inh+.35;T.logo=T.imp+2.2;
+    const g=cl(grauOf(hh,target(hh.tram)),0,4),pats=hh.ps.map(p=>PAT[p].n).join(' × ')||'Sense patró';
+    const sp=[];const R=Math.random;
+    let a=null,dest=null,stream;try{a=new (window.AudioContext||window.webkitAudioContext)();dest=a.createMediaStreamDestination()}catch(e){}
+    const vs=cv.captureStream(30);stream=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
+    const types=['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+    const mt=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt){rej(new Error('rec'));return}
+    const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:6e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+    rec.onstop=()=>{try{a&&a.close()}catch(e){}res(new Blob(ch,{type:mt.split(';')[0]}))};
+    let t0;
+    if(a){if(a.state==='suspended')await a.resume();const out=a.createGain();out.gain.value=1;const cmp=a.createDynamicsCompressor();out.connect(cmp);cmp.connect(dest);if(snd)cmp.connect(a.destination);
+      t0=a.currentTime+.15;T.t0=t0;music(a,out,T,g)}
+    const now=()=>a?a.currentTime-t0:(performance.now()-tp)/1000,tp=performance.now()+150;
+    rec.start(250);
+    const frame=()=>{const t=now();onProg&&onProg(cl(t/D,0,1));
+      x.setTransform(1,0,0,1,0,0);x.fillStyle='#121110';x.fillRect(0,0,W,H);
+      // llum de fons
+      const gl=x.createRadialGradient(W/2,H*.48,10,W/2,H*.48,H*.7);const hot=t>T.imp?Math.max(.25,1-(t-T.imp)*.35):cl((t-T.c0)/(T.imp-T.c0),0,1)*.6;
+      gl.addColorStop(0,`rgba(${200+40*hot|0},${90+30*hot|0},50,${.10+.35*hot})`);gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
+      // càmera: zoom i sacseig
+      let z=1,sh=0;if(t>T.c0&&t<T.imp){const k=(t-T.c0)/(T.imp-T.c0);z=1+.12*k*k;sh=(2+g*3)*k**1.5}
+      if(t>=T.imp){const d=t-T.imp;z=1.04+.16*Math.exp(-d/.35);sh=(10+g*9)*Math.exp(-d/.22)}
+      x.translate(W/2+(R()-.5)*2*sh,H*.5+(R()-.5)*2*sh);x.scale(z,z);x.translate(-W/2,-H*.5);
+      x.textAlign='center';x.textBaseline='alphabetic';
+      x.fillStyle='rgba(236,231,224,.55)';x.font='800 24px Roboto,sans-serif';x.fillText(`TRAM ${hh.tram+1} · MILLOR JUGADA`.split('').join(String.fromCharCode(8202)),W/2,250);
+      if(t>T.drops[n-1]+.35){x.globalAlpha=ez((t-T.drops[n-1]-.35)/.4);x.fillStyle='#ece7e0';fitFont(x,pats,46,'700','Roboto,sans-serif',W-60);x.fillText(pats,W/2,310);x.globalAlpha=1}
+      let run=0;hh.t.forEach((v,i)=>{const d=t-T.drops[i];if(d<0)return;run+=v;const yb=cl(d/.28,0,1),yy=390-(1-ez(yb))*120+(d<.4?Math.sin(cl(d/.4,0,1)*Math.PI)*-10:0);
+        x.globalAlpha=cl(d/.15,0,1);tile(x,v,(hh.c||[])[i]||0,x0+i*(sz+gap),yy,sz,t>T.imp?cl(1-(t-T.imp)/1.5,0,1):0);x.globalAlpha=1});
+      if(t>T.drops[0]){x.fillStyle='#bdb6ad';x.font='500 34px Roboto,sans-serif';const sw=x.measureText('Suma ').width;x.font='900 44px Fraunces,Georgia,serif';const nw=x.measureText(String(run)).width;
+        const sx=W/2-(sw+nw)/2;x.textAlign='left';x.font='500 34px Roboto,sans-serif';x.fillText('Suma ',sx,390+sz+70);x.fillStyle='#ece7e0';x.font='900 44px Fraunces,Georgia,serif';x.fillText(run,sx+sw,390+sz+70);x.textAlign='center'}
+      if(t>T.c0-.5){x.globalAlpha=ez((t-T.c0+.5)/.4);x.fillStyle='#ece7e0';x.font='900 50px Fraunces,Georgia,serif';x.fillText(`${fmt(hh.s)} × ${fm(hh.m)} =`,W/2,690);x.globalAlpha=1}
+      if(t>T.c0){const k=cl((t-T.c0)/(T.inh-T.c0),0,1),val=t>=T.imp?hh.v:Math.round(hh.s+(hh.v-hh.s)*k*k),txt=fmt(val);
+        const f=fitFont(x,txt,230,'900','Fraunces,Georgia,serif',W-70);
+        if(t>=T.imp){x.save();x.shadowColor='rgba(232,115,90,.9)';x.shadowBlur=40;x.fillStyle='#E8735A';x.fillText(txt,W/2,690+f*.95);x.restore()}
+        else{x.fillStyle=`rgb(255,${255-80*k|0},${255-150*k|0})`;x.fillText(txt,W/2,690+f*.95)}}
+      if(t>T.imp+.5){x.globalAlpha=ez((t-T.imp-.5)/.5)*.8;x.fillStyle='#bdb6ad';x.font='500 30px Roboto,sans-serif';x.fillText('La meva millor jugada a Sigma',W/2,1060);x.globalAlpha=1}
+      // espurnes
+      if(t>=T.imp&&!sp.done){sp.done=1;for(let i=0;i<60+g*45;i++){const an=R()*Math.PI*2,v=200+R()*(500+g*120);sp.push({x:W/2,y:820,vx:Math.cos(an)*v,vy:Math.sin(an)*v-200,l:.6+R()*1.2})}}
+      x.setTransform(1,0,0,1,0,0);
+      sp.forEach(p=>{const d=t-T.imp;if(d>p.l)return;const px=p.x+p.vx*d,py=p.y+p.vy*d+700*d*d,al=1-d/p.l;x.fillStyle=`rgba(255,${180+60*al|0},${90+80*al|0},${al})`;x.fillRect(px,py,4,4)});
+      if(t>T.inh&&t<T.imp){x.fillStyle=`rgba(0,0,0,${.35*(t-T.inh)/(T.imp-T.inh)})`;x.fillRect(0,0,W,H)}
+      if(t>=T.imp&&t<T.imp+.5){x.fillStyle=`rgba(255,250,240,${.85*Math.exp(-(t-T.imp)/.1)})`;x.fillRect(0,0,W,H)}
+      if(t>T.logo){const k=ez((t-T.logo)/.6);x.globalAlpha=k;x.fillStyle='#000';x.fillRect(0,0,W,H);
+        if(logo&&logo.complete){const lw=W*.9,lh=lw*560/440,s2=1.06-.06*ez((t-T.logo)/2);x.save();x.translate(W/2,H/2);x.scale(s2,s2);x.drawImage(logo,-lw/2,-lh/2,lw,lh);x.restore()}x.globalAlpha=1}
+      if(t<D)requestAnimationFrame(frame);else setTimeout(()=>rec.stop(),120)};
+    requestAnimationFrame(frame);
+  })}
+  let blob=null,busy=false;
+  function fname(){return `sigma-jugada-${S.best.v}.${blob.type.includes('mp4')?'mp4':'webm'}`}
+  async function open(){
+    if(busy||!S.best)return;busy=true;blob=null;$('clipBox').hidden=false;$('clipShare').disabled=$('clipSave').disabled=true;$('clipMsg').textContent='Preparant el vídeo…';$('clipBar').style.width='0';
+    try{blob=await make(S.best,p=>$('clipBar').style.width=(p*100).toFixed(1)+'%');$('clipMsg').textContent='El vídeo de la teva millor jugada ja està llest.';
+      $('clipShare').disabled=$('clipSave').disabled=false}
+    catch(e){$('clipMsg').textContent='Aquest navegador no pot gravar el vídeo.'}
+    busy=false}
+  function save(){if(!blob)return;const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=fname();document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+  async function share(){if(!blob)return;const f=new File([blob],fname(),{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'AnurSigma',text:`La meva millor jugada a Sigma: ${fmt(S.best.v)} punts`})}catch(e){}}else save()}
+  return {open,save,share,make};
+})();
+$('clipBtn').addEventListener('click',()=>CLIP.open());
+$('clipShare').addEventListener('click',()=>CLIP.share());
+$('clipSave').addEventListener('click',()=>CLIP.save());
+$('clipClose').addEventListener('click',()=>{$('clipBox').hidden=true});
 }
 </script>
 </body>
