@@ -864,6 +864,63 @@ main{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box;
 
 /* fons llis (Steve), revisio 2 punt 6: la pedra, només al que es toca */
 body{background:var(--bg)}
+
+/* forja v2 (Steve): l'enclusa */
+#sShop .forge.zf{padding:16px 16px 20px}
+#sShop .forge.zf h2{margin:0 0 14px}
+.zf .zpips{display:flex;align-items:center;gap:6px}
+.zf .zpips svg{width:17px;height:17px;fill:none;stroke:#ece7e0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zf .zpips svg.on{fill:#E8735A;stroke:#E8735A}
+.zf .zpips svg.off{stroke:#6f6a63}
+.zf .zmore{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 9px 0 7px;margin-left:4px;border-radius:13px;background:none;box-shadow:inset 0 0 0 1.3px #6f6a63;color:#ece7e0;font:800 12px "Schibsted Grotesk",sans-serif;letter-spacing:0}
+.zf .zmore:disabled{opacity:.45}
+.zf .zmore i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;background:#ece7e0;color:#121110;font:900 9px "Schibsted Grotesk",sans-serif}
+.zf .zanv{position:relative;display:grid;grid-template-columns:64px 26px 64px;justify-content:center;align-items:center;gap:0;padding:18px 0 16px;margin:0 0 4px;border-radius:16px;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.12));box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.07)}
+.zf .zslot{width:64px;height:64px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(236,231,224,.28);display:grid;place-items:center;position:relative}
+.zf .zslot.e::after{content:"";width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(236,231,224,.22)}
+.zf .zslot .t{width:64px;height:64px;aspect-ratio:auto;font-size:28px;animation:zdrop .26s cubic-bezier(.3,1.5,.5,1)}
+.zf .zslot .t.big{font-size:24px}
+.zf .zjoin{text-align:center;color:#a39d95;font:800 18px "Schibsted Grotesk",sans-serif}
+.zf .zcap{margin:10px 0 0;text-align:center;font-size:13.5px;color:#bdb6ad;line-height:1.35}
+.zf .zcap b{color:#ece7e0}
+.zf .zres{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 2px}
+.zf .zres button{display:grid;justify-items:center;gap:7px;background:none;box-shadow:none;padding:0;min-height:0;color:#ece7e0}
+.zf .zres .t{width:72px;height:72px;aspect-ratio:auto;font-size:32px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),0 4px 0 #9c958a,0 6px 2px rgba(0,0,0,.45),0 16px 16px -6px rgba(0,0,0,.55)}
+.zf .zres .t.big{font-size:28px}
+.zf .zres small{font:700 13px Roboto,sans-serif;color:#bdb6ad;letter-spacing:.02em}
+.zf .zres small em{font-style:normal;color:#ece7e0}
+.zf .zres button.x{pointer-events:none}
+.zf .zres button.x .t{background:none;box-shadow:inset 0 0 0 1.5px rgba(236,231,224,.25);color:#6f6a63;text-shadow:none}
+.zf .zres button.x small{color:#7d776f}
+.zf .zbagh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px;font:800 10.5px Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a39d95}
+.zf .zbagh span:last-child{letter-spacing:.04em;text-transform:none;font-weight:700}
+.zf .zbag{display:grid;grid-template-columns:repeat(auto-fill,48px);justify-content:center;gap:16px 10px}
+.zf .zst{position:relative;width:48px;height:48px;padding:0;background:none;box-shadow:none;min-height:0}
+.zf .zst:disabled{opacity:1}
+.zf .zst .t{position:absolute;inset:0;width:48px;height:48px;aspect-ratio:auto;font-size:21px}
+.zf .zst .t.big{font-size:18px}
+.zf .zst .t.u1{transform:translate(0,-4px)}.zf .zst .t.u2{transform:translate(0,-8px)}
+.zf .zst .t.dn{filter:brightness(.82)}
+.zf .zst .n{position:absolute;right:-7px;bottom:-8px;z-index:3;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#121110;color:#ece7e0;font:800 10.5px/18px "Schibsted Grotesk",sans-serif;text-align:center;box-shadow:0 0 0 1.5px #3a3833}
+.zf .zst.zero .t{background:none;box-shadow:inset 0 0 0 1.5px rgba(236,231,224,.2);color:#6f6a63;text-shadow:none}
+.zf .zst.zero .n{display:none}
+.zf .zst.new .t.ztop{animation:zland .55s cubic-bezier(.3,1.4,.5,1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 0 0 2.5px #E8735A,0 0 16px 3px rgba(232,115,90,.5),0 3px 0 #9c958a}
+.zf .zst.new .n{background:#B2321B}
+.zf .zst .fg{position:absolute;left:50%;bottom:4px;z-index:2;transform:translateX(-50%);width:14px;height:2px;border-radius:1px;background:#B2321B;opacity:.85}
+.zf .zanv.hit{animation:zshake .22s}
+.zf .zslot .t.l{animation:zl .2s cubic-bezier(.6,0,1,.6) forwards}.zf .zslot .t.r{animation:zr .2s cubic-bezier(.6,0,1,.6) forwards}
+.zf .zfuse{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;font-size:34px;aspect-ratio:auto;z-index:4;animation:zpop .5s cubic-bezier(.2,1.6,.4,1)}
+.zf .zfuse.big{font-size:30px}
+.zf .zfuse::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 45%,#fff6c8 0,#ffc361 28%,#f08a4b 62%,#c8401f 100%);box-shadow:0 0 30px 8px rgba(255,140,60,.6);animation:zcool 1s .12s ease-in forwards}
+.zf .zfuse>span{position:relative;color:#fff7e0;text-shadow:0 0 8px rgba(255,200,120,.9);animation:zink 1s .12s ease-in forwards}
+.zf .zanv.done .zslot{opacity:.35}
+@keyframes zland{0%{transform:translateY(-60px) scale(1.15);opacity:0}100%{opacity:1}}
+@keyframes zdrop{from{transform:translateY(-26px) scale(.9);opacity:.4}}
+@keyframes zl{to{transform:translateX(45px) scale(.92)}}@keyframes zr{to{transform:translateX(-45px) scale(.92)}}
+@keyframes zpop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes zcool{0%{opacity:1}100%{opacity:0}}
+@keyframes zink{0%{color:#fff7e0}100%{color:var(--tink);text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(0,0,0,.35)}}
+@keyframes zshake{0%,100%{transform:none}25%{transform:translateY(3px)}60%{transform:translateY(-1px)}}
 </style>
 </head>
 <body>
@@ -945,12 +1002,7 @@ body{background:var(--bg)}
   <div id="shopNone"></div>
   <h2><span><i class="n">2</i>Botiga</span><em>amb Σ</em></h2>
   <div id="buy"></div>
-  <div class="forge">
-    <h2><span><i class="n">3</i>Forja</span><em class="fl" id="forgeFl"></em></h2>
-    <p id="forgeHint"></p>
-    <div id="bag"></div>
-    <div class="ops"><button id="fSum" disabled></button><button id="fMul" disabled></button></div>
-  </div>
+  <div class="forge zf" id="forgeBox"></div>
   <div id="nextInfo"></div>
   <button class="main" id="nextBtn">Següent tram</button>
 </section>
@@ -1590,16 +1642,8 @@ function renderShop(){
   const L=S.leg,room=slotsUsed()<SLOTS,lc=legCost();
   $('buy').innerHTML=
     `<button id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div><b>Remena els teoremes</b><span class="s">Tres cartes noves</span></div>${price(COST.reroll)}</button>`+
-    (L?`<button class="leg" id="bLeg" ${S.sigma<lc||!room?'disabled':''}>${medOr(L.k,48)}<div><span class="rar">Llegendari</span><b>${L.k}</b><span class="s">${L.d}</span>${!room?'<span class="need">No et queda cap lloc lliure</span>':S.sigma<lc?`<span class="need">Et falten ${lc-S.sigma} Σ</span>`:''}</div>${price(lc)}</button>`:'')+
-    `<button id="bForge" ${S.sigma<COST.forge?'disabled':''}><div><b>Una forja més</b><span class="s">Fusiona dues fitxes més aquí</span></div>${price(COST.forge)}</button>`;
-  $('forgeFl').innerHTML=forgesLeft?`${forgesLeft===1?'Et queda':'Et queden'} <b>${forgesLeft}</b>`:'Feta';$('forgeFl').classList.toggle('done',!forgesLeft);
-  const [a,b]=forgeSel.map(i=>V(S.bag[i])),two=forgeSel.length===2&&forgesLeft>0;
-  $('forgeHint').innerHTML=!forgesLeft?'Ja has forjat. Pots comprar una forja més amb Σ.':two?`${forgesLeft===1?'Et queda <b>1 forja</b>':`Et queden <b>${forgesLeft} forges</b>`}. El ${a} i el ${b}: tria si les sumes o les multipliques.`:'Fusiona dues fitxes de la bossa en una. Toca’n dues: el resultat no pot passar de <b>99</b>.';
-  const hi=S.hot!=null?S.bag.lastIndexOf(S.hot):-1;
-  $('bag').innerHTML=S.bag.map((t,i)=>{const v=V(t),c=C(t);return `<button class="t${c?' '+STN[c]:''}${forgeSel.includes(i)?' sel':''}${v>9?' big':''}${S.fg[v]?' fg':''}${i===hi?' molten':''}" style="--sx:${(t*73)%220};--sy:${(t*151)%220}" data-i="${i}" ${forgesLeft||i===hi?'':'disabled'}><span>${v}</span></button>`}).join('');
-  if(hi>=0){S.hot=null;const el=$('bag').children[hi];requestAnimationFrame(()=>{const r=el.getBoundingClientRect();FXG.sparks(r.left+r.width/2,r.top+r.height*.3,7,180)})}
-  const op=(id,n,sym,v)=>{const el=$(id),over=two&&v>CAP;el.disabled=!two||over;el.classList.toggle('over',over);el.innerHTML=two?`<span class="fq">${a}${sym}${b}<em>=${v}</em></span>`:`<span class="op">${n}</span>`;el.setAttribute('aria-label',two?`${n}: ${a}${sym}${b} = ${v}`:n)};
-  op('fSum','Suma','+',a+b);op('fMul','Producte','×',a*b);document.querySelector('#sShop .ops').hidden=!two;
+    (L?`<button class="leg" id="bLeg" ${S.sigma<lc||!room?'disabled':''}>${medOr(L.k,48)}<div><span class="rar">Llegendari</span><b>${L.k}</b><span class="s">${L.d}</span>${!room?'<span class="need">No et queda cap lloc lliure</span>':S.sigma<lc?`<span class="need">Et falten ${lc-S.sigma} Σ</span>`:''}</div>${price(lc)}</button>`:'');
+  renderForge();
   const nt=S.tram+1,R=rule(nt);
   $('nextInfo').innerHTML=`<span class="cap">Ara ve</span><span></span><div class="tg">Tram ${nt+1}<small>objectiu ${fmt(target(nt))}</small></div>`+(R?`<div class="para"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div></div>`:'');
   $('nextBtn').disabled=false;
@@ -1611,13 +1655,11 @@ $('shopNone').addEventListener('click',e=>{const c=e.target.closest('.none');if(
 $('buy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.id==='bReroll'){S.sigma-=COST.reroll;S.opts=drawOpts();shopPick=null}
   else if(b.id==='bLeg'){S.sigma-=legCost();applyTheo(S.leg);S.leg=null;chord(true)}
-  else if(b.id==='bForge'){S.sigma-=COST.forge;forgesLeft++}
   renderShop()});
-$('bag').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||!forgesLeft)return;const i=+b.dataset.i;
-  forgeSel=forgeSel.includes(i)?forgeSel.filter(x=>x!==i):[...forgeSel,i].slice(-2);renderShop()});
+/* forja v2: els clics es lliguen a renderForge() */
 function forge(op){const [i,j]=forgeSel,a=V(S.bag[i]),b=V(S.bag[j]);const v=op==='+'?a+b:a*b,nt=v+1000*C(S.bag[i]);
-  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(nt);S.bag.sort(tsort);forgeSel=[];forgesLeft--;forgesUsed++;P.forged++;saveP();S.fg[v]=(S.fg[v]||0)+1;S.hot=nt;note(5);tone(196,.35,'sine',.12);buzz(30);renderShop()}
-$('fSum').addEventListener('click',()=>forge('+'));$('fMul').addEventListener('click',()=>forge('×'));
+  S.bag=S.bag.filter((_,k)=>k!==i&&k!==j);S.bag.push(nt);S.bag.sort(tsort);forgeSel=[];forgesLeft--;forgesUsed++;P.forged++;saveP();S.fg[v]=(S.fg[v]||0)+1;zFresh=nt;tone(392,.18,'triangle',.08);renderShop()}
+
 $('nextBtn').addEventListener('click',()=>{
   if(shopPick!==null&&shopPick>=0&&S.owned.length<SLOTS)applyTheo(S.opts[shopPick]);
   S.tram++;startTram()});
@@ -2045,6 +2087,53 @@ $('seasonBtn').addEventListener('click',()=>{if(!isPlus())return openOffer();$('
 $('infBtn').addEventListener('click',()=>{if(!isPlus())return openOffer();S.inf=true;shop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('plSheet').hidden)closeLimit()});
 renderPlus();
+
+// ---------- Forja v2 (Steve): l'enclusa ----------
+let zFresh=null,zBusy=false;
+const zHAM=c=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8.5-8.5"/><path d="M11 6.5l3-3 6.5 6.5-3 3z"/></svg>`;
+const zTile=(t,cls='')=>{const v=V(t),c=C(t);return `<span class="t${c?' '+STN[c]:''}${v>9?' big':''} ${cls}" style="--sx:${(t*73)%220};--sy:${(t*151)%220}"><span>${v}</span></span>`};
+function zStacks(){const m=new Map();S.bag.forEach((t,i)=>{if(!m.has(t))m.set(t,[]);m.get(t).push(i)});
+  return [...m.entries()].sort((x,y)=>tsort(x[0],y[0])).map(([t,ix])=>({t,ix,n:ix.filter(i=>!forgeSel.includes(i)).length}))}
+function renderForge(){
+  const f=$('forgeBox');if(!f)return;
+  const two=forgeSel.length===2,[ta,tb]=forgeSel.map(i=>S.bag[i]),a=ta!=null?V(ta):null,b=tb!=null?V(tb):null;
+  const pips=Array.from({length:Math.max(forgesLeft,1)},(_,i)=>zHAM(i<forgesLeft?'on':'off')).join('');
+  const cap=!forgesLeft?'Ja has forjat. <b>Una forja més</b> costa Σ 3.':two?'Tria quina fitxa en vols treure.':forgeSel.length?'Ara una altra.':'Toca dues fitxes de la bossa i fon-les en una. <b>Fins al 99.</b>';
+  const res=two?[['+',a+b,'sumant'],['×',a*b,'multiplicant']].map(([o,v,w])=>v>CAP
+    ?`<button class="x" disabled><span class="t"><span>×</span></span><small>${a}${o}${b} passa de 99</small></button>`
+    :`<button data-op="${o}" aria-label="${v}, ${w} ${a} ${o} ${b}">${zTile(v+1000*C(ta))}<small>${w} <em>${a} ${o} ${b}</em></small></button>`).join(''):'';
+  const fresh=zFresh;zFresh=null;
+  f.innerHTML=`<h2><span><i class="n">3</i>Forja</span><em class="zpips" aria-label="${forgesLeft} forges">${pips}${forgesLeft?'':`<button class="zmore" ${S.sigma<COST.forge?'disabled':''}>+1 <i>Σ</i>3</button>`}</em></h2>`+
+    `<div class="zanv${forgesLeft?'':' done'}"><div class="zslot${a==null?' e':''}">${a!=null?zTile(ta):''}</div><div class="zjoin"></div><div class="zslot${b==null?' e':''}">${b!=null?zTile(tb):''}</div></div>`+
+    (two?`<div class="zres">${res}</div>`:'')+`<p class="zcap">${cap}</p>`+
+    `<div class="zbagh"><span>La teva bossa</span><span>${S.bag.length} fitxes</span></div>`+
+    `<div class="zbag">${zStacks().map(({t,n})=>{const v=V(t),L=Math.min(Math.max(n,1),3);
+      return `<button class="zst${n?'':' zero'}${fresh===t?' new':''}" data-t="${t}" aria-label="${n} fitxes de ${v}" ${forgesLeft?'':'disabled'}>`+
+        Array.from({length:L},(_,i)=>zTile(t,(i<L-1?'dn ':'ztop ')+(i?'u'+i:''))).join('')+(S.fg[v]?'<i class="fg"></i>':'')+`<span class="n">${n}</span></button>`}).join('')}</div>`;
+  f.querySelectorAll('.zst').forEach(el=>el.onclick=()=>zPick(+el.dataset.t));
+  f.querySelectorAll('.zres button[data-op]').forEach(el=>el.onclick=()=>zStrike(el.dataset.op));
+  const mo=f.querySelector('.zmore');if(mo)mo.onclick=()=>{if(zBusy||S.sigma<COST.forge)return;S.sigma-=COST.forge;forgesLeft++;renderShop()};
+}
+function zPick(t){
+  if(zBusy||!forgesLeft)return;const st=zStacks().find(s=>s.t===t);if(!st||!st.n)return;
+  if(forgeSel.length===2)forgeSel=[];
+  forgeSel.push(st.ix.find(i=>!forgeSel.includes(i)));tone(330+V(t)*20,.07,'triangle',.08);renderForge();
+}
+function zStrike(op){
+  if(zBusy||forgeSel.length!==2)return;zBusy=true;
+  const tram=S.tram,[ta,tb]=forgeSel.map(i=>S.bag[i]),a=V(ta),b=V(tb),v=op==='+'?a+b:a*b,f=$('forgeBox');
+  const anv=f.querySelector('.zanv'),sl=anv.querySelectorAll('.zslot .t');
+  f.querySelector('.zres').style.visibility='hidden';f.querySelector('.zcap').innerHTML=`${a} ${op} ${b} = <b>${v}</b>`;
+  sl[0].classList.add('l');sl[1].classList.add('r');
+  setTimeout(()=>{
+    sl.forEach(e=>e.style.visibility='hidden');anv.classList.add('hit');
+    anv.insertAdjacentHTML('beforeend',zTile(v+1000*C(ta),'zfuse'));
+    tone(1568,.06,'square',.05);tone(2093,.05,'square',.03,.005);tone(110,.3,'sine',.22);buzz(25);
+    const r=anv.getBoundingClientRect();FXG.sparks(r.left+r.width/2,r.top+r.height/2-10,16,260);
+    tone(5200,.7,'sine',.006,.25);   // el xiuxiueig del refredat
+  },200);
+  setTimeout(()=>{zBusy=false;if(S.tram!==tram||!$('sShop').classList.contains('on'))return;forge(op)},1500);
+}
 }
 </script>
 </body>
