@@ -672,6 +672,90 @@ main:not(:has(#sHelp.on)) .note{display:none}
 #pdark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
 #pflash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:6}
 .pop[data-g="0"] .chip.lit:not(.zero){color:var(--tink);text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.35);transform:translateY(-2px)}
+
+/* ═══ Com es juga (Steve, 7-12-2026): una llosa que puja des de baix; tres passos amb peces del joc ═══ */
+#tut{--slab:light-dark(#ebe7e0,#232120);--edge:light-dark(#b4ac9f,#0a0909);place-items:initial;padding:0;background:rgba(10,9,8,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#tut.on{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#tut .tbox{position:relative;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:12px 20px calc(26px + env(safe-area-inset-bottom));background:var(--slab);overflow:hidden;color:var(--ink);font-size:15px;line-height:1.45;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 -2px 0 var(--edge),0 -18px 40px -10px rgba(0,0,0,.55)}
+#tut .tbox::before{content:"";position:absolute;inset:0;background:url(pedres/pedra-calcaria.webp) 0 0/256px;opacity:.5;mix-blend-mode:multiply;pointer-events:none}
+#tut .tbox>*{position:relative}
+@media (prefers-reduced-motion:no-preference){#tut.on .tbox{animation:tutUp .32s cubic-bezier(.2,.9,.3,1)}}
+@keyframes tutUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#tut .grip{width:40px;height:5px;border-radius:3px;margin:0 auto 14px;background:var(--groove);box-shadow:0 1px 0 var(--glip)}
+#tut .ttop{display:flex;align-items:center;justify-content:space-between}
+#tut .ttop>span{display:flex;align-items:center;gap:10px}
+#tut .tsteps{display:flex;gap:5px}#tut .tsteps i{width:22px;height:5px;border-radius:3px;background:var(--groove);box-shadow:0 1px 0 var(--glip)}
+#tut .tsteps i.on{background:var(--ink)}#tut .tsteps i.now{background:var(--fx)}
+#tut #tutN{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#tut h3{font:900 27px/1.08 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.015em;margin:12px 0 14px}
+#tut #tutBody{min-height:300px}
+#tut #tutBody p{margin:14px 0 0;color:var(--ink2)}#tut #tutBody p b{color:var(--ink)}
+#tut .ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);vertical-align:-7px;margin:0 2px;color:var(--ink)}
+#tut .ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* peça: fitxa */
+#tut .ct{--sx:0;--sy:0;position:relative;aspect-ratio:3/4;border-radius:10px 9px 11px 9px/9px 11px 9px 10px;display:grid;place-items:center;font:900 25px "Schibsted Grotesk",system-ui,sans-serif;color:#1a1917;
+ background:radial-gradient(130% 90% at 25% 12%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(80,60,40,.10)),url(pedres/pedra-calcaria.webp) #ece8e1;background-size:auto,auto,220px;background-position:0 0,0 0,calc(var(--sx)*1px) calc(var(--sy)*1px);
+ text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(0,0,0,.35);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),0 4px 0 #9c958a,0 6px 2px rgba(0,0,0,.45),0 12px 12px -6px rgba(0,0,0,.5)}
+#tut .ct.big{font-size:19px}
+#tut .ct.sel{transform:translateY(-10px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 1px rgba(90,70,50,.18),0 0 0 2.5px #E8735A,0 4px 0 #9c958a,0 20px 16px -8px rgba(0,0,0,.6)}
+#tut .ct.hot{color:#f2843f;text-shadow:0 0 1px #ffd9a8,0 0 9px rgba(255,120,40,.9),0 -1px 0 rgba(0,0,0,.45)}
+/* dibuix 1: la mà a la safata */
+#tut .ttray{position:relative;margin:0 -20px;padding:34px 16px 18px;background:var(--tray);box-shadow:inset 0 1px 0 var(--trayhi),inset 0 10px 16px -10px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.4)}
+#tut .ttray::before{content:"";position:absolute;inset:0;background:url(pedres/pedra-pissarra.webp) 0 0/220px;opacity:.35;mix-blend-mode:screen;pointer-events:none}
+#tut .thand{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#tut .ttray .lbl{position:absolute;left:16px;top:5px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#cfc8be;opacity:.75}
+#tut .ttray .pat{position:absolute;right:16px;top:5px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E8735A}
+/* dibuix 2: la línia de la jugada */
+#tut .teq{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#tut .teq .pat{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fx);margin-bottom:2px}
+#tut .teq .fml{font:800 48px/1.05 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+#tut .teq .fml .x{color:var(--mute);font-weight:600;margin:0 6px}#tut .teq .fml .r{color:var(--fx)}
+#tut .tgoal{display:flex;align-items:center;gap:10px;margin-top:12px}
+#tut .tgoal .tb{flex:1;position:relative;height:10px;border-radius:5px;background:var(--groove);box-shadow:inset 0 2px 3px var(--groove),0 1px 0 var(--glip);overflow:hidden}
+#tut .tgoal .tb i{position:absolute;left:0;top:0;bottom:0;width:26%;border-radius:5px;background:repeating-linear-gradient(-45deg,var(--fx) 0 5px,color-mix(in srgb,var(--fx) 70%,transparent) 5px 10px)}
+#tut .tgoal b{font:800 15px "Schibsted Grotesk",sans-serif}#tut .tgoal b em{font-style:normal;color:var(--mute);font-weight:600}
+#tut .tdots{display:flex;gap:4px}#tut .tdots i{width:9px;height:9px;border-radius:50%;background:var(--ink)}#tut .tdots i.o{background:none;box-shadow:inset 0 0 0 1.6px var(--line)}
+#tut .tleg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+#tut .tleg>div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--mute);text-align:center;line-height:1.25}
+#tut .mb{width:100%;height:40px;border-radius:12px;display:grid;place-items:center;font:700 14px Roboto,sans-serif;white-space:nowrap}
+#tut .mb.hot{display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#3d3b38 0%,#1f1e1c 52%,#121110 100%);color:#f4f0e9;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 #060505}
+#tut .mb.hot em{font-style:normal;color:#E8735A;margin-left:5px}
+#tut .mb.out{box-shadow:inset 0 0 0 1.5px var(--ink2);color:var(--ink)}
+#tut .mb.ib2{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2)}#tut .mb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* dibuix 3: el que fa créixer el número */
+#tut .tgrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#tut .gc{border-radius:14px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--groove);box-shadow:inset 0 2px 4px var(--groove),0 1px 0 var(--glip)}
+#tut .gc .ill{height:58px;display:flex;align-items:center;justify-content:center;gap:4px}
+#tut .gc .k{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+#tut .gc small{font-size:12px;color:var(--mute);line-height:1.25}
+#tut .gc .ct{width:26px;font-size:15px;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2.5px 0 #9c958a,0 5px 6px -2px rgba(0,0,0,.4)}
+#tut .gc .ct.big{font-size:12px}
+#tut .gc .ill{width:100%}#tut .gc .ct{flex:0 1 26px;width:auto;min-width:0}
+#tut .gc .ct.hot{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 2px #E8735A,0 2.5px 0 #b9805f,0 0 14px rgba(232,115,90,.55)}
+#tut .gc .op{font:800 13px "Schibsted Grotesk",sans-serif;color:var(--mute)}
+#tut .gc .mul{font:900 30px/1 "Schibsted Grotesk",sans-serif;color:var(--fx)}
+#tut .st2{display:flex;flex-direction:column;gap:3px;align-items:center}
+#tut .stp{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:4px;box-shadow:inset 0 0 0 1.3px var(--ink2);color:var(--ink)}
+#tut .stp.a{transform:rotate(-2deg)}#tut .stp.b{transform:rotate(1.5deg)}
+#tut .mw{position:relative;display:grid;place-items:center}#tut .mw .bd{position:absolute;right:-6px;bottom:-3px;min-width:24px;height:20px;border-radius:10px;background:var(--fx);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px var(--slab)}
+#tut .mw .bd{top:auto;left:auto;right:-6px;bottom:-3px;background:var(--fx);font:900 11px/1 Roboto,sans-serif;padding:0 4px}
+#tut #tutNext:focus:not(:focus-visible){outline:none}
+#tut .ttrams{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+#tut .ttrams .ticks{display:flex;gap:4px}#tut .ttrams .ticks i{width:22px;height:6px;border-radius:3px;background:var(--groove);box-shadow:0 1px 0 var(--glip)}
+#tut .ttrams .ticks i:first-child{background:var(--fx)}
+/* les accions: Salta, discret; Següent, l'única placa negra */
+#tut .trow{display:grid;grid-template-columns:96px 1fr;gap:8px;margin-top:22px}
+#tut .trow button{height:56px;border-radius:14px;border:0;font:700 16px Roboto,system-ui,sans-serif;cursor:pointer;width:auto;min-height:0}
+#tut #tutSkip{background:none;box-shadow:none;color:var(--mute);font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+#tut #tutNext{background:linear-gradient(180deg,#3d3b38 0%,#1f1e1c 52%,#121110 100%);color:#f4f0e9;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.6),0 3px 0 #060505,0 9px 14px -6px rgba(0,0,0,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tut .tbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -1px 0 #000,0 -18px 40px -10px rgba(0,0,0,.8)}}:root[data-theme=dark] #tut .tbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -1px 0 #000,0 -18px 40px -10px rgba(0,0,0,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tut .tbox::before{background-image:url(pedres/pedra-pissarra.webp);opacity:.08;mix-blend-mode:screen}}:root[data-theme=dark] #tut .tbox::before{background-image:url(pedres/pedra-pissarra.webp);opacity:.08;mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tut .gc{background:rgba(0,0,0,.28)}}:root[data-theme=dark] #tut .gc{background:rgba(0,0,0,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tut .mb.hot{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d}}:root[data-theme=dark] #tut .mb.hot{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tut .mb.hot em{color:#B2321B}}:root[data-theme=dark] #tut .mb.hot em{color:#B2321B}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tut #tutNext{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}}:root[data-theme=dark] #tut #tutNext{background:linear-gradient(180deg,#f2ede5,#d9d2c6);color:#141312;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8f887d,0 9px 14px -6px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
@@ -810,8 +894,11 @@ main:not(:has(#sHelp.on)) .note{display:none}
 <canvas class="fxg" id="fxg" aria-hidden="true"></canvas>
 <div class="spl" id="spl" aria-label="AnurSigma"><svg class="splsvg" viewBox="0 0 440 560" role="img" aria-label="AnurSigma"><rect width="440" height="560" fill="#000"/><defs><clipPath id="ps0"><rect x="-7" y="0" width="58" height="70"/></clipPath><clipPath id="ps1"><rect x="-7" y="0" width="14" height="70"/></clipPath><clipPath id="ps2"><rect x="-7" y="0" width="64" height="70"/></clipPath><clipPath id="ps3"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="ps4"><rect x="-7" y="0" width="74" height="70"/></clipPath><clipPath id="pa0"><rect x="-10" y="0" width="80" height="70"/></clipPath><clipPath id="pa1"><rect x="-10" y="0" width="70" height="70"/></clipPath><clipPath id="pa2"><rect x="-10" y="0" width="70" height="70"/></clipPath><clipPath id="pa3"><rect x="-10" y="0" width="75" height="70"/></clipPath></defs><polygon points="161.41,116.53 200.08,143.19 200.08,161.65" fill="#F7F7F7"/><polygon points="278.59,116.53 239.92,143.19 239.92,161.65" fill="#F7F7F7"/><polygon points="161.41,223.47 200.08,196.81 200.08,178.35" fill="#F7F7F7"/><polygon points="278.59,223.47 239.92,196.81 239.92,178.35" fill="#F7F7F7"/><polygon points="161.41,116.53 200.08,161.65 195.39,164.73 171.37,151.84" fill="#CFCFCF"/><polygon points="278.59,116.53 239.92,161.65 244.61,164.73 268.63,151.84" fill="#CFCFCF"/><polygon points="161.41,223.47 200.08,178.35 195.39,175.27 171.37,188.16" fill="#CFCFCF"/><polygon points="278.59,223.47 239.92,178.35 244.61,175.27 268.63,188.16" fill="#CFCFCF"/><g transform="translate(154.26 295.00) scale(0.37143)"><path d="M40.2 8.75 A21 17.5 0 1 0 22 35 A21 17.5 0 1 1 3.8 61.25" clip-path="url(#ps0)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(183.60 295.00) scale(0.37143)"><path d="M0 0 L0 70" clip-path="url(#ps1)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(196.60 295.00) scale(0.37143)"><path d="M44.2 12.5 A25 35 0 1 0 50 35 L28 35" clip-path="url(#ps2)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(228.17 295.00) scale(0.37143)"><path d="M0 70 L0 0 L30 50 L60 0 L60 70" clip-path="url(#ps3)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(263.46 295.00) scale(0.37143)"><path d="M0 70 L30 0 L60 70" clip-path="url(#ps4)" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(182.04 352.00) scale(0.18571)"><path d="M0 70 L30 0 L60 70" clip-path="url(#pa0)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(205.18 352.00) scale(0.18571)"><path d="M0 70 L0 0 L50 70 L50 0" clip-path="url(#pa1)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(226.46 352.00) scale(0.18571)"><path d="M0 0 L0 44 A25 25 0 0 0 50 44 L50 0" clip-path="url(#pa2)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><g transform="translate(247.75 352.00) scale(0.18571)"><path d="M0 70 L0 0 L30 0 A18 18 0 0 1 30 36 L0 36 M27 36 L55 70" clip-path="url(#pa3)" fill="none" stroke="#E8735A" stroke-width="10" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14" fill="none" stroke="#E8735A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutH"><div class="tbox">
-  <div class="n" id="tutN">1 de 3</div><h3 id="tutH"></h3><div id="tutBody"></div>
-  <div class="row"><button class="ghost" id="tutSkip">Salta</button><button class="main" id="tutNext">Següent</button></div>
+  <div class="grip" aria-hidden="true"></div>
+  <div class="ttop"><span class="cap">Com es juga</span><span><span class="tsteps" id="tutSteps" aria-hidden="true"><i></i><i></i><i></i></span><span id="tutN">1 de 3</span></span></div>
+  <h3 id="tutH"></h3>
+  <div id="tutBody"></div>
+  <div class="trow"><button id="tutSkip">Salta</button><button id="tutNext">Següent</button></div>
 </div></div>
 <div class="pop" id="pop" aria-live="polite"><canvas id="pcr" aria-hidden="true"></canvas><canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="stage">
   <div class="pills" id="popPills"></div>
@@ -1757,12 +1844,26 @@ $('hintBtn').addEventListener('click',()=>{
   const b=bestPlay(S.hand);
   if(b.p===null){S.sel=new Set();render();$('eHint').textContent=S.disc&&S.pile.length?'Ara no hi ha cap patró. Tria les fitxes que no t’ajudin i descarta-les.':'No hi ha cap patró: juga les fitxes més altes.';return}
   S.sel=new Set(b.c);render();$('eHint').textContent='Pista: aquesta és la jugada que puntua més.'});
+const tutTile=(v,c='',i=0)=>`<span class="ct${String(v).length>1?' big':''}${c?' '+c:''}" style="--sx:${(v*73+i*31)%160};--sy:${(v*151)%160}">${v}</span>`;
+const TUT_ICO='<span class="ico" aria-label="Patrons"><svg viewBox="0 0 24 24"><rect x="2.5" y="9.5" width="7" height="10" rx="1.8"/><rect x="11.5" y="9.5" width="7" height="10" rx="1.8"/><path d="M17.6 2.8l3.6 3.6M21.2 2.8l-3.6 3.6"/></svg></span>';
+const TUT_BULB='<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const TUT=[
- ['Tria fitxes que formin un patró','<div class="demo"><span class="t sel">2</span><span class="t sel">3</span><span class="t sel">5</span><span class="t sel">7</span></div><p>Toca de 3 a 5 fitxes. 2, 3, 5 i 7 són tots primers: això és un patró. Al botó «Patrons» els tens tots.</p>'],
- ['La suma per el multiplicador','<p class="formula" style="font-size:34px;margin:0 0 10px">17 <em>×</em> 4 <em>=</em> 68</p><p>Toca «Juga» i puntues. Arriba a l’objectiu del tram amb 4 jugades. Si la mà no t’agrada, descarta. Si t’encalles, toca «Pista».</p>'],
- ['Fes que el número exploti','<p>Si una jugada fa dos patrons alhora, és un <b>combo</b>: els multiplicadors es multipliquen. Entre trams tries teoremes que creixen cada cop que jugues el seu patró, i forges fitxes noves: 3 i 4 poden fer un 7 o un 12. Supera els 6 trams.</p>']];
+ ['Tria fitxes que formin un patró',()=>'<div class="ttray" aria-hidden="true"><span class="lbl">La teva mà</span><span class="pat">Primers</span><div class="thand">'+[[2,1],[9,0],[3,1],[5,1],[4,0],[7,1],[8,0]].map(([v,s],i)=>tutTile(v,s?'sel':'',i)).join('')+'</div></div>'+
+   `<p>Toca de 3 a 5 fitxes. El 2, el 3, el 5 i el 7 són <b>primers</b>: això és un patró. Els tens tots a dalt, a la icona ${TUT_ICO}.</p>`],
+ ['La suma, pel multiplicador',()=>'<div class="teq" aria-hidden="true"><span class="pat">Primers ×4</span><div class="fml">17<span class="x">×</span>4<span class="x">=</span><span class="r">68</span></div></div>'+
+   '<div class="tgoal" aria-hidden="true"><b>68 <em>/ 260</em></b><span class="tb"><i></i></span><span class="tdots"><i class="o"></i><i></i><i></i><i></i></span></div>'+
+   `<div class="tleg" aria-hidden="true"><div><span class="mb hot">Juga<em>68</em></span>puntua</div><div><span class="mb out">Descarta</span>canvia fitxes</div><div><span class="mb ib2">${TUT_BULB}</span>una pista</div></div>`+
+   '<p>Arriba a l’objectiu del tram amb <b>4 jugades</b>. Si la mà no t’agrada, descarta. Si t’encalles, demana una pista.</p>'],
+ ['Fes que el número exploti',()=>'<div class="tgrow" aria-hidden="true">'+
+   '<div class="gc"><div class="ill"><span class="st2"><span class="stp a">Senars ×2</span><span class="op">×</span><span class="stp b">Quadrats ×4</span></span></div><span class="mul">×8</span><span class="k">Combo</span><small>dos patrons alhora</small></div>'+
+   `<div class="gc"><div class="ill"><span class="mw">${medOr('Pitàgores',52)}<span class="bd">+2</span></span></div><span class="k">Teoremes</span><small>creixen cada cop que jugues el seu patró</small></div>`+
+   `<div class="gc"><div class="ill">${tutTile(3)}<span class="op">+</span>${tutTile(4)}<span class="op">=</span>${tutTile(7,'hot')}</div><span class="k">Forja</span><small>3 i 4 fan un 7, o un 12</small></div></div>`+
+   '<div class="ttrams" aria-hidden="true"><span class="cap">6 trams</span><span class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>'+
+   '<p>Entre tram i tram tries teoremes i forges fitxes noves. Supera els <b>6 trams</b>.</p>']];
 let tutI=0,tutAfter=null;
-function tutShow(){const [h,b]=TUT[tutI];$('tutN').textContent=`${tutI+1} de 3`;$('tutH').textContent=h;$('tutBody').innerHTML=b;$('tutNext').textContent=tutI===2?'Comença':'Següent';$('tut').classList.add('on');$('tutNext').focus()}
+function tutShow(){const [hh,b]=TUT[tutI];$('tutN').textContent=`${tutI+1} de 3`;$('tutH').textContent=hh;$('tutBody').innerHTML=b();
+  [...$('tutSteps').children].forEach((x,k)=>x.className=k===tutI?'now':k<tutI?'on':'');
+  $('tutNext').innerHTML=tutI===2?'Comença':'Següent';$('tut').classList.add('on');$('tutNext').focus({focusVisible:false})}
 function tutClose(){$('tut').classList.remove('on');try{localStorage.setItem('sigmaTut','1')}catch(e){}if(tutAfter){const f=tutAfter;tutAfter=null;f()}}
 $('tutNext').addEventListener('click',()=>{if(tutI<2){tutI++;tutShow()}else tutClose()});
 $('tutSkip').addEventListener('click',tutClose);
