@@ -937,6 +937,13 @@ body{background:var(--bg)}
 #clipBox .cbt button{min-height:46px;border-radius:12px}
 #clipBox .cbt button:not(.main){background:none;color:#ece7e0;box-shadow:inset 0 0 0 1.5px #6f6a63;padding:0 14px;font:700 14px Roboto,sans-serif}
 #clipBox .cbt button:disabled{opacity:.45}
+
+/* mode infinit: pla (Steve) */
+#sShop #shopTitle .fita{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;border-radius:7px;font:700 12px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fx);box-shadow:inset 0 0 0 1.5px var(--fx)}
+#sBook .hero .v.lg{font-size:52px}
+#sBook .lrec .segs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#sBook .lrec .segs span{padding:3px 9px;border-radius:8px;font:700 12px Roboto,sans-serif;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+#sBook .lrec .segs span.on{color:var(--fx);box-shadow:inset 0 0 0 1.5px var(--fx)}
 </style>
 </head>
 <body>
@@ -1327,7 +1334,10 @@ const hasE=e=>S.owned.some(k=>TH[k].e===e);
 const CUBES=new Set([1,8,27,64]);
 const minOf=p=>p==='progressio'&&hasE('short')?3:p==='primers'&&hasE('primes3')?3:PAT[p].min;
 const rule=(t=S.tram)=>S.para[t]||null;
-const target=t=>{const R=rule(t),b=Math.round((TARGETS[t]??Math.round(TARGETS[5]*1.5**(t-5)))*tmult(S.level||1)*(BG[S.bagKey]?.f||1)/10)*10;return R?Math.round(b*R.f/10)*10:b};
+/* mode infinit: pla (Steve) */
+const INF_TOP=29,FITES=[10,15,20,25];
+const infBase=t=>{let b=TARGETS[5];for(let i=6;i<=t;i++)b*=1.4+.02*(i-5)+(i>=24?.5*(i-23):0);return b};
+const target=t=>{const R=rule(t),b=Math.round((TARGETS[t]??infBase(t))*tmult(S.level||1)*(BG[S.bagKey]?.f||1)/10)*10;return R?Math.round(b*R.f/10)*10:b};
 const legCost=()=>S.level>=4?10:COST.leg;
 const maxSel=()=>rule()?.k==='max4'?4:5;
 
@@ -1428,7 +1438,10 @@ function evaluate(tiles){
   if(three){m*=2;extras.push('Tales ×2')}if(first){m*=2;extras.push('Noether ×2')}if(last){m*=2;extras.push('Descartes ×2')}
   return {p:parts.length?parts[0].p:null,ps:parts.map(x=>x.p),parts,m,s,v:Math.round(s*m),combo,extras,mono};
 }
-const fmt=n=>Math.round(n).toLocaleString('ca-ES');
+const SUP=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const fmt=n=>{n=Math.round(n);const a=Math.abs(n),d1=x=>x.toLocaleString('ca-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+  if(a<1e6)return n.toLocaleString('ca-ES');if(a<1e9)return d1(n/1e6)+' M';if(a<1e12)return d1(n/1e9)+' mil M';
+  let e=Math.floor(Math.log10(a)),m=n/10**e;if(Math.abs(m)>=9.95){m/=10;e++}return d1(m)+' · 10'+SUP(e)};
 const fm=m=>m>=100||Number.isInteger(m)?fmt(m):m.toFixed(1).replace('.',',');
 const label=e=>e.p?e.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(e.m):'Sense patró';
 
@@ -1517,7 +1530,7 @@ $('playBtn').addEventListener('click',()=>{
   if(e.v>bestEver){bestEver=e.v;P.bestPlay={t:sorted,v:e.v};saveP();try{localStorage.setItem('sigmaBest',String(e.v))}catch(x){}}
   S.disp=S.score-e.v;render();
   playAnim(e,sorted,extra,()=>{S.disp=null;
-    if(S.score>=target(S.tram)){S.tram===5&&!S.inf?end(true):shop()}
+    if(S.score>=target(S.tram)){(S.tram===5&&!S.inf)||(S.inf&&S.tram>=INF_TOP)?end(true):shop()}
     else if(!S.plays||!S.hand.length)end(false);
     else render()});
 });
@@ -1642,9 +1655,14 @@ function shop(){
   const interest=Math.min(hasE('interest6')?6:3,Math.floor(S.sigma/5)),left=S.plays;
   const inc=S.level>=7?2:3;S.sigma+=inc+left+interest;
   S.sigParts=[[inc,'tram']].concat(left>0?[[left,left===1?'jugada':'jugades']]:[],interest?[[interest,'interès']]:[]);
-  $('shopTitle').innerHTML=`Tram ${S.tram+1} superat<small>${fmt(S.score)} punts de ${fmt(target(S.tram))}</small>`;
+  $('shopTitle').innerHTML=`Tram ${S.tram+1} superat${S.inf&&FITES.includes(S.tram+1)?' <span class="fita">Fita</span>':''}<small>${fmt(S.score)} punts de ${fmt(target(S.tram))}</small>`;
   S.opts=drawOpts();
   const legs=THEOS.filter(t=>t.r==='llegendari'&&!has(t.k));S.leg=legs.length?legs[ri(0,legs.length-1)]:null;
+  S.fita=null;
+  if(S.inf){const nt=S.tram+1;
+    if(nt>=6&&!S.para[nt]){const R={...PARAS[Math.floor(rng()*PARAS.length)]};if(R.k==='ban'){const o=['escala','primers','progressio','paritat'];R.p=o[Math.floor(rng()*4)];R.d=`El patró ${PAT[R.p].n} no compta`}S.para[nt]=R}
+    if(FITES.includes(S.tram+1)){S.fita=S.tram+1;P.fites=P.fites||[];if(!P.fites.includes(S.fita)){P.fites.push(S.fita);saveP()}
+      const fl=legs.filter(t=>t!==S.leg);const L=fl.length?fl[Math.floor(rng()*fl.length)]:null;if(L&&S.opts.length)S.opts[0]=L}}
   shopPick=null;forgeSel=[];forgesLeft=1;forgesUsed=0;show('sShop');renderShop();
 }
 function tDesc(t){if(!t.p)return t.d;const P=PAT[t.p];return `Potencia el patró ${P.n} (${P.ex}…: ${P.d}). +2 al multiplicador, i cada cop que el jugues, +1 i ×1,25 de potència.`}
@@ -1690,7 +1708,7 @@ function end(won){
   const MES=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'],MC=['gen.','febr.','març','abr.','maig','juny','jul.','ag.','set.','oct.','nov.','des.'];
   const dd=S.daily?new Date(Math.floor(S.seed/1e4),Math.floor(S.seed/100)%100-1,S.seed%100):new Date();
   $('endCtx').textContent=S.daily?`Partida del dia · ${dd.getDate()} ${/^[aeiou]/.test(MES[dd.getMonth()])?"d'":'de '}${MES[dd.getMonth()]}`:`Partida lliure · ${BG[S.bagKey].n} Σ${S.level}`;
-  $('endTitle').textContent=S.inf?`Mode infinit: fins al tram ${S.tram+1}`:won?'Pujada completa':`Fi al tram ${S.tram+1}`;
+  $('endTitle').textContent=S.inf&&won?'Has arribat al cim':S.inf?`Mode infinit: fins al tram ${S.tram+1}`:won?'Pujada completa':`Fi al tram ${S.tram+1}`;
   $('endClimb').className='climb'+(won||S.inf?' won':'');$('endClimb').setAttribute('aria-label',`${passed} de 6 trams`);
   $('endClimb').innerHTML=[0,1,2,3,4,5].map(i=>i<passed?'<i class="on"></i>':i===passed&&!won?'<i class="fell"></i>':'<i></i>').join('');
   const tt=fmt(S.total);$('vTotal').textContent=tt;$('vTotal').className='v'+(tt.length>6?' s':tt.length>5?' m':'');
@@ -1698,10 +1716,11 @@ function end(won){
   $('endText').innerHTML=(B0?`<li><span class="cap">Millor jugada</span><div class="best"><span class="tl">${B0.t.join(' ')}</span><span class="p">${lbl(B0)}</span><span class="eqs">${B0.s} × ${fm(B0.m)} = <b>${fmt(B0.v)}</b></span></div></li>`:'')+
     (main?`<li><span class="cap">El teu patró</span><span class="nm">${PAT[main[0]].n}</span></li>`:'')+
     (S.owned.length?`<li><span class="cap">Teoremes</span><div class="meds">${S.owned.map(k=>`<span title="${k}">${medOr(k,34)}</span>`).join('')}</div></li>`:'');
-  $('clipBtn').hidden=!(S.best&&window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
+  $('clipBtn').hidden=!S.best;
   if(!S.inf){P.games++;if(won)P.wins++}
   for(const k of S.owned)P.th[k]=Math.max(P.th[k]||0,S.total);
   if(S.total>P.bestGame)P.bestGame=S.total;
+  if(S.inf){const up=S.tram+(won?1:0);P.infMax=Math.max(P.infMax||0,up);P.fites=P.fites||[];if(won&&!P.fites.includes(30)){P.fites.push(30);S.newFita=30}}
   const lines=[];
   if(won&&S.level>(P.lv[S.bagKey]||0)){P.lv[S.bagKey]=S.level;lines.push(S.level<8?{im:`<span class="sg">Σ${S.level+1}</span>`,k:'Nivell nou',n:`Σ${S.level+1} obert a la bossa ${BG[S.bagKey].n}`}:{im:'<span class="sg">Σ8</span>',k:'Bossa guanyada',n:`Has guanyat la bossa ${BG[S.bagKey].n} a Σ8`})}
   const unlock=k=>{if(!P.unl.includes(k)){P.unl.push(k);lines.push({im:`<img src="${bagImg(k,'sencera')}" alt="">`,k:'Bossa nova',n:BG[k].n})}};
@@ -1716,10 +1735,11 @@ function end(won){
   if((P.mono||0)>=10)unlock('desiguals');
   if(S.daily&&P.lastDay!==S.seed){P.streak=P.lastDay===prevDay(S.seed)?P.streak+1:1;P.lastDay=S.seed}
   saveP();
+  if(S.newFita===30)lines.push({im:'<span class="sg">Σ</span>',k:'Segell al Llibre',n:'El cim del mode infinit: tram 30'});
   for(const k of S.newTh)lines.push({im:medOr(k,46),k:'Teorema nou al Llibre',n:k});
   for(const k of S.newCombos)lines.push({im:'<span class="sg">×</span>',k:'Combo nou',n:comboName(k)});
   $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');
-  $('endRight').innerHTML=S.inf?`<span class="cap">trams superats</span><b>${S.tram}</b>`:won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
+  $('endRight').innerHTML=S.inf?`<span class="cap">trams superats</span><b>${S.tram+(won?1:0)}</b>`:won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
   if(!won&&S.daily&&P.streak>1)$('endRight').innerHTML+=`<span class="cap" style="display:block;margin-top:6px">ratxa ${P.streak} dies</span>`;
   const B=S.best;
   S.share=`AnurSigma ${S.daily?'· partida del dia '+String(S.seed).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):`· partida lliure · ${BG[S.bagKey].n} Σ${S.level}`}\n${fmt(S.total)} punts  ${'▰'.repeat(passed)}${'▱'.repeat(6-passed)} ${passed}/6\n`+
@@ -2012,8 +2032,10 @@ function renderBook(){
       `<div class="cbr off"><span class="n">???</span><div class="tiles">${'<span class="hole">?</span>'.repeat(ex.trim().split(/\s+/).length)}</div><span class="h"><b>Pista:</b> ${c.h}.</span></div>`}).join('')+'</div>'}
   else{
     const bp=P.bestPlay,nU=BAGS.filter(b=>P.unl.includes(b.k)).length;
-    h=`<div class="hero"><span class="cap">Millor partida</span><div class="v">${P.bestGame?fmt(P.bestGame):'–'}</div></div><div class="lrec">`+
+    h=`<div class="hero"><span class="cap">Millor partida</span><div class="v${P.bestGame>=1e9?' lg':''}">${P.bestGame?fmt(P.bestGame):'–'}</div></div><div class="lrec">`+
       `<div class="w"><span class="cap">Millor jugada</span>${bp?`<div class="tiles">${tiles(bp.t.join(' '))}<span class="fq">= <em>${fmt(bp.v)}</em></span></div>`:`<b>${bestEver?fmt(bestEver):'–'}</b>`}</div>`+
+      `<div class="w infr"><span class="cap">Mode infinit</span><b>${P.infMax?'Tram '+P.infMax:'–'}${(P.fites||[]).includes(30)?'<small>el cim</small>':''}</b>`+
+      `<div class="segs">${[...FITES,30].map(f=>`<span class="${(P.fites||[]).includes(f)?'on':''}">${f===30?'Cim':'Fita '+f}</span>`).join('')}</div></div>`+
       `<div><span class="cap">Ratxa del dia</span><b>${P.streak}<small>${P.streak===1?'dia':'dies'}</small></b></div>`+
       `<div><span class="cap">Fitxes forjades</span><b>${P.forged}</b></div>`+
       `<div class="w"><span class="cap">Partides guanyades</span><b>${P.wins}<small>de ${P.games}</small></b><div class="mini"><i style="width:${P.games?(100*P.wins/P.games).toFixed(1):0}%"></i></div></div></div>`+
@@ -2211,21 +2233,23 @@ const CLIP=(()=>{
   // ---- el vídeo ----
   function make(hh,onProg){return new Promise(async(res,rej)=>{
     const cv=$('clipCv'),x=cv.getContext('2d');
+    let a=null,dest=null,stream;try{a=new (window.AudioContext||window.webkitAudioContext)();dest=a.createMediaStreamDestination();a.resume()}catch(e){a=null;dest=null}
     try{await Promise.all([document.fonts.load('900 100px Fraunces'),document.fonts.load('700 40px Roboto'),document.fonts.load('800 30px "Schibsted Grotesk"')])}catch(e){}
     const n=hh.t.length,sz=Math.min(118,(W-120)/n-14),gap=14,row=n*sz+(n-1)*gap,x0=(W-row)/2;
     const T={drops:hh.t.map((_,i)=>.25+i*.24)};T.c0=T.drops[n-1]+1.15;T.inh=T.c0+2.4;T.imp=T.inh+.35;T.logo=T.imp+2.2;
     const g=cl(grauOf(hh,target(hh.tram)),0,4),pats=hh.ps.map(p=>PAT[p].n).join(' × ')||'Sense patró';
     const sp=[];const R=Math.random;
-    let a=null,dest=null,stream;try{a=new (window.AudioContext||window.webkitAudioContext)();dest=a.createMediaStreamDestination()}catch(e){}
+    if(!cv.captureStream||!window.MediaRecorder){try{a&&a.close()}catch(e){}rej(new Error('rec'));return}
     const vs=cv.captureStream(30);stream=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
     const types=['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
     const mt=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt){rej(new Error('rec'));return}
     const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:6e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
     rec.onstop=()=>{try{a&&a.close()}catch(e){}res(new Blob(ch,{type:mt.split(';')[0]}))};
     let t0;
-    if(a){if(a.state==='suspended')await a.resume();const out=a.createGain();out.gain.value=1;const cmp=a.createDynamicsCompressor();out.connect(cmp);cmp.connect(dest);if(snd)cmp.connect(a.destination);
+    if(a){if(a.state==='suspended')a.resume();const out=a.createGain();out.gain.value=1;const cmp=a.createDynamicsCompressor();out.connect(cmp);cmp.connect(dest);if(snd)cmp.connect(a.destination);
       t0=a.currentTime+.15;T.t0=t0;music(a,out,T,g)}
-    const now=()=>a?a.currentTime-t0:(performance.now()-tp)/1000,tp=performance.now()+150;
+    const tp=performance.now()+150;let useA=!!a;
+    const now=()=>{const w=(performance.now()-tp)/1000;if(useA&&w>.6&&a.currentTime-t0<w-.4)useA=false;return useA?a.currentTime-t0:w};
     rec.start(250);
     const frame=()=>{const t=now();onProg&&onProg(cl(t/D,0,1));
       x.setTransform(1,0,0,1,0,0);x.fillStyle='#121110';x.fillRect(0,0,W,H);
