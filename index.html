@@ -857,6 +857,13 @@ main{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box;
 /* Plus: el passi d'un dia, només des del full de les 3 lliures */
 #sPlus .price.two{grid-template-columns:1fr 1fr}
 #sPlus .pc[hidden]{display:none}
+
+/* que sobra (Steve), revisio 2 */
+#sPlay .score .left{display:none}
+#sStart #bagDesc:empty,#sStart #lvlDesc:empty{display:none}
+
+/* fons llis (Steve), revisio 2 punt 6: la pedra, només al que es toca */
+body{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -875,7 +882,7 @@ main{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box;
   </div>
   <p class="lead">Tria fins a 5 fitxes de la mà. Puntues la suma pel multiplicador del patró. Supera els 6 trams.</p>
   <button class="main" id="dailyBtn"><div><span class="k" id="dDate"></span><b>Partida del dia</b></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-  <div class="dhint"><span>Igual per a tothom: Clàssica Σ1</span><span id="dStreak"></span></div>
+  <div class="dhint"><span id="dStreak"></span></div>
   <div class="free">
     <h2>Partida lliure<em id="bagsOpen"></em><span class="plx" id="plTag" hidden>PLUS</span></h2>
     <div id="bags"></div>
@@ -999,7 +1006,7 @@ main{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box;
   <p class="lead"><b>Σ:</b> en superar un tram guanyes 3 Σ, 1 més per cada jugada que no has fet i 1 d'interès per cada 5 Σ que guardes (3 com a màxim). Amb Σ remenes teoremes, compres llegendaris o forges més.</p>
   <p class="lead"><b>Paradoxa:</b> el tram 3 i el tram 6 tenen una regla que et canvia el pla. La veus al taller abans d'entrar-hi.</p>
   <div class="row"><button class="main" id="helpBack">Tornar</button></div>
-  <p id="credits"><b>Crèdits.</b> Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p>
+  <p id="credits"><b>Crèdits.</b> Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Retrat de Gottfried Wilhelm Leibniz: a partir d'un gravat al burí de la Wellcome Collection (V0003477), CC BY 4.0. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p>
   <p class="ver">prototip v0.12</p>
 </section>
 
@@ -1675,10 +1682,10 @@ function renderPick(){
   {const d=new Date(),DS=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'],MS=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];$('dDate').textContent=`${DS[d.getDay()]} ${d.getDate()} ${/^[aeiou]/.test(MS[d.getMonth()])?"d'":'de '}${MS[d.getMonth()]}`;
    $('dStreak').innerHTML=P.streak>0?`Ratxa: <b>${P.streak} ${P.streak===1?'dia':'dies'}</b>`:''}
   const B=BG[selBag],u=P.unl.includes(selBag),mx=Math.min(8,(P.lv[selBag]||0)+1);
-  $('bagDesc').textContent=u?B.d+(B.col?' Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':'')+(B.f>1?` Objectius ×${String(B.f).replace('.',',')}.`:''):`Tancada. ${B.u}.`;
+  $('bagDesc').textContent=u?''+(B.col?'Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':'')+(B.f>1?`${B.col?' ':''}Objectius ×${String(B.f).replace('.',',')}.`:''):`Tancada. ${B.u}.`;
   selLvl=Math.max(1,Math.min(selLvl,mx));
   $('lvlV').textContent='Σ'+selLvl;$('lvlDn').disabled=selLvl<=1||!u;$('lvlUp').disabled=selLvl>=mx||!u;
-  $('lvlDesc').textContent=selLvl>1?'A més del joc normal: '+LVLS.slice(1,selLvl).join(', ')+'.':(mx>1?'El joc normal.':'El joc normal. Guanya amb aquesta bossa per obrir Σ2.');
+  $('lvlDesc').textContent=selLvl>1?'A més del joc normal: '+LVLS.slice(1,selLvl).join(', ')+'.':'';
   $('freeBtn').disabled=!u;$('freeBtn').textContent=u?`Juga: ${B.n} Σ${selLvl}`:'Bossa tancada';
 }
 $('bags').addEventListener('click',e=>{const b=e.target.closest('.bg');if(!b)return;selBag=b.dataset.k;selLvl=99;renderPick();if(P.unl.includes(selBag))emptyBag(selBag)});
