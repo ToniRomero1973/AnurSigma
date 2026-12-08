@@ -1867,7 +1867,97 @@ function chord(big){const r=big?523.25:392;[1,1.26,1.5,2].forEach((k,i)=>tone(r*
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 // Guió de so per graus (sfx() de l'Steve). Cada jugada té el seu bus: si es salta, es talla el que ja estava programat.
-function sfxKit(){const a=ac();if(!a)return null;const bus=a.createGain();bus.connect(a.M||a.destination);
+/* so v2 (Steve) */
+/* AnurSigma · so v2 (Steve, 8-12-2026): més impacte. Mateixa API que sfxKit() del joc:
+   tile(i,g) pat(g,hasP) stamp(g) th(i) count(g,CNT) pre() fin(g,A) kill()
+   A més: bagClack(at,vol,pitch) bagCloth(at,dur,vol) bagLand(at) fita()
+   `a` és l'AudioContext; `now` torna l'instant d'ara (al joc: ()=>a.currentTime+.01). */
+function sfxMasterV2(a) {              // cadena final: compressor que bomba + retall suau. Un sol cop per context.
+  if (a.M2) return a.M2;
+  const inp = a.createGain(), cmp = a.createDynamicsCompressor(), mk = a.createGain(), clip = a.createWaveShaper();
+  cmp.threshold.value = -16; cmp.knee.value = 6; cmp.ratio.value = 7; cmp.attack.value = 0.004; cmp.release.value = 0.16;
+  mk.gain.value = 0.78;
+  const n = 2048, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(1.5 * x) / Math.tanh(1.5); }
+  clip.curve = c; clip.oversample = '2x';
+  inp.connect(cmp).connect(mk).connect(clip).connect(a.destination);
+  // reverberació sintètica: una sala de pedra curta
+  const len = Math.floor(a.sampleRate * 1.4), ir = a.createBuffer(2, len, a.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let s = 1234 + ch * 77, lp = 0;
+    for (let i = 0; i < len; i++) { s = (s * 16807) % 2147483647; const w = s / 1073741823.5 - 1; lp += (w - lp) * 0.35; d[i] = lp * Math.pow(1 - i / len, 2.6); } }
+  const cv = a.createConvolver(); cv.buffer = ir; const wet = a.createGain(); wet.gain.value = 0.2; cv.connect(wet).connect(inp);
+  return (a.M2 = {inp, rev: cv});
+}
+function sfxKitV2(a, now) {
+  const M = sfxMasterV2(a), bus = a.createGain(), send = a.createGain(); bus.connect(M.inp); send.gain.value = 0.16; bus.connect(send).connect(M.rev);
+  if (!a.NB) { a.NB = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const nd = a.NB.getChannelData(0); let s = 777; for (let i = 0; i < nd.length; i++) { s = (s * 16807) % 2147483647; nd[i] = s / 1073741823.5 - 1; } }
+  const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25];
+  const osc = (f, at, dur, type = 'triangle', vol = .1, f2, atk = .006) => { const o = a.createOscillator(), gn = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + dur);
+    gn.gain.setValueAtTime(0, at); gn.gain.linearRampToValueAtTime(vol, at + atk); gn.gain.exponentialRampToValueAtTime(.0005, at + dur); o.connect(gn).connect(bus); o.start(at); o.stop(at + dur + .05); };
+  const noise = (at, dur, vol, type, f, f2, q = 1, rise) => { const sr = a.createBufferSource(); sr.buffer = a.NB; const fl = a.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, at); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, at + dur); fl.Q.value = q;
+    const gn = a.createGain(); if (rise) { gn.gain.setValueAtTime(.0005, at); gn.gain.exponentialRampToValueAtTime(vol, at + dur); gn.gain.linearRampToValueAtTime(0, at + dur + .008); }
+    else { gn.gain.setValueAtTime(0, at); gn.gain.linearRampToValueAtTime(vol, at + .003); gn.gain.exponentialRampToValueAtTime(.0005, at + dur); }
+    sr.connect(fl).connect(gn).connect(bus); sr.start(at, Math.random() * 1.2); sr.stop(at + dur + .05); };
+  // metall/llautó: serra filtrada amb l'envolupant del filtre
+  const brass = (f, at, dur, vol) => { const fl = a.createBiquadFilter(), gn = a.createGain(); fl.type = 'lowpass'; fl.Q.value = 1.2; fl.frequency.setValueAtTime(f * 1.5, at); fl.frequency.linearRampToValueAtTime(f * 6, at + .05); fl.frequency.exponentialRampToValueAtTime(f * 2, at + dur);
+    gn.gain.setValueAtTime(0, at); gn.gain.linearRampToValueAtTime(vol, at + .015); gn.gain.setValueAtTime(vol, at + dur * .45); gn.gain.exponentialRampToValueAtTime(.0005, at + dur);
+    [-6, 6].forEach(c => { const o = a.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = c; o.connect(fl); o.start(at); o.stop(at + dur + .05); }); fl.connect(gn).connect(bus); };
+  // el cop: clic + cos que cau + aire. size 0..1,5
+  const boom = (at, size) => { const d = .32 + .7 * size;
+    noise(at, .012, .5 + .2 * size, 'highpass', 3200);                            // el clic del transitori
+    osc(170 + 30 * size, at, d, 'sine', Math.min(.95, .45 + .4 * size), 36, .002);   // el cos
+    osc(86, at, d * .8, 'triangle', .14 + .1 * size, 30, .002);
+    noise(at, d * .9, .22 + .3 * size, 'lowpass', 2600 + 3600 * size, 180);       // l'aire
+    if (size >= .8) { osc(110, at + .09, .4, 'sine', .3 * size, 40, .002); noise(at + .09, .3, .16 * size, 'lowpass', 1800, 300); } };
+  const crack = (at, vol) => { noise(at, .05, vol, 'bandpass', 2600, 900, .7); osc(1900, at, .035, 'square', vol * .25, 220, .001); };
+  const debris = (at, n, span) => { for (let i = 0; i < n; i++) { const u = Math.pow(Math.random(), 1.6), t = at + .05 + u * span;
+    noise(t, .03 + Math.random() * .04, .16 * (1 - u * .8), 'bandpass', 1400 + Math.random() * 4200, 0, 5); if (i % 3 === 0) osc(500 + Math.random() * 600, t, .04, 'triangle', .05 * (1 - u * .7)); } };
+  const knock = (at, vol) => { noise(at, .008, vol * .9, 'highpass', 3000); noise(at, .07, vol, 'bandpass', 1100, 600, 2.5); osc(210, at, .11, 'sine', vol * .9, 95, .002); };
+  return {
+    tile(i, g) { const at = now(), f = SCALE[Math.min(i, 7)], v = [.13, .16, .19, .23, .27][g]; knock(at, v);
+      if (g > 0) { osc(f, at, .3, 'triangle', .11 + .012 * g); osc(f * 2, at, .12, 'sine', .035); if (g >= 3) osc(f / 2, at, .34, 'sine', .11); } },
+    pat(g, hasP) { const at = now(); if (g === 0 || !hasP) { osc(120, at, .28, 'sine', .22, 70); return; }
+      if (g === 1) { [1, 1.5].forEach((k, i) => osc(392 * k, at + i * .02, .5, 'triangle', .08)); osc(98, at, .3, 'sine', .14, 60); return; }
+      const r = g >= 3 ? 523.25 : 392; [1, 1.26, 1.5, 2].forEach((k, i) => brass(r * k / 2, at + i * .018, .6, .05)); [1, 1.5, 2].forEach(k => osc(r * k, at, .5, 'triangle', .05));
+      boom(at, g >= 3 ? .4 : .15); if (g === 4) osc(2093, at + .08, .5, 'sine', .03); },
+    stamp(g) { if (g < 1) return; const at = now(); osc(150, at, .2, 'sine', .34 + .05 * g, 48, .002); noise(at, .14, .2 + .03 * g, 'lowpass', 900, 200); if (g >= 2) crack(at, .12 + .03 * g); },
+    th(i) { const at = now(); osc(880 + i * 110, at, .22, 'triangle', .08); osc(1760 + i * 220, at, .3, 'sine', .035); noise(at, .03, .08, 'highpass', 5000); },
+    count(g, CNT) { const K = [0, 5, 9, 14, 24][g], t0 = now(); for (let k = 1; k <= K; k++) { const u = Math.sqrt(k / K), t = t0 + Math.max(0, CNT * u - 30) / 1000, w = k / K;
+        osc(520 * Math.pow(2, w * (g === 4 ? 1.6 : 1)), t, .06, 'triangle', .04 + .05 * w); noise(t, .02, .04 + .08 * w, 'highpass', 4000);
+        if (g >= 3 && k % 2 === 0) osc(120 + 60 * w, t, .09, 'sine', .1 + .16 * w, 60, .002); } },
+    pre() { const pre = now(), tc = pre + .42, cut = tc - .06;          // la pujada es talla 60 ms abans del cop: el silenci fa el cop més gran
+      noise(pre, cut - pre, .5, 'bandpass', 220, 5200, 1.1, 1);
+      const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), gn = a.createGain(); o.type = o2.type = 'sawtooth';
+      o.frequency.setValueAtTime(82, pre); o.frequency.exponentialRampToValueAtTime(1100, cut); o2.frequency.setValueAtTime(82.6, pre); o2.frequency.exponentialRampToValueAtTime(1660, cut);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(500, pre); f.frequency.exponentialRampToValueAtTime(5000, cut);
+      gn.gain.setValueAtTime(.0005, pre); gn.gain.exponentialRampToValueAtTime(.12, cut); gn.gain.linearRampToValueAtTime(0, cut + .008);
+      o.connect(f); o2.connect(f); f.connect(gn).connect(bus); o.start(pre); o2.start(pre); o.stop(cut + .05); o2.stop(cut + .05);
+      for (let k = 0; k < 7; k++) { const u = 1 - Math.pow(1 - k / 7, 2); osc(90, pre + u * (cut - pre) * .98, .06, 'sine', .12 + .03 * k, 55, .002); } },
+    fin(g, A = 0) { const tc = now(); if (A) try { bus.gain.setValueAtTime(bus.gain.value * (1 + .1 * A), tc); } catch (e) {}
+      if (g === 0) { osc(200, tc, .2, 'triangle', .07); osc(110, tc, .18, 'sine', .2, 60, .002); }
+      if (g === 1) { osc(784, tc, .5, 'triangle', .1); osc(1568, tc, .4, 'sine', .035); boom(tc, .05); }
+      if (g === 2) { boom(tc, .4); crack(tc, .16); [523.25, 784, 1046.5].forEach((f, i) => osc(f, tc + .012 * i, .55, 'triangle', .065)); }
+      if (g === 3) { boom(tc, .95); crack(tc, .3); debris(tc, 7, .6); [261.63, 392, 523.25].forEach(f => brass(f, tc + .02, .7, .055)); osc(1046.5, tc, .5, 'triangle', .07); osc(55, tc, .9, 'sine', .32, 38, .004); }
+      if (g === 4) { boom(tc, 1.5); crack(tc, .45); boom(tc + .16, .9); crack(tc + .16, .22);                 // doble detonació
+        osc(48, tc, 1.9, 'sine', .5, 30, .004); noise(tc, 2.0, .5, 'lowpass', 8000, 420); noise(tc, .35, .4, 'highpass', 2400);   // la cua
+        debris(tc, 22, 1.5);
+        [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => { osc(f, tc + .07 * i, .7, 'triangle', .07); osc(f * 2, tc + .07 * i, .4, 'sine', .02); });
+        [130.81, 196, 261.63, 329.63, 392, 523.25].forEach((f, i) => brass(f, tc + .36 + .008 * i, 2.0, .045));         // la fanfara
+        [523.25, 659.25, 784, 1046.5].forEach(f => osc(f, tc + .36, 1.9, 'triangle', .04)); osc(65.4, tc + .36, 2.0, 'sine', .22, 0, .01); boom(tc + .36, .5); } },
+    // ── la bossa ──
+    bagClack(at, vol, pitch) { const t = now() + at, p = pitch * (0.85 + Math.random() * .3);
+      noise(t, .006, vol * .5, 'highpass', 3500); noise(t, .06, vol * .75, 'bandpass', (1500 + Math.random() * 1500) * p, 0, 4);
+      osc((420 + Math.random() * 300) * p, t, .06, 'triangle', vol * .7, 0, .0015); if (pitch < 1) osc(150, t, .09, 'sine', vol * .8, 70, .002); },
+    bagCloth(at, dur, vol) { const t = now() + at; noise(t, dur, vol * 1.6, 'lowpass', 500, 1100, .7, 0); noise(t + dur * .2, dur * .5, vol * .5, 'bandpass', 2600, 1400, .8); },
+    bagLand(at) { const t = now() + at; boom(t, .15); },           // quan l'última pila queda feta
+    // ── el segell de fita ──
+    fita() { const t = now(); boom(t, 1.1); crack(t, .35); osc(45, t, 1.1, 'sine', .4, 32, .004); debris(t, 8, .5); [196, 293.66, 392].forEach(f => brass(f, t + .05, 1.0, .05)); },
+    kill() { try { bus.disconnect(); } catch (e) {} }
+  };
+}
+
+function sfxKit(){const a=ac();if(!a)return null;return sfxKitV2(a,()=>a.currentTime+.01)}
+function sfxBagKit(){const a=ac();if(!a)return null;return a.BK||(a.BK=sfxKitV2(a,()=>a.currentTime))}
+function sfxKitV1(){const a=ac();if(!a)return null;const bus=a.createGain();bus.connect(a.M||a.destination);
   if(!a.NB){a.NB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const nd=a.NB.getChannelData(0);let s=777;for(let i=0;i<nd.length;i++){s=(s*16807)%2147483647;nd[i]=s/1073741823.5-1}}
   const osc=(f,at,dur,type='triangle',vol=.1,f2)=>{const o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+dur);
     gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(vol,at+.008);gn.gain.exponentialRampToValueAtTime(.0005,at+dur);o.connect(gn).connect(bus);o.start(at);o.stop(at+dur+.05)};
@@ -2291,6 +2381,7 @@ function noise(a) {
   return (NOISE = b);
 }
 function clack(at, vol, pitch) {          // pitch 1: pedra contra pedra; <1: contra la taula
+  { const K = sfxBagKit(); if (K) return K.bagClack(at, vol, pitch); }
   const a = ac(); if (!a) return; const t = a.currentTime + at;
   const s = a.createBufferSource(); s.buffer = noise(a);
   const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = (1500 + Math.random() * 1500) * pitch; f.Q.value = 4;
@@ -2301,6 +2392,7 @@ function clack(at, vol, pitch) {          // pitch 1: pedra contra pedra; <1: co
   o.connect(og).connect(a.M||a.destination); o.start(t); o.stop(t + 0.06);
 }
 function cloth(at, dur, vol) {
+  { const K = sfxBagKit(); if (K) return K.bagCloth(at, dur, vol); }
   const a = ac(); if (!a) return; const t = a.currentTime + at;
   const s = a.createBufferSource(); s.buffer = noise(a);
   const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
@@ -2496,6 +2588,7 @@ function emptyBag(st, k, tiles, opt = {}) {
       for (const e of evs) { if (e.t - last < 6 && nn > 2) continue; nn = e.t - last < 6 ? nn + 1 : 0; last = e.t;
         clack(e.t / 1000 / rate, clamp(e.v * 0.9, 0.03, 0.32), e.on === 'taula' ? 0.75 : 1.15); }
       for (let i = 0; i < tiles.length; i++) clack((at0(i) + 320) / 1000 / rate, 0.06, 0.9);   // les deixa a la pila
+      if (opt.land) { const K = sfxBagKit(); K && K.bagLand(opt.land / 1000 / rate); }
     } catch (e) {}
   }
   const t0 = performance.now();
@@ -2558,7 +2651,7 @@ function emptyBag(k){
   const L=b6lay(k,tl),cap=L.html+`<div class="bcap">${B.col?'Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':k==='atzar'?'20 fitxes de l’1 al 20, diferents a cada partida.':B.d}<em>Toca per tornar</em></div>`;
   $('bfx').classList.add('on');
   const fit=()=>{const s=Math.min(1,(innerWidth-24)/330,(innerHeight-24)/556);st.style.transform=s<1?`scale(${s})`:''};fit();
-  return BagFX.emptyBag(st,k,tl.map((v,i)=>({v,p:cs[i]?STN[cs[i]].slice(2):''})),{base:'bosses/',q:'?v=b2',meta:{tira:TIRA[BAGIMG.has(k)?k:'classica']},cap,rm:RM(),sound:snd,rate:1,C:L.C,D:L.D,cell:L.cell,start:L.start,zEnd:L.zEnd,tick:L.tick(st)});
+  return BagFX.emptyBag(st,k,tl.map((v,i)=>({v,p:cs[i]?STN[cs[i]].slice(2):''})),{base:'bosses/',q:'?v=b2',meta:{tira:TIRA[BAGIMG.has(k)?k:'classica']},cap,rm:RM(),sound:snd,rate:1,C:L.C,D:L.D,land:L.D-40,cell:L.cell,start:L.start,zEnd:L.zEnd,tick:L.tick(st)});
 }
 $('bfx').addEventListener('click',()=>{BagFX.stop();$('bfx').classList.remove('on')});
 $('lvlDn').addEventListener('click',()=>{selLvl--;renderPick()});
@@ -2967,7 +3060,7 @@ function zLayers(g,A,x,y){if(!A)return;const W=innerWidth;
 // la fita: el segell cau sobre el Taller
 function zFitaDrop(n){const d=document.createElement('div');d.className='zseal';d.innerHTML=SEG(n,{size:150})+`<p>Fita ${n}</p>`;zov.appendChild(d);
   const r=d.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2-12;FXP.ring(x,y,40,360);FXP.burst(x,y,60,300,1.1);zFlash(200,.5,'rgb(255,246,228)');zWave(x,y);
-  try{if(ac()){tone(90,.5,'sine',.35,0);tone(45,.7,'sine',.25,.02)}}catch(e){}buzz([40,30,120]);
+  try{const K=sfxBagKit();if(K)K.fita()}catch(e){}buzz([40,30,120]);
   setTimeout(()=>d.animate([{opacity:1},{opacity:0}],{duration:400}).onfinish=()=>d.remove(),1700)}
 // el final del mode infinit: l'escalada de 30, el cim i el text per compartir
 function zClimb30(reached,fell){
