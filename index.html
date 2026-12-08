@@ -1352,6 +1352,35 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
 #sShop .card.est.est{container-type:normal;width:100%;min-width:0}
 #sShop #shopCards:has(.est){container-type:inline-size}
 #sShop .card.est .est-c{display:block;width:calc((100cqw - 18px)/3);margin:0 auto;container-type:inline-size}
+/* revisió 4 (Steve) */
+#sShop .top{flex-wrap:wrap}
+#sShop .top>div:first-child{flex:1 1 0;min-width:0}
+#sShop #shopTitle{white-space:nowrap}
+#sShop #shopTitle:has(.zfita){white-space:normal}
+#sShop #shopTitle small{white-space:normal}
+#sShop #sigLine{max-width:none}
+#sShop .r4how{flex:0 0 100%;margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);font:500 13px Roboto,sans-serif;color:var(--mute);display:flex;justify-content:flex-end;gap:8px}
+#sShop .r4how:empty{display:none}
+#sShop .r4how b{color:var(--fx);font-weight:700}
+#sShop #nextInfo[hidden]{display:none}
+#plCount .r4d{display:inline-flex;gap:5px;vertical-align:middle;margin-right:8px}
+#plCount .r4d i{width:9px;height:9px;border-radius:50%;background:currentColor}
+#plCount .r4d i.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
+#sEnd .r4th{padding:10px 12px 12px;margin-bottom:8px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+#sEnd .r4th .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+#sEnd .r4th .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#sEnd .r4th .it{text-align:center;min-width:0}
+#sEnd .r4th .it .im{width:56px;margin:0 auto;display:block}
+#sEnd .r4th .it .im>*{width:56px!important;height:auto}
+#sEnd .r4th .it b{display:block;margin-top:4px;font:800 14px/1.15 "Schibsted Grotesk",sans-serif;color:var(--cardink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sEnd .r4th .it small{display:block;margin-top:2px;font:500 11.5px/1.25 Roboto,sans-serif;color:var(--mute)}
+/* revisió 4b (Steve) */
+#sBook .r4bg{grid-template-columns:repeat(3,1fr);gap:16px 8px}
+#sBook .r4bg img{width:64px}
+#sBook .r4st{display:flex;align-items:center;justify-content:space-between;width:100%;margin:22px 0 0;padding:14px 2px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;font:600 15px Roboto,sans-serif;color:var(--ink);text-align:left}
+#sBook .r4st svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sBook .r4st small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:2px}
+#sLlig .ypr.r4w{grid-template-columns:auto 1fr auto;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1436,6 +1465,7 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
   <div class="top">
     <div><span class="cap">El taller</span><p id="shopTitle"></p></div>
     <div id="sigLine"></div>
+    <div class="r4how" id="r4how"></div>
   </div>
   <h2><span><i class="n">1</i>Tria un teorema</span><em>gratis · <span class="slots" id="shopSlots"></span></em></h2>
   <div id="shopCards"></div>
@@ -1490,7 +1520,7 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
   <button class="r3x" id="bookX" aria-label="Tanca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ttl"><h1>Llibre</h1><button id="bookBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Inici</button></div>
   <button class="zbk" id="meBook"></button>
-  <div class="tabs" role="tablist"><button data-t="th" role="tab" aria-selected="true">Teoremes<small id="bkTh"></small></button><button data-t="cb" role="tab" aria-selected="false">Combos<small id="bkCb"></small></button><button data-t="rc" role="tab" aria-selected="false">Rècords</button></div>
+  <div class="tabs" role="tablist"><button data-t="th" role="tab" aria-selected="true">Teoremes<small id="bkTh"></small></button><button data-t="cb" role="tab" aria-selected="false">Combos<small id="bkCb"></small></button><button data-t="rc" role="tab" aria-selected="false">Bosses<small id="bkBg"></small></button></div>
   <div id="bookBody"></div>
 </section>
 
@@ -1508,7 +1538,7 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
   <details class="ajd"><summary><div><b>Σ</b><small>La moneda del taller: la guanyes en superar cada tram.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>En superar un tram guanyes 3 Σ, 1 més per cada jugada que no has fet i 1 d'interès per cada 5 Σ que guardes (3 com a màxim). Amb Σ remenes teoremes, compres llegendaris o forges més.</p></details>
   <details class="ajd"><summary><div><b>Paradoxa</b><small>Als trams 3 i 6, una regla et canvia el pla.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>El tram 3 i el tram 6 tenen una regla que et canvia el pla. La veus al taller abans d'entrar-hi.</p></details>
   <details class="ajd"><summary><div><b>Mode infinit</b><small>Després del tram 6, continues fins al cim: el tram 30.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Amb Anur Plus, quan superes el tram 6 pots continuar. Cada tram demana més punts i porta una paradoxa. Als trams 10, 15, 20 i 25 hi ha una fita: guanyes un segell i un teorema llegendari de regal. El tram 30 és el cim.</p></details>
-  <details class="ajd"><summary><div><b>Crèdits</b><small>Retrats, tipografia i versió.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="sm" id="credits">Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Retrat de Gottfried Wilhelm Leibniz: a partir d'un gravat al burí de la Wellcome Collection (V0003477), CC BY 4.0. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p><p class="sm ver">prototip v0.19</p></details>
+  <details class="ajd"><summary><div><b>Crèdits</b><small>Retrats, tipografia i versió.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="sm" id="credits">Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Retrat de Gottfried Wilhelm Leibniz: a partir d'un gravat al burí de la Wellcome Collection (V0003477), CC BY 4.0. Retrat de Tales: a partir d'un gravat de Blanchard de la Wellcome Collection (V0005771), CC BY 4.0. Retrat de Jakob Bernoulli: a partir d'un gravat de 1784 de la Biblioteca de la Universitat de Basilea (UBH Portr BS Bernoulli J 1654, 2). Retrat de Srinivasa Ramanujan: a partir d'una fotografia de la Trinity College Library, Cambridge (Add.MS.a.94.7). Números: Fraunces, d'Undercase Type (SIL Open Font License).</p><p class="sm ver">prototip v0.19</p></details>
   <div class="row"><button class="main" id="helpBack">Tornar</button></div>
 </section>
 
@@ -1772,7 +1802,7 @@ const PLOAD={};
 function needSym(id,url){if(PLOAD[id]||document.getElementById(id))return;
   PLOAD[id]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml').documentElement,NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'symbol');
     s.id=id;s.setAttribute('viewBox',d.getAttribute('viewBox')||'0 0 600 600');for(const n of [...d.children])if(n.localName!=='title')s.appendChild(document.importNode(n,true));$('spr').appendChild(s)}).catch(()=>{delete PLOAD[id]})}
-function needPort(k){if(PORT.has(k))needSym('p-'+k,`retrats/${PORT.get(k)}.svg`)}
+function needPort(k){if(PORT.has(k))needSym('p-'+k,`retrats/${PORT.get(k)}.svg?v=20261208`)}
 const KEY=k=>k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 // Inscripcions de les cartes (de l'Steve: 04_Art_i_So/direccio-art/cartes/prod/inscripcions.json)
@@ -2099,7 +2129,8 @@ const cardDesc=t=>t.p?`Potencia ${PAT[t.p].n}: +2, i creix cada cop.`:t.d;
 const slotsUsed=()=>S.owned.length+(shopPick!==null&&shopPick>=0?1:0);
 function renderShop(){
   const full=S.owned.length>=SLOTS,price=c=>`<span class="price"><span class="coin sm">Σ</span>${c}</span>`;
-  $('sigLine').innerHTML=`<span class="cap">Tens</span><div class="bal"><span class="coin">Σ</span><span>${S.sigma}</span></div><div class="how">${S.sigParts.map(([n,t])=>`<span><b>+${n}</b> ${t}</span>`).join('')}</div>`;
+  $('sigLine').innerHTML=`<span class="cap">Tens</span><div class="bal"><span class="coin">Σ</span><span>${S.sigma}</span></div>`;
+  $('r4how').innerHTML=S.sigParts.length?`<span>${S.sigParts.map(([n,t])=>`<b>+${n}</b> ${t}`).join(' <span>·</span> ')}</span>`:'';
   $('shopSlots').innerHTML=Array.from({length:SLOTS},(_,i)=>`<i${i<slotsUsed()?'':' class="o"'}></i>`).join('');
   $('shopCards').innerHTML=full?'<div class="empty">Ja tens 5 teoremes, el màxim.</div>':
     S.opts.map((t,i)=>`<button class="card r-${RK(t.r)}${shopPick===i?' sel':shopPick!==null&&shopPick>=0?' dim':''}" data-i="${i}">${S.fita&&t.r==='llegendari'?'<span class="zgift">Regal de la fita</span>':''}${medOr(t.k,62)}<span class="rar">${t.r}</span><b>${t.k}</b><span class="d">${cardDesc(t)}</span></button>`).join('');
@@ -2110,7 +2141,7 @@ function renderShop(){
     (L?`<button class="leg" id="bLeg" ${S.sigma<lc||!room?'disabled':''}>${medOr(L.k,48)}<div><span class="rar">Llegendari</span><b>${L.k}</b><span class="s">${L.d}</span>${!room?'<span class="need">No et queda cap lloc lliure</span>':S.sigma<lc?`<span class="need">Et falten ${lc-S.sigma} Σ</span>`:''}</div>${price(lc)}</button>`:'');
   renderForge();EST.shop();
   const nt=S.tram+1,R=rule(nt);
-  $('nextInfo').innerHTML=`<span class="cap">Ara ve</span><span></span><div class="tg">Tram ${nt+1}<small>objectiu ${fmt(target(nt))}</small></div>`+(R?`<div class="para"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div></div>`:'');
+  $('nextInfo').hidden=!R;$('nextInfo').innerHTML=(R?`<div class="para"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div></div>`:'');
   $('r3Next').innerHTML=`<small${R?' class="px"':''}>Ara ve${R?' · paradoxa':''}</small><b>Tram ${nt+1}<em>objectiu ${fmt(target(nt))}</em></b>`;
   $('nextBtn').disabled=false;
   $('nextBtn').textContent='Següent tram';
@@ -2167,7 +2198,7 @@ function end(won){
   if(S.newFita===30)lines.push({im:SEG(30,{cim:true,size:44}),k:'Segell al Llibre',n:'El cim del mode infinit: tram 30'});
   for(const k of S.newTh)lines.push({im:medOr(k,46),k:'Teorema nou al Llibre',n:k});
   for(const k of S.newCombos)lines.push({im:'<span class="sg">×</span>',k:'Combo nou',n:comboName(k)});
-  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');EST.premis();
+  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');EST.premis();r4Ths();
   $('endRight').innerHTML=S.inf?`<span class="cap">trams superats</span><b>${S.tram+(won?1:0)}</b>`:won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
   if(!won&&S.daily&&P.streak>1)$('endRight').innerHTML+=`<span class="cap" style="display:block;margin-top:6px">ratxa ${P.streak} dies</span>`;
   const B=S.best;
@@ -2448,7 +2479,7 @@ let bookTab='th';
 function renderBook(){
   document.querySelectorAll('#sBook .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===bookTab));
   const nTh=THEOS.filter(t=>t.k in P.th).length,nCb=COMBOS.filter(c=>combosSeen.includes(c.k)).length;
-  $('bkTh').textContent=nTh+'/'+THEOS.length;$('bkCb').textContent=nCb+'/'+COMBOS.length;
+  $('bkTh').textContent=nTh+'/'+THEOS.length;$('bkCb').textContent=nCb+'/'+COMBOS.length;const nBg=BAGS.filter(b=>P.unl.includes(b.k)).length;$('bkBg').textContent=nBg+'/'+BAGS.length;
   const prog=(n,m)=>`<div class="prog"><div class="pb"><i style="width:${(100*n/m).toFixed(1)}%"></i></div><b>${n} de ${m}</b></div>`;
   const tiles=s=>s.split(/\s+/).filter(Boolean).map((v,i)=>`<span class="lt${v.length>1?' big':''}" style="--sx:${(+v*73+i*31)%160};--sy:${(+v*151)%160}">${v}</span>`).join('');
   const SG='<svg class="sg" viewBox="199 406 42 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M236.46 417.86 L236.46 411.00 L203.54 411.00 L222.74 435.00 L203.54 459.00 L236.46 459.00 L236.46 452.14"/></svg>';
@@ -2462,19 +2493,13 @@ function renderBook(){
       `<div class="cbr"><span class="n">${c.n.replace(/ × /g,'<i>×</i>')}</span><div class="tiles">${tiles(ex)}</div></div>`:
       `<div class="cbr off"><span class="n">???</span><div class="tiles">${'<span class="hole">?</span>'.repeat(ex.trim().split(/\s+/).length)}</div><span class="h"><b>Pista:</b> ${c.h}.</span></div>`}).join('')+'</div>'}
   else{
-    const bp=P.bestPlay,nU=BAGS.filter(b=>P.unl.includes(b.k)).length;
-    h=`<div class="hero"><span class="cap">Millor partida</span><div class="v${P.bestGame>=1e9?' lg':''}">${P.bestGame?fmt(P.bestGame):'–'}</div></div><div class="lrec">`+
-      `<div class="w"><span class="cap">Millor jugada</span>${bp?`<div class="tiles">${tiles(bp.t.join(' '))}<span class="fq">= <em>${fmt(bp.v)}</em></span></div>`:`<b>${bestEver?fmt(bestEver):'–'}</b>`}</div>`+
-      `<div class="w infr"><span class="cap">Mode infinit</span><b>${P.infMax?'Tram '+P.infMax:'–'}${(P.fites||[]).includes(30)?'<small>el cim</small>':''}</b>`+
-      `<div class="segs zsegs">${FITES.map(f=>SEG(f,{on:(P.fites||[]).includes(f),size:52})).join('')}${SEG(30,{cim:true,on:(P.fites||[]).includes(30),size:52})}</div></div>`+
-      `<div><span class="cap">Ratxa del dia</span><b>${RATXA()}<small>${RATXA()===1?'dia':'dies'}</small></b></div>`+
-      `<div><span class="cap">Fitxes forjades</span><b>${P.forged}</b></div>`+
-      `<div class="w"><span class="cap">Partides guanyades</span><b>${P.wins}<small>de ${P.games}</small></b><div class="mini"><i style="width:${P.games?(100*P.wins/P.games).toFixed(1):0}%"></i></div></div></div>`+
-      `<div class="shelf"><span class="cap">Bosses · ${nU} de ${BAGS.length} ${nU===1?'oberta':'obertes'}</span><div class="bgs">`+
-      BAGS.map(b=>{const u=P.unl.includes(b.k),lv=P.lv[b.k];return `<div class="${u?(lv?'':'open'):'lockd'}"><img src="${bagImg(b.k,'sencera')}" alt="">${b.n}<span>${u?(lv?'Σ'+lv+' guanyat':'oberta'):'tancada'}</span></div>`}).join('')+'</div></div>'}
+    const ob=BAGS.filter(b=>P.unl.includes(b.k));
+    h=prog(ob.length,BAGS.length)+'<p class="lhint">Cada bossa porta fitxes diferents. Les obres jugant.</p><div class="bgs r4bg">'+
+      ob.map(b=>{const lv=P.lv[b.k];return `<div class="${lv?'':'open'}"><img src="${bagImg(b.k,'sencera')}" alt="">${b.n}<span>${lv?'Σ'+lv+' guanyat':'oberta'}</span></div>`}).join('')+'</div>'+
+      `<button class="r4st" id="r4st"><span>Estadístiques<small>Millor partida, millor jugada, fites i ratxa</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`}
   $('bookBody').innerHTML=h;meBook();EST.album();
 }
-$('bookBody').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d)bigCard(d.dataset.k)});
+$('bookBody').addEventListener('click',e=>{if(e.target.closest('#r4st')){LL.open('st');return}const d=e.target.closest('[data-k]');if(d)bigCard(d.dataset.k)});
 document.querySelector('#sBook .tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bookTab=b.dataset.t;renderBook()});
 $('bookBtn').addEventListener('click',()=>{renderBook();show('sBook')});
 $('bookBack').addEventListener('click',()=>{renderPick();show('sStart')});
@@ -2531,7 +2556,7 @@ function renderPlus(){
   const pl=isPlus(),left=Math.max(0,FREE_DAY-freeUsed());
   $('plTag').hidden=!pl;
   $('plCount').innerHTML=pl?'<span>Partides lliures</span><span><b>Il·limitades</b><span class="plx">PLUS</span></span>'
-    :`<span>Partides lliures avui</span><span><b>${left} de ${FREE_DAY}</b></span>`;
+    :`<span>Partides lliures avui</span><span><b><span class="r4d">${Array.from({length:FREE_DAY},(_,i)=>`<i${i<left?'':' class="o"'}></i>`).join('')}</span>${left?`en ${left===1?'queda':'queden'} ${left}`:`demà, ${FREE_DAY} més`}</b></span>`;
   const d=new Date(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
   $('seasonBtn').innerHTML=`<span class="md">Σ</span><span><span class="cap">Temporada 1${pl?'':' <span class="plx">PLUS</span>'}</span><b>Grècia</b><small id="seasonS">10 teoremes nous · queden ${days} ${days===1?'dia':'dies'}</small></span>`+
     (pl?'<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
@@ -2672,7 +2697,7 @@ const CLIP=(()=>{
     let a=null,dest=null,stream;try{a=new (window.AudioContext||window.webkitAudioContext)();dest=a.createMediaStreamDestination();a.resume()}catch(e){a=null;dest=null}
     try{await Promise.all([document.fonts.load('900 100px Fraunces'),document.fonts.load('700 40px Roboto'),document.fonts.load('800 30px "Schibsted Grotesk"')])}catch(e){}
     const me=ME(),tot=S.total,inf=S.inf,dt=dstr(S.dd||new Date());let pimg=null;
-    if(me.a.k==='ret'&&PORT.has(me.a.r)){pimg=new Image();pimg.src=`retrats/${PORT.get(me.a.r)}.svg`;try{await pimg.decode()}catch(e){pimg=null}}
+    if(me.a.k==='ret'&&PORT.has(me.a.r)){pimg=new Image();pimg.src=`retrats/${PORT.get(me.a.r)}.svg?v=20261208`;try{await pimg.decode()}catch(e){pimg=null}}
     try{await document.fonts.load('800 44px "Schibsted Grotesk"')}catch(e){}
     const R=Math.random;
     const n=hh.t.length,sz=Math.min(118,(W-120)/n-14),gap=14,row=n*sz+(n-1)*gap,x0=(W-row)/2;
@@ -2771,7 +2796,7 @@ const ME=()=>P.me||{name:'Jugador',a:{k:'ini',st:2}};
 const meIni=m=>(m.name.trim()[0]||'J').toLocaleUpperCase('ca');
 const meRets=()=>[...PORT.keys()].filter(k=>k in P.th);
 function avHTML(m,s,a=m.a){
-  if(a.k==='ret'&&PORT.has(a.r))return `<u class="zav ret" style="--s:${s}px"><img src="retrats/${PORT.get(a.r)}.svg" alt=""></u>`;
+  if(a.k==='ret'&&PORT.has(a.r))return `<u class="zav ret" style="--s:${s}px"><img src="retrats/${PORT.get(a.r)}.svg?v=20261208" alt=""></u>`;
   return `<u class="zav p-${STK[a.st??2]}" style="--s:${s}px">${a.k==='num'?a.n:meIni(m)}</u>`}
 function meCard(){
   const m=ME(),d=S.dd||new Date(),ctx=S.daily?'Partida del dia':(S.inf?'Mode infinit · ':'')+`${BG[S.bagKey].n} Σ${S.level}`;
@@ -2970,7 +2995,7 @@ const LL=(()=>{
 <div class="zc"><div class="yres">
  <div><b>${P.games}</b><span>Partides jugades</span></div><div><b>${P.wins}</b><span>Pujades completes</span></div><div><b>${st}</b><span>${st===1?'Dia seguit':'Dies seguits'}</span></div>
  <div><b class="m">${P.bestGame?fmt(P.bestGame):'–'}</b><span>Millor partida</span></div><div><b>${P.infMax?'▲'+P.infMax:'–'}</b><span>Tram més alt</span></div><div><b>${P.forged}</b><span>Fitxes forjades</span></div>
-</div></div>
+</div><div class="ypr r4w">Partides guanyades<i><u style="width:${P.games?(100*P.wins/P.games).toFixed(1):0}%"></u></i><span>${P.wins} de ${P.games}</span></div></div>
 <div class="ysec">La millor jugada</div><div class="zc">${jug}</div>
 <div class="ysec">Fites del mode infinit <small>${fites.length} de 5</small></div>
 <div class="zc"><div class="ysg">${[10,15,20,25].map(f=>SEG(f,{on:fites.includes(f),size:56})).join('')}${SEG(30,{cim:true,on:fites.includes(30),size:56})}</div></div>
@@ -2978,6 +3003,7 @@ const LL=(()=>{
 <div class="zc">
  <div class="ypr">Teoremes<i><u style="width:${(100*nTh/THEOS.length).toFixed(1)}%"></u></i><span>${nTh} de ${THEOS.length}</span></div>
  <div class="ypr">Combos<i><u style="width:${(100*nCb/COMBOS.length).toFixed(1)}%"></u></i><span>${nCb} de ${COMBOS.length}</span></div>
+ <div class="ypr">Bosses<i><u style="width:${(100*BAGS.filter(b=>P.unl.includes(b.k)).length/BAGS.length).toFixed(1)}%"></u></i><span>${BAGS.filter(b=>P.unl.includes(b.k)).length} de ${BAGS.length}</span></div>
  <button class="ylk" style="margin-top:6px" data-a="book">Obre el Llibre${IC.ch}</button>
 </div>
 <div class="ysec"><span>Estadístiques completes<span class="ypl">PLUS</span></span></div>
@@ -3107,6 +3133,21 @@ const EST=(()=>{
       const k=T(p,'.n'),im=p.querySelector('.im'),c=CURT[k];im.innerHTML=mini(k,50,im.innerHTML);p.classList.add('estm');
       if(c)p.querySelector('.n').insertAdjacentHTML('afterend',`<span class="ef">${esc(c[1])}${c[2]?' · '+esc(c[2]):''}</span>`)}))};
 })();
+
+/* revisió 4: 2 o 3 teoremes nous, una sola targeta */
+function r4Ths(){
+  const un=$('endUnl'),ths=[...un.querySelectorAll('.prize')].filter(p=>/Teorema nou/i.test(p.querySelector('.k')?.textContent||''));
+  if(ths.length<2||ths.length>3)return;
+  const box=document.createElement('div');box.className='r4th';
+  box.innerHTML=`<div class="k">${ths.length} teoremes nous al Llibre</div><div class="row"></div>`;
+  const row=box.querySelector('.row');
+  ths.forEach(p=>{const it=document.createElement('div');it.className='it';
+    const im=p.querySelector('.im');im.style.cssText='';it.appendChild(im);
+    const n=p.querySelector('.n'),b=document.createElement('b');b.textContent=n.textContent;it.appendChild(b);
+    const ex=[...n.parentElement.children].filter(e=>!e.matches('.k,.n')).map(e=>e.textContent.trim()).filter(Boolean).join(' ');
+    if(ex){const sm=document.createElement('small');sm.textContent=ex;it.appendChild(sm)}row.appendChild(it)});
+  ths[0].before(box);ths.forEach(p=>p.remove());
+}
 }
 </script>
 </body>
