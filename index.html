@@ -1226,9 +1226,131 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
 #sHelp .row{margin-top:24px}
 #sHelp #credits,#sHelp .ver{text-align:left}
 #sHelp details.ajd p.sm b{font-weight:700}
+
+/* cartes Estela (Steve) */
+/* --- amfitrions: es buida l'estil vell --- */
+#sShop .card.est.est,#sBook .alb div.lcd.est.est,#sBook .alb div.lcd.est.est.back.back{display:block;padding:0;min-height:0;border-radius:0;background:none!important;box-shadow:none!important;color:#171615!important;container-type:inline-size;text-align:center;overflow:visible}
+#sShop .card.est::before,#sBook .alb div.lcd.est.est::before{content:none!important}
+#tcw .est{width:min(320px,86vw);container-type:inline-size;text-align:center;flex:none;background:none!important;box-shadow:none!important;border-radius:0}
+#tcw .est::before,#tcw .est::after{content:none!important}
+/* --- l'estela --- */
+.est{--face:#ece8e1;--edge:#a9a194;--ei:#171615;--ei2:#4a453f;--R:7cqw;--Ri:4.4cqw;font-family:Roboto,sans-serif}
+.est.r-rar,.est.r-leg{--R:50cqw 50cqw 7cqw 7cqw/50cqw 50cqw 7cqw 7cqw;--Ri:46.6cqw 46.6cqw 4.4cqw 4.4cqw/46.6cqw 46.6cqw 4.4cqw 4.4cqw}
+.est.r-leg{--face:#1b1a19;--edge:#050505;--ei:#ece7e0;--ei2:#bdb6ad}
+.est .est-sh{display:block;filter:drop-shadow(0 1cqw .8cqw rgba(30,20,10,.3)) drop-shadow(0 4.5cqw 3.5cqw rgba(30,20,10,.25))}
+.est .est-b{display:block;position:relative;aspect-ratio:25/42;color:var(--ei)}
+.est .est-b>*{position:absolute}
+.est .est-ed{inset:3cqw 0 0 0;border-radius:var(--R);background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(0,0,0,0) 30%,rgba(0,0,0,.12)),var(--edge)}
+.est .est-st{inset:0 0 3cqw 0;border-radius:var(--R);background:radial-gradient(120% 60% at 28% 4%,rgba(255,255,255,.62),rgba(255,255,255,0) 62%),linear-gradient(rgba(244,240,232,.5),rgba(236,230,220,.4)),var(--stoneT,none) 0 0/60cqw,url(pedres/pedra-calcaria.webp) var(--bx,0) var(--by,0)/280cqw var(--face);background-blend-mode:normal,normal,multiply,normal;box-shadow:inset 0 .8cqw 0 rgba(255,255,255,.92),inset .5cqw 0 0 rgba(255,255,255,.4),inset -.5cqw 0 0 rgba(70,52,34,.1),inset 0 -1.1cqw 0 rgba(70,52,34,.14),inset 0 0 8cqw rgba(120,92,60,.16)}
+.est.r-leg .est-st{background:radial-gradient(120% 60% at 28% 4%,rgba(255,255,255,.13),rgba(255,255,255,0) 62%),linear-gradient(rgba(16,16,18,.1),rgba(10,10,12,.28)),url(pedres/pedra-pissarra.webp) var(--bx,0) var(--by,0)/280cqw #1b1a19;background-blend-mode:normal;box-shadow:inset 0 .8cqw 0 rgba(255,255,255,.2),inset .5cqw 0 0 rgba(255,255,255,.07),inset 0 -1.1cqw 0 rgba(0,0,0,.4),inset 0 0 8cqw rgba(0,0,0,.35)}
+.est .est-fl{inset:3.4cqw 3.4cqw 6.4cqw 3.4cqw;border-radius:var(--Ri);border:.55cqw solid rgba(52,40,28,.42);box-shadow:0 .35cqw 0 rgba(255,255,255,.75),inset 0 .35cqw 0 rgba(255,255,255,.55)}
+.est.r-rar .est-fl{border:1.8cqw double rgba(52,40,28,.6)}
+.est.r-risc .est-fl{border-color:rgba(178,50,27,.8)}
+.est.r-leg .est-fl{border:.8cqw solid #E8735A;box-shadow:0 .3cqw 0 rgba(0,0,0,.45),inset 0 .3cqw 0 rgba(0,0,0,.45),0 0 2.4cqw rgba(232,115,90,.22)}
+.est.r-risc .est-st{clip-path:polygon(0 0,64% 0,69% 3.64%,76% 4.24%,81% 9.09%,89% 10.3%,93% 15.76%,100% 17.58%,100% 100%,0 100%)}
+.est.r-risc .est-ed{clip-path:polygon(0 0,64% 0,69% 1.82%,76% 2.42%,81% 7.27%,89% 8.48%,93% 13.94%,100% 15.76%,100% 100%,0 100%)}
+.est.r-risc .est-fl{clip-path:polygon(0 0,61% 0,66% 1.90%,74% 2.86%,79% 7.62%,88% 8.57%,92% 15.24%,100% 16.67%,100% 100%,0 100%)}
+.est .est-crem{left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.est .est-crem .tall{fill:url(#est-tall)}
+.est .est-crem .glow{fill:none;stroke:#ff7a35;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;filter:url(#est-blur);opacity:.8}
+.est .est-crem .viu{fill:none;stroke:url(#est-viu);stroke-width:.6;stroke-linejoin:round;stroke-linecap:round}
+.est .est-crem .esq{fill:none;stroke:#3a2318;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.est .est-crem .esqf{fill:none;stroke:#E8735A;stroke-width:.5;stroke-linecap:round;opacity:.9}
+.est .est-crem .pt{fill:#ffd9a8}
+@keyframes estbrasa{from{opacity:.6}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.est .est-crem .glow,.est .est-crem .pt{animation:estbrasa 2.4s ease-in-out infinite alternate}}
+.est .est-b .med,.est .est-b .tme,.est .est-b .bige{position:absolute!important;left:11cqw;top:11cqw;width:78cqw!important;height:78cqw!important;margin:0!important;border-radius:50%;color:#121110;display:block;
+ background:radial-gradient(circle at 50% 110%,rgba(255,255,255,.7),transparent 55%),#f4f1eb;box-shadow:inset 0 .9cqw 1.4cqw rgba(50,35,20,.38),inset 0 0 0 .4cqw rgba(50,35,20,.25),0 .5cqw 0 rgba(255,255,255,.85)}
+.est.r-leg .est-b .med,.est.r-leg .est-b .tme,.est.r-leg .est-b .bige{box-shadow:inset 0 .9cqw 1.4cqw rgba(50,35,20,.38),0 0 0 .8cqw #E8735A}
+.est .est-b .tme svg,.est .est-b .bige svg{position:absolute;inset:26%;width:48%;height:48%}
+.est .est-xf{left:50%;top:89cqw;transform:translate(-50%,-50%);height:17cqw;min-width:17cqw;box-sizing:border-box;padding:0 4.6cqw;border-radius:9cqw;display:flex;align-items:center;justify-content:center;background:var(--ei);color:#f4f1eb;
+ font:900 12.6cqw/1 Fraunces,serif;font-variation-settings:"opsz" 144;white-space:nowrap;box-shadow:0 0 0 1cqw var(--face);z-index:2}
+.est .est-xf.lg{font-size:10cqw;padding:0 3.6cqw}
+.est .est-xf s{text-decoration:none;font:800 .72em/1 "Schibsted Grotesk",sans-serif;margin-right:.06em;position:relative;top:-.08em}
+.est.r-risc .est-xf{background:#B2321B}
+.est.r-leg .est-xf{background:#E8735A;color:#171615}
+.est .est-txt{left:6cqw;right:6cqw;top:100cqw;bottom:16cqw;display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
+.est .est-nm{display:block;font:800 14.6cqw/1.05 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;white-space:nowrap;color:var(--ei)}
+.est .est-nm.l1{font-size:13.4cqw}.est .est-nm.l2{font-size:12cqw}
+.est .est-d{display:block;flex:none;margin:0;font:500 9.6cqw/1.18 Roboto,sans-serif;color:var(--ei2)}
+.est .est-d u{text-decoration:none;display:block;color:#B2321B;font-weight:700}
+.est .est-best{display:block;margin-top:auto;font:800 9.4cqw/1 "Schibsted Grotesk",sans-serif;font-style:normal;color:#c2401f}
+.est .est-ft{left:0;right:0;bottom:8.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw}
+.est .est-rar{font:800 6.2cqw/1 Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:#6b655d}
+.est.r-risc .est-rar{color:#B2321B}.est.r-leg .est-rar,.est.r-leg .est-best{color:#E8735A}
+/* retrats: a les mides petites, més pes al gravat i les ratlles del fons més fluixes */
+#spr symbol[id^="p-"]>path:first-of-type{opacity:var(--est-hatch,1)}
+#spr symbol[id^="p-"]>path:nth-of-type(2){stroke:currentColor;stroke-width:var(--est-rw,0);stroke-linejoin:round}
+.est.est-t .med,.est.est-a .med{--est-hatch:.5;--est-rw:1.5}
+/* --- àlbum --- */
+.est.est-a .est-nm{font-size:13.6cqw}.est.est-a .est-nm.l1{font-size:12.6cqw}.est.est-a .est-nm.l2{font-size:11.6cqw}
+.est.est-a .est-d{font-size:8.8cqw;line-height:1.14;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.est.est-a .est-d u{display:inline}
+.est.est-a .est-txt{top:98.6cqw;bottom:15.5cqw;gap:.6cqw}.est.est-a .est-ft{bottom:6.6cqw}
+/* revers buit: només la silueta de la raresa */
+.est.back .est-sh{filter:none}.est.back .est-b{color:var(--mute)}
+.est.back .est-st{inset:0;background:none!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 18%,transparent)!important}
+.est.back .sg{left:50%;top:34%;transform:translateX(-50%);width:25cqw!important;height:35cqw!important;margin:0!important;opacity:.55!important;color:var(--mute)!important}
+.est.back .est-rar{left:0;right:0;top:66%;color:var(--mute)!important;opacity:.6}
+/* --- carta oberta --- */
+.est.est-g .est-fw{inset:0 0 3cqw 0;border-radius:var(--R);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 50%,transparent 63%);mask-image:linear-gradient(to bottom,#000 0,#000 50%,transparent 63%)}
+.est.est-g.r-risc .est-fw{clip-path:polygon(0 0,61% 0,66% 4.6%,74% 5.4%,79% 10.2%,87% 11.4%,91% 16.9%,100% 19%,100% 100%,0 100%)}
+.est.est-g .est-fons{position:absolute;left:-7.5cqw;top:-2cqw;width:115cqw;height:172.5cqw;color:rgba(46,34,22,.42);filter:drop-shadow(0 .28cqw 0 rgba(255,255,255,.9))}
+.est.est-g.r-leg .est-fons{color:rgba(236,231,224,.3);filter:drop-shadow(0 -.25cqw 0 rgba(0,0,0,.7))}
+.est.est-g .est-b .med,.est.est-g .est-b .bige{left:14cqw;top:14cqw;width:72cqw!important;height:72cqw!important}
+.est.est-g .est-xf{top:86cqw;height:12cqw;font-size:8.6cqw;padding:0 4cqw;box-shadow:0 0 0 .8cqw var(--face)}.est.est-g .est-xf.lg{font-size:7cqw}
+.est.est-g .est-txt{top:94cqw;bottom:14.5cqw;gap:.8cqw}
+.est.est-g .est-nm{font:900 9.6cqw/1.05 "Schibsted Grotesk",sans-serif}
+.est.est-g .est-dt{font-size:5cqw;color:var(--ei2)}
+.est.est-g .est-rule{flex:none;width:13cqw;height:1cqw;border-radius:1cqw;background:#B2321B;margin:1.4cqw 0 0}.est.est-g.r-leg .est-rule{background:#E8735A}
+.est.est-g .est-d{font:400 5.5cqw/1.28 Roboto,sans-serif;color:var(--ei);max-width:76cqw;margin-top:1.2cqw}.est.est-g .est-d.lng{font-size:5cqw;line-height:1.24}
+.est.est-g .est-ins{margin-top:auto;font:400 4.6cqw/1.25 Cambria,Georgia,serif;color:var(--ei2)}.est.est-g .est-ins i{display:block;font-size:4cqw;opacity:.8}
+.est.est-g .est-ins [dir=rtl]{font-family:'Times New Roman','Segoe UI',serif;font-size:5.4cqw}
+.est.est-g .est-ft{bottom:6.6cqw}.est.est-g .est-rar{font-size:3.9cqw;letter-spacing:.2em}
+.est.est-g .est-em{width:5cqw;height:5cqw;opacity:.7;color:var(--ei)}.est.est-g .est-em svg{width:100%;height:100%;display:block}
+.est.est-g .est-st{filter:var(--pat,none)}
+.est.est-g .shn{inset:0 0 3cqw 0!important;border-radius:var(--R)!important}
+/* --- triada al Taller: el contorn segueix la silueta --- */
+#sShop .card.est.sel .est-sh{filter:drop-shadow(2px 0 0 var(--fx)) drop-shadow(-2px 0 0 var(--fx)) drop-shadow(0 2px 0 var(--fx)) drop-shadow(0 -2px 0 var(--fx)) drop-shadow(0 5.5cqw 4cqw rgba(30,20,10,.4))}
+#sShop .card.est .zgift{z-index:4}
+/* cap d'estela */
+/* --- el cap d'estela --- */
+.est.est-m{display:block;flex:none;width:var(--w,56px);container-type:inline-size;font-family:Roboto,sans-serif;text-align:center;position:relative;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+.est.est-m::before,.est.est-m::after{content:none!important}
+.est.est-m .est-b{aspect-ratio:25/31}
+.est.est-m .est-sh{filter:drop-shadow(0 1.5cqw 1cqw rgba(30,20,10,.3)) drop-shadow(0 5cqw 4cqw rgba(30,20,10,.22))}
+.est.est-m .est-fl{border-width:.9cqw}.est.est-m.r-rar .est-fl{border-width:2.4cqw}.est.est-m.r-leg .est-fl{border-width:1.2cqw}
+.est.est-m .med{--est-hatch:.45;--est-rw:2}
+.est.est-m .est-xf{top:103cqw;height:22cqw;min-width:22cqw;padding:0 5cqw;font-size:15.5cqw;box-shadow:0 0 0 1.4cqw var(--face)}
+.est.est-m .est-xf.lg{font-size:11.5cqw;padding:0 4cqw}
+.est.est-m .est-crem{height:168cqw}
+.est.est-m.r-risc .est-st{clip-path:polygon(0 0,64% 0,69% 4.93%,76% 5.74%,81% 12.31%,89% 13.95%,93% 21.35%,100% 23.82%,100% 100%,0 100%)}
+.est.est-m.r-risc .est-ed{clip-path:polygon(0 0,64% 0,69% 2.47%,76% 3.28%,81% 9.85%,89% 11.49%,93% 18.89%,100% 21.35%,100% 100%,0 100%)}
+.est.est-m.r-risc .est-fl{clip-path:polygon(0 0,61% 0,66% 2.63%,74% 3.96%,79% 10.55%,88% 11.87%,92% 21.11%,100% 23.09%,100% 100%,0 100%)}
+/* --- 1. Botiga: la fila del llegendari --- */
+#sShop #buy .leg.estm{grid-template-columns:62px minmax(0,1fr) auto!important;gap:14px;align-items:center;padding:12px 14px 14px 12px;color:var(--ink)!important;background:var(--card)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
+#sShop #buy .leg.estm .rar{color:#B2321B}
+#sShop #buy .leg.estm b{color:var(--ink)}
+#sShop #buy .leg.estm .s{color:var(--ink2)}
+#sShop #buy .leg.estm .price{color:var(--ink)}#sShop #buy .leg.estm .price .coin{background:var(--ink);color:var(--bg)}
+#sShop #buy .leg.estm:disabled{opacity:1}#sShop #buy .leg.estm:disabled .est-m{opacity:.6}#sShop #buy .leg.estm:disabled .price{color:var(--mute)}#sShop #buy .leg.estm:disabled .coin{background:var(--mute)}
+#sShop #buy .leg.estm .need{color:#B2321B}
+/* --- 2. Partida: la tira de teoremes --- */
+#sPlay .theos.estm{gap:7px;align-items:flex-end;margin:10px 0 14px}
+#sPlay .tm.estm{width:46px;height:auto;border-radius:0;display:block}
+#sPlay .tm.estm>.k{display:none}
+#sPlay .tm.estm .est-xf{top:100cqw;height:31cqw;min-width:31cqw;padding:0 6cqw;font-size:23cqw;box-shadow:0 0 0 2cqw var(--face)}
+#sPlay .tm.estm .est-xf.lg{font-size:17cqw;padding:0 4cqw}
+#sPlay .tm.estm .est-b{aspect-ratio:25/33}
+#sPlay .theos.estm .sock{width:46px;height:59px;border-radius:5px;flex:none;background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+#sPlay .tm.estm.fire .est-sh{filter:drop-shadow(0 0 5px #E8735A) drop-shadow(0 0 10px rgba(232,115,90,.6))}
+/* --- 3. Resultat: teorema nou al Llibre --- */
+#sEnd .prize.estm{grid-template-columns:50px minmax(0,1fr);padding:10px 12px 12px 12px}
+#sEnd .prize.estm .im{width:50px;height:auto;display:block}
+#sEnd .prize.estm .ef{display:block;margin-top:3px;font:500 13px/1.3 Roboto,sans-serif;color:var(--mute)}
 </style>
 </head>
 <body>
+<svg id="est-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="est-tall" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a160e"/><stop offset=".45" stop-color="#6a4a36"/><stop offset="1" stop-color="#b7a48e"/></linearGradient><linearGradient id="est-viu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8735A"/><stop offset=".5" stop-color="#ffc48a"/><stop offset="1" stop-color="#ff8a4a"/></linearGradient><filter id="est-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1"/></filter></defs></svg>
 <main>
 <header>
   <button class="ib" id="sndBtn" aria-pressed="true" aria-label="So"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
@@ -1655,7 +1777,7 @@ function bigCard(k){const t=TH[k],rk=RK(t.r),key=KEY(k),ins=INS[key],tx={comu:'c
   needSym('f-'+key,`cartes/fons-${key}.svg`);
   let hs=7;for(const c of k)hs=(hs*31+c.charCodeAt(0))>>>0;const pat=`hue-rotate(${hs%9-4}deg) brightness(${(.97+(hs>>5)%7*.01).toFixed(2)})`;
   $('tcw').innerHTML=`<div class="tcard u tc-${rk}" style="--pat:${pat}"><img class="tx" src="cartes/textura-${tx}.webp" alt="">${rk==='risc'?'<img class="brasa" src="cartes/brasa-risc.webp" alt="">':''}<svg class="fons" viewBox="0 0 1000 1500" aria-hidden="true"><use href="#f-${key}"/></svg><span class="rar">${t.r}</span>${PORT.has(k)?medal(k):`<span class="bige">${emblem(k)}</span>`}<div class="txt"><h3>${k}</h3><span class="dt">${DATES[k]||''}</span><span class="rule"></span><p${!t.p&&t.d.length>58?' class="lng"':''}>${t.p?'Potencia el patró '+PAT[t.p].n+'.':t.d}</p></div>${ins?`<div class="ins"><span${/[\u0600-\u06ff]/.test(ins[0])?' dir="rtl" lang="ar"':''}>${esc(ins[0])}</span><i>${esc(ins[1])}</i></div>`:''}<span class="em">${emblem(k)}</span>${rk==='leg'?'<span class="shn" aria-hidden="true"></span>':''}</div>`;
-  $('tcw').classList.add('on')}
+  EST.oberta();$('tcw').classList.add('on')}
 $('tcw').addEventListener('click',()=>$('tcw').classList.remove('on'));
 // ---------- So i vibració ----------
 let AC=null,snd=true;
@@ -1799,7 +1921,7 @@ function render(){
   $('vBar2').style.width=Math.min(100,100*(sc+pv)/tgt)+'%';$('vBar2').classList.toggle('reach',pv>0&&sc+pv>=tgt);
   $('playBtn').disabled=!vals.length;$('playBtn').innerHTML=vals.length?`Juga<span class="pts">+${fmt(pv)}</span>`:'Juga';
   $('discBtn').disabled=!vals.length||!S.disc||!S.pile.length;$('discBtn').innerHTML=`Descarta<small>${S.disc}</small>`;
-  $('theos').innerHTML='<span class="cap">Teoremes</span>'+S.owned.map(theoSlot).join('')+'<span class="sock" aria-hidden="true"></span>'.repeat(Math.max(0,SLOTS-S.owned.length));
+  $('theos').innerHTML='<span class="cap">Teoremes</span>'+S.owned.map(theoSlot).join('')+'<span class="sock" aria-hidden="true"></span>'.repeat(Math.max(0,SLOTS-S.owned.length));EST.tira();
   const hs=S.hist.filter(h=>h.tram===S.tram);
   $('hist').innerHTML=hs.length?'<span class="cap">Aquest tram</span>'+hs.map(h=>`<li><span class="tl">${h.t.join(' ')}</span><span class="p${h.p?'':' no'}">${h.p?(h.combo?'Combo · ':'')+h.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(h.m):'Sense patró'}</span><span class="v">${fmt(h.v)}</span></li>`).join(''):'';
   $('bagInfo').innerHTML=`<img src="${bagImg(S.bagKey,'sencera')}" alt="">${S.pile.length} a la bossa`;
@@ -1981,7 +2103,7 @@ function renderShop(){
   $('buy').innerHTML=
     `<button id="bReroll" ${S.sigma<COST.reroll||full?'disabled':''}><div><b>Remena els teoremes</b><span class="s">Tres cartes noves</span></div>${price(COST.reroll)}</button>`+
     (L?`<button class="leg" id="bLeg" ${S.sigma<lc||!room?'disabled':''}>${medOr(L.k,48)}<div><span class="rar">Llegendari</span><b>${L.k}</b><span class="s">${L.d}</span>${!room?'<span class="need">No et queda cap lloc lliure</span>':S.sigma<lc?`<span class="need">Et falten ${lc-S.sigma} Σ</span>`:''}</div>${price(lc)}</button>`:'');
-  renderForge();
+  renderForge();EST.shop();
   const nt=S.tram+1,R=rule(nt);
   $('nextInfo').innerHTML=`<span class="cap">Ara ve</span><span></span><div class="tg">Tram ${nt+1}<small>objectiu ${fmt(target(nt))}</small></div>`+(R?`<div class="para"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><b>Paradoxa</b><span>${R.d}</span></div></div>`:'');
   $('r3Next').innerHTML=`<small${R?' class="px"':''}>Ara ve${R?' · paradoxa':''}</small><b>Tram ${nt+1}<em>objectiu ${fmt(target(nt))}</em></b>`;
@@ -2040,7 +2162,7 @@ function end(won){
   if(S.newFita===30)lines.push({im:SEG(30,{cim:true,size:44}),k:'Segell al Llibre',n:'El cim del mode infinit: tram 30'});
   for(const k of S.newTh)lines.push({im:medOr(k,46),k:'Teorema nou al Llibre',n:k});
   for(const k of S.newCombos)lines.push({im:'<span class="sg">×</span>',k:'Combo nou',n:comboName(k)});
-  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');
+  $('endUnl').hidden=!lines.length;$('endUnl').innerHTML='<span class="cap">Has obert</span>'+lines.map(l=>`<div class="prize"><div class="im">${l.im}</div><div><div class="k">${l.k}</div><div class="n">${esc(l.n)}</div></div></div>`).join('');EST.premis();
   $('endRight').innerHTML=S.inf?`<span class="cap">trams superats</span><b>${S.tram+(won?1:0)}</b>`:won?(S.daily&&P.streak>1?`<span class="cap">ratxa</span><b>${P.streak} dies</b>`:''):`<span class="cap">t'han faltat</span><b class="f">${fmt(Math.max(0,target(S.tram)-S.score))}</b>`;
   if(!won&&S.daily&&P.streak>1)$('endRight').innerHTML+=`<span class="cap" style="display:block;margin-top:6px">ratxa ${P.streak} dies</span>`;
   const B=S.best;
@@ -2345,7 +2467,7 @@ function renderBook(){
       `<div class="w"><span class="cap">Partides guanyades</span><b>${P.wins}<small>de ${P.games}</small></b><div class="mini"><i style="width:${P.games?(100*P.wins/P.games).toFixed(1):0}%"></i></div></div></div>`+
       `<div class="shelf"><span class="cap">Bosses · ${nU} de ${BAGS.length} ${nU===1?'oberta':'obertes'}</span><div class="bgs">`+
       BAGS.map(b=>{const u=P.unl.includes(b.k),lv=P.lv[b.k];return `<div class="${u?(lv?'':'open'):'lockd'}"><img src="${bagImg(b.k,'sencera')}" alt="">${b.n}<span>${u?(lv?'Σ'+lv+' guanyat':'oberta'):'tancada'}</span></div>`}).join('')+'</div></div>'}
-  $('bookBody').innerHTML=h;meBook();
+  $('bookBody').innerHTML=h;meBook();EST.album();
 }
 $('bookBody').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d)bigCard(d.dataset.k)});
 document.querySelector('#sBook .tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bookTab=b.dataset.t;renderBook()});
@@ -2926,6 +3048,60 @@ $('r3me').addEventListener('click',()=>LL.open('st'));
 $('helpX').addEventListener('click',()=>$('helpBack').click());
 $('bookX').addEventListener('click',()=>$('bookBack').click());
 r3Start();
+
+// ---------- cartes Estela (Steve) ----------
+const EST=(()=>{
+  // forma curta de l'efecte: [xifra, frase, cost (només de risc)]
+  const CURT={Euclides:['+2','Primers, i creix'],Gauss:['+2','Escala, i creix'],Fibonacci:['+2','Fibonacci, i creix'],Arquimedes:['+2','Progressió, i creix'],'Pitàgores':['+2','Quadrats, i creix'],Pascal:['+2','Parells o senars, i creix'],
+ Peano:['+1','a tots els patrons'],'Zenó':['+2','descarts per tram'],'Hipàtia':['8','fitxes a la mà'],'Al-Khwarizmi':['+5','a la suma amb patró'],Tales:['×2','jugades de 3 fitxes'],Diofant:['+3','jugades de 5 fitxes'],
+ Napier:['+2 Σ','per cada patró'],Leibniz:['×2','la suma dels parells'],'Eratòstenes':['×2','la suma dels primers'],Kepler:['×2','fitxes de dues xifres'],Euler:['×1,5','a tots els multiplicadors'],
+ Descartes:['×2','l’última jugada'],Noether:['×2','la primera jugada'],Fermat:['1','forat a l’Escala'],Lovelace:['3','fitxes ja fan Progressió'],Bernoulli:['+5 Σ','i interès fins a 6'],
+ Germain:['3','fitxes ja fan Primers'],Mirzakhani:['+2','Quadrats, amb els cubs'],Cantor:['×2','els combos'],Hilbert:['+1','jugada per tram'],Ramanujan:['+1','per combo, per sempre'],
+ 'Gödel':['×3','jugades sense patró'],Russell:['×2','a tot','−1 jugada per tram'],'Möbius':['×1,5','a tot','sense descarts']};
+  const BR='64 0 69 6 76 7 81 15 89 17 93 26 100 29';
+  const CREM=`<svg class="est-crem" viewBox="0 0 100 168" aria-hidden="true"><polygon class="tall" points="${BR} 100 34 92 31.5 88.5 22.5 80 20.5 75.5 12.5 68 11.5 62 4.5 60.5 0"/><path class="esq" d="M75.5 12.5l-3.5 7 2 5.5-2.5 6M88.5 22.5l-2 6.5 2.5 4"/><path class="esqf" d="M75.5 12.5l-2.2 4.4M88.5 22.5l-1.2 3.8"/><polyline class="glow" points="${BR}"/><polyline class="viu" points="${BR}"/><circle class="pt" cx="76" cy="7" r=".7"/><circle class="pt" cx="89" cy="17" r=".8"/><circle class="pt" cx="93.4" cy="26" r=".6"/></svg>`;
+  const CREM2=`<svg class="est-crem" viewBox="0 0 100 168" aria-hidden="true"><polygon class="tall" points="${BR} 100 34 92 31.5 88.5 22.5 80 20.5 75.5 12.5 68 11.5 62 4.5 60.5 0"/><polyline class="glow" points="${BR}"/><polyline class="viu" points="${BR}"/></svg>`;
+  const RKS=['comu','rar','leg','risc'];
+  const rkOf=el=>RKS.find(r=>el.classList.contains('r-'+r)||el.classList.contains('tc-'+r))||'comu';
+  const xf=k=>{const c=CURT[k];return c?`<span class="est-xf${c[0].length>5?' lg':''}">${c[0].replace(/^([×+−])/,'<s>$1</s>')}</span>`:''};
+  const nm=k=>`<span class="est-nm${k.length>10?' l2':k.length>8?' l1':''}">${esc(k)}</span>`;
+  const curt=(k,full)=>{const c=CURT[k];return `<span class="est-d">${c?esc(c[1])+(c[2]?` <u>${esc(c[2])}</u>`:''):esc(full)}</span>`};
+  const seed=k=>{let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return `--bx:${-(h%97)}cqw;--by:${-((h>>7)%83)}cqw`};
+  const frame=r=>`<i class="est-ed"></i><i class="est-st"></i><i class="est-fl"></i>${r==='risc'?CREM:''}`;
+  const T=(el,s)=>el.querySelector(s)?.textContent.trim()||'';
+  const H=(el,s)=>el.querySelector(s)?.outerHTML||'';
+  const plate=t=>t?`<span class="est-xf${t.length>4?' lg':''}">${t.replace(/^([×+−])/,'<s>$1</s>')}</span>`:'';
+  // el cap d'estela: k = teorema, w = amplada en px, txt = què diu la placa (per defecte, la xifra curta)
+  function mini(k,w,medHTML,txt){const r=TH[k]?RK(TH[k].r):'comu';
+    return `<span class="est est-m r-${r}" style="--w:${w}px;${seed(k)}"><span class="est-sh"><span class="est-b"><i class="est-ed"></i><i class="est-st"></i><i class="est-fl"></i>${r==='risc'?CREM2:''}${medHTML}${plate(txt===undefined?(CURT[k]||[''])[0]:txt)}</span></span></span>`}
+  function taller(el){const r=rkOf(el),k=T(el,'b'),rar=T(el,'.rar'),full=T(el,'.d');
+    el.setAttribute('aria-label',`${k}, ${rar}. ${full}`);
+    el.innerHTML=`${H(el,'.zgift')}<span class="est-sh"><span class="est-b">${frame(r)}${H(el,'.med,.tme')}${xf(k)}<span class="est-txt">${nm(k)}${curt(k,full)}</span><span class="est-ft"><span class="est-rar">${esc(rar)}</span></span></span></span>`;
+    el.classList.add('est','est-t');el.style.cssText+=';'+seed(k)}
+  function lcd(el){const r=rkOf(el),rar=T(el,'.r');
+    if(el.classList.contains('back')){el.innerHTML=`<span class="est-sh"><span class="est-b"><i class="est-st"></i>${H(el,'.sg')}<span class="est-rar">${esc(rar)}</span></span></span>`;el.classList.add('est','est-a');return}
+    const k=el.dataset.k,full=T(el,'.e'),best=T(el,'em');
+    el.setAttribute('aria-label',`${k}, ${rar}. ${full}${best?'. '+best:''}`);
+    el.innerHTML=`<span class="est-sh"><span class="est-b">${frame(r)}${H(el,'.med,.tme')}${xf(k)}<span class="est-txt">${nm(k)}${curt(k,full)}${best?`<em class="est-best">${esc(best)}</em>`:''}</span><span class="est-ft"><span class="est-rar">${esc(rar)}</span></span></span></span>`;
+    el.classList.add('est','est-a');el.style.cssText+=';'+seed(k)}
+  function big(old){const r=rkOf(old),k=T(old,'h3'),p=old.querySelector('p'),fo=old.querySelector('.fons'),ins=old.querySelector('.ins'),em=old.querySelector('.em');
+    if(fo)fo.setAttribute('class','est-fons');
+    const d=document.createElement('div');d.className=`est est-g r-${r}`;d.style.cssText=seed(k);d.style.setProperty('--pat',old.style.getPropertyValue('--pat')||'none');
+    d.innerHTML=`<span class="est-sh"><span class="est-b">${frame(r)}${fo?`<span class="est-fw">${fo.outerHTML}</span>`:''}${H(old,'.med,.bige')}${xf(k)}<span class="est-txt">${nm(k)}<span class="est-dt">${esc(T(old,'.dt'))}</span><span class="est-rule"></span><span class="est-d${p&&p.classList.contains('lng')?' lng':''}">${p?p.innerHTML:''}</span>${ins?`<span class="est-ins">${ins.innerHTML}</span>`:''}</span><span class="est-ft">${em?`<span class="est-em">${em.innerHTML}</span>`:''}<span class="est-rar">${esc(T(old,'.rar'))}</span></span>${r==='leg'?'<span class="shn" aria-hidden="true"></span>':''}</span></span>`;
+    old.replaceWith(d)}
+  const safe=f=>(...a)=>{try{f(...a)}catch(e){console.error('Estela',e)}};
+  return {
+    shop:safe(()=>{document.querySelectorAll('#shopCards .card:not(.est)').forEach(taller);
+      const b=$('bLeg');if(b&&!b.classList.contains('estm')){const k=T(b,'b'),m=b.querySelector('.med,.tme');if(m){m.outerHTML=mini(k,62,m.outerHTML);b.classList.add('estm')}}}),
+    album:safe(()=>document.querySelectorAll('#bookBody .lcd:not(.est)').forEach(lcd)),
+    oberta:safe(()=>document.querySelectorAll('#tcw .tcard.u').forEach(big)),
+    tira:safe(()=>{const t=$('theos');t.classList.add('estm');
+      t.querySelectorAll('.tm:not(.estm)').forEach(b=>{const k=b.dataset.k,live=T(b,'.k'),m=b.querySelector('.med,.tme');if(!m)return;
+        m.outerHTML=mini(k,46,m.outerHTML,live||undefined);b.classList.add('estm')})}),
+    premis:safe(()=>document.querySelectorAll('#endUnl .prize:not(.estm)').forEach(p=>{if(!/Teorema nou/.test(T(p,'.k')))return;
+      const k=T(p,'.n'),im=p.querySelector('.im'),c=CURT[k];im.innerHTML=mini(k,50,im.innerHTML);p.classList.add('estm');
+      if(c)p.querySelector('.n').insertAdjacentHTML('afterend',`<span class="ef">${esc(c[1])}${c[2]?' · '+esc(c[2]):''}</span>`)}))};
+})();
 }
 </script>
 </body>
