@@ -1802,7 +1802,7 @@ const PLOAD={};
 function needSym(id,url){if(PLOAD[id]||document.getElementById(id))return;
   PLOAD[id]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml').documentElement,NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'symbol');
     s.id=id;s.setAttribute('viewBox',d.getAttribute('viewBox')||'0 0 600 600');for(const n of [...d.children])if(n.localName!=='title')s.appendChild(document.importNode(n,true));$('spr').appendChild(s)}).catch(()=>{delete PLOAD[id]})}
-function needPort(k){if(PORT.has(k))needSym('p-'+k,`retrats/${PORT.get(k)}.svg?v=20261208c`)}
+function needPort(k){if(PORT.has(k))needSym('p-'+k,`retrats/${PORT.get(k)}.svg?v=20261208e`)}
 const KEY=k=>k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 // Inscripcions de les cartes (de l'Steve: 04_Art_i_So/direccio-art/cartes/prod/inscripcions.json)
@@ -2697,7 +2697,7 @@ const CLIP=(()=>{
     let a=null,dest=null,stream;try{a=new (window.AudioContext||window.webkitAudioContext)();dest=a.createMediaStreamDestination();a.resume()}catch(e){a=null;dest=null}
     try{await Promise.all([document.fonts.load('900 100px Fraunces'),document.fonts.load('700 40px Roboto'),document.fonts.load('800 30px "Schibsted Grotesk"')])}catch(e){}
     const me=ME(),tot=S.total,inf=S.inf,dt=dstr(S.dd||new Date());let pimg=null;
-    if(me.a.k==='ret'&&PORT.has(me.a.r)){pimg=new Image();pimg.src=`retrats/${PORT.get(me.a.r)}.svg?v=20261208c`;try{await pimg.decode()}catch(e){pimg=null}}
+    if(me.a.k==='ret'&&PORT.has(me.a.r)){pimg=new Image();pimg.src=`retrats/${PORT.get(me.a.r)}.svg?v=20261208e`;try{await pimg.decode()}catch(e){pimg=null}}
     try{await document.fonts.load('800 44px "Schibsted Grotesk"')}catch(e){}
     const R=Math.random;
     const n=hh.t.length,sz=Math.min(118,(W-120)/n-14),gap=14,row=n*sz+(n-1)*gap,x0=(W-row)/2;
@@ -2796,7 +2796,7 @@ const ME=()=>P.me||{name:'Jugador',a:{k:'ini',st:2}};
 const meIni=m=>(m.name.trim()[0]||'J').toLocaleUpperCase('ca');
 const meRets=()=>[...PORT.keys()].filter(k=>k in P.th);
 function avHTML(m,s,a=m.a){
-  if(a.k==='ret'&&PORT.has(a.r))return `<u class="zav ret" style="--s:${s}px"><img src="retrats/${PORT.get(a.r)}.svg?v=20261208c" alt=""></u>`;
+  if(a.k==='ret'&&PORT.has(a.r))return `<u class="zav ret" style="--s:${s}px"><img src="retrats/${PORT.get(a.r)}.svg?v=20261208e" alt=""></u>`;
   return `<u class="zav p-${STK[a.st??2]}" style="--s:${s}px">${a.k==='num'?a.n:meIni(m)}</u>`}
 function meCard(){
   const m=ME(),d=S.dd||new Date(),ctx=S.daily?'Partida del dia':(S.inf?'Mode infinit · ':'')+`${BG[S.bagKey].n} Σ${S.level}`;
