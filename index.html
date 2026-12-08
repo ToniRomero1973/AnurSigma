@@ -1347,6 +1347,11 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
 #sEnd .prize.estm{grid-template-columns:50px minmax(0,1fr);padding:10px 12px 12px 12px}
 #sEnd .prize.estm .im{width:50px;height:auto;display:block}
 #sEnd .prize.estm .ef{display:block;margin-top:3px;font:500 13px/1.3 Roboto,sans-serif;color:var(--mute)}
+
+/* Estela: a Safari un <button> no pot ser contenidor de mida; el contenidor passa a un span de dins */
+#sShop .card.est.est{container-type:normal;width:100%;min-width:0}
+#sShop #shopCards:has(.est){container-type:inline-size}
+#sShop .card.est .est-c{display:block;width:calc((100cqw - 18px)/3);margin:0 auto;container-type:inline-size}
 </style>
 </head>
 <body>
@@ -3076,7 +3081,7 @@ const EST=(()=>{
     return `<span class="est est-m r-${r}" style="--w:${w}px;${seed(k)}"><span class="est-sh"><span class="est-b"><i class="est-ed"></i><i class="est-st"></i><i class="est-fl"></i>${r==='risc'?CREM2:''}${medHTML}${plate(txt===undefined?(CURT[k]||[''])[0]:txt)}</span></span></span>`}
   function taller(el){const r=rkOf(el),k=T(el,'b'),rar=T(el,'.rar'),full=T(el,'.d');
     el.setAttribute('aria-label',`${k}, ${rar}. ${full}`);
-    el.innerHTML=`${H(el,'.zgift')}<span class="est-sh"><span class="est-b">${frame(r)}${H(el,'.med,.tme')}${xf(k)}<span class="est-txt">${nm(k)}${curt(k,full)}</span><span class="est-ft"><span class="est-rar">${esc(rar)}</span></span></span></span>`;
+    el.innerHTML=`${H(el,'.zgift')}<span class="est-c"><span class="est-sh"><span class="est-b">${frame(r)}${H(el,'.med,.tme')}${xf(k)}<span class="est-txt">${nm(k)}${curt(k,full)}</span><span class="est-ft"><span class="est-rar">${esc(rar)}</span></span></span></span></span>`;
     el.classList.add('est','est-t');el.style.cssText+=';'+seed(k)}
   function lcd(el){const r=rkOf(el),rar=T(el,'.r');
     if(el.classList.contains('back')){el.innerHTML=`<span class="est-sh"><span class="est-b"><i class="est-st"></i>${H(el,'.sg')}<span class="est-rar">${esc(rar)}</span></span></span>`;el.classList.add('est','est-a');return}
