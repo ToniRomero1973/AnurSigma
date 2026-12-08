@@ -1385,6 +1385,42 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
 #sShop .top{column-gap:12px}
 #sShop #shopTitle .r5t{white-space:nowrap}
 #sShop #shopTitle .zfita.baixa{display:flex;width:max-content;margin:6px 0 0}
+/* bosses v2 (Steve) */
+#sStart #bags{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}
+#sStart #bags .bg{padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+#sStart #bags .bg img.s{width:52px}
+#sStart #bags .bg .b6n{font:700 11.5px/1.15 Roboto,sans-serif;color:#d9d3c9;letter-spacing:.01em;white-space:nowrap}
+#sStart #bags .bg.sel .b6n{color:#fff}
+#sStart #bags .bg.lockd .b6n{color:#77726b}
+#sStart #bags .bg .lv{right:8px;top:5px;font-size:10.5px}
+#sStart #bags .bg.lockd img.cera{top:40%}
+#sStart #bags .bg .lock{right:12px;bottom:24px}
+#b6c{grid-column:1/-1;margin:2px 0 4px}
+#b6c .h{display:flex;justify-content:space-between;align-items:baseline;font:800 10.5px Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a39d95;margin-bottom:8px}
+#b6c .h b{color:#e9e3d8;letter-spacing:.06em}
+#b6c .g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.b6t{display:inline-grid;place-items:center;width:23px;height:25px;border-radius:6px;background:#f0ece2;color:#141312;font:800 12.5px "Schibsted Grotesk",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 #94928c}
+.b6t.w{width:27px;font-size:11.5px;letter-spacing:-.03em}
+.b6t.r{opacity:.5}
+.b6t.q{font-family:Roboto,sans-serif;background:none;color:#cfc8bd;box-shadow:inset 0 0 0 1.5px rgba(236,231,224,.35)}
+.b6t.p2{background:#cea462;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #7f653c}
+.b6t.p3{background:#a44a32;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #652d1f}
+.b6t.p4{background:#383c42;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #222528}
+.b6x{font:800 12px "Schibsted Grotesk",sans-serif;color:#E8735A;margin:0 10px 0 2px}
+.b6s{font:500 12.5px Roboto,sans-serif;color:#bdb6ad;margin-top:8px}
+.ebst .b6o{position:absolute;inset:0;pointer-events:none;transform:translateZ(0);color:#e9e3d8;--k:0}
+.ebst .b6h{position:absolute;left:124px;right:12px;top:46px;opacity:var(--k);transform:translateX(calc((1 - var(--k)) * -10px))}
+.ebst .b6h b{display:block;font:800 26px/1.05 "Schibsted Grotesk",sans-serif}
+.ebst .b6h span{display:block;margin-top:5px;font:800 11px Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E8735A}
+.ebst .b6o .gh{position:absolute;left:26px;font:800 10.5px/12px Roboto,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a39d95;opacity:var(--k)}
+.ebst .b6o .gh b{color:#E8735A;margin-left:6px}
+.ebst .b6o .n{position:absolute;z-index:3;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#121110;color:#ece7e0;font:800 10.5px/18px "Schibsted Grotesk",sans-serif;text-align:center;box-shadow:0 0 0 1.5px #3a3833}
+.ebst .b6p{position:absolute;width:46px;height:61.33px;opacity:var(--k)}
+.ebst .b6p i{position:absolute;inset:0;border-radius:11px;background:var(--pf);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.45)}
+.ebst .b6p i.dn{filter:brightness(.82)}
+.ebst .b6p .n{right:-7px;bottom:-8px}
+#sPlay .tray .bi{align-items:center;gap:6px}
+#sPlay .tray .bi img{width:30px;margin:-8px 0 -4px}
 </style>
 </head>
 <body>
@@ -1412,6 +1448,7 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
     <div class="pick">
       <div class="nm" id="selName"></div>
       <div class="lvl"><button id="lvlDn" aria-label="Baixa el nivell">−</button><b id="lvlV">Σ1</b><button id="lvlUp" aria-label="Puja el nivell">+</button></div>
+      <div id="b6c"></div>
       <p id="bagDesc"></p>
       <p id="lvlDesc"></p>
     </div>
@@ -1654,7 +1691,7 @@ const STN=['','p-calcaria','p-ocre','p-mao','p-pissarra'],STNC=['','#f0ece2','#c
 const V=t=>t%1000,C=t=>t/1000|0,tsort=(x,y)=>V(x)-V(y)||x-y;
 const MONO=1.5,MONON=4;
 const BAGIMG=new Set(['classica','senars','parells','primers','fibonacci','quadrats','duesxifres','atzar','dospedres','trespedres','quatrepedres','desiguals']);
-const bagImg=(k,st)=>`bosses/${BAGIMG.has(k)?k:'classica'}-${st}.webp`;
+const bagImg=(k,st)=>`bosses/${BAGIMG.has(k)?k:'classica'}-${st}.webp?v=b2`;
 const BG=Object.fromEntries(BAGS.map(b=>[b.k,b]));
 const rep=(a,n)=>Array(n).fill(a).flat();
 function bagTiles(k){switch(k){
@@ -2224,12 +2261,13 @@ const RATXA=()=>{const d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100
 let selBag='classica',selLvl=1;
 function renderPick(){
   r3Start();
-  $('bags').innerHTML=BAGS.map(b=>{const u=P.unl.includes(b.k),on=selBag===b.k;return `<button class="bg${u?'':' lockd'}${on?' sel':''}" data-k="${b.k}" aria-pressed="${on}" aria-label="${b.n}${u?(P.lv[b.k]?', Σ'+P.lv[b.k]+' guanyat':''):', tancada'}" title="${b.n}"><img class="s${BAGIMG.has(b.k)?'':' jute'}" src="${bagImg(b.k,'sencera')}" alt="">${u&&P.lv[b.k]?`<span class="lv">Σ${P.lv[b.k]}</span>`:''}${u?'':'<img class="cera" src="bosses/cera.webp" alt=""><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/></svg>'}</button>`}).join('');
+  $('bags').innerHTML=BAGS.map(b=>{const u=P.unl.includes(b.k),on=selBag===b.k;return `<button class="bg${u?'':' lockd'}${on?' sel':''}" data-k="${b.k}" aria-pressed="${on}" aria-label="${b.n}${u?(P.lv[b.k]?', Σ'+P.lv[b.k]+' guanyat':''):', tancada'}" title="${b.n}"><img class="s${BAGIMG.has(b.k)?'':' jute'}" src="${bagImg(b.k,'sencera')}" alt=""><span class="b6n">${b.n.replace('Pedres desiguals','Desiguals')}</span>${u&&P.lv[b.k]?`<span class="lv">Σ${P.lv[b.k]}</span>`:''}${u?'':'<img class="cera" src="bosses/cera.webp" alt=""><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/></svg>'}</button>`}).join('');
   {const n=BAGS.filter(b=>P.unl.includes(b.k)).length;$('bagsOpen').textContent=`${n} de ${BAGS.length} ${n===1?'oberta':'obertes'}`}
   $('selName').innerHTML=esc(BG[selBag].n)+(P.lv[selBag]?`<small>millor Σ${P.lv[selBag]}</small>`:'');
   {const d=new Date(),DS=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'],MS=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];$('dDate').textContent=`${DS[d.getDay()]} ${d.getDate()} ${/^[aeiou]/.test(MS[d.getMonth()])?"d'":'de '}${MS[d.getMonth()]}`;
    {const st=RATXA();$('dStreak').innerHTML=st>0?`Ratxa: <b>${st} ${st===1?'dia':'dies'}</b>`:''}}
   const B=BG[selBag],u=P.unl.includes(selBag),mx=Math.min(8,(P.lv[selBag]||0)+1);
+  $('b6c').innerHTML=b6strip(selBag);
   $('bagDesc').textContent=u?''+(B.col?'Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':'')+(B.f>1?`${B.col?' ':''}Objectius ×${String(B.f).replace('.',',')}.`:''):`Tancada. ${B.u}.`;
   selLvl=Math.max(1,Math.min(selLvl,mx));
   $('lvlV').textContent='Σ'+selLvl;$('lvlDn').disabled=selLvl<=1||!u;$('lvlUp').disabled=selLvl>=mx||!u;
@@ -2399,7 +2437,8 @@ function emptyBag(st, k, tiles, opt = {}) {
   const meta = opt.meta;
   const tira = meta.tira, FW = tira.mida[0] / 2, FH = tira.mida[1] / 2;
   const W = 330, tw = 46, th = tw * 4 / 3, g = 10, x0 = (W - (5 * tw + 4 * g)) / 2, y0 = opt.y0 ?? 190;
-  const B0 = {x: W / 2, y: 96}, P = {x: W / 2 - 26, y: 150, s: 1.2, a: 148}, C = {x: 58, y: 56, s: 0.56};
+  const B0 = {x: W / 2, y: 96}, P = {x: W / 2 - 26, y: 150, s: 1.2, a: 148}, C = opt.C ?? {x: 58, y: 56, s: 0.56};
+  const DD = opt.D ?? D, at0 = opt.start ?? (i => 1300 + i * 18), zEnd = opt.zEnd ?? (() => 0);
   // opt.cell(i) → {x, y}: la posició de cada cel·la de la graella del joc (si no, una 5×4 a partir de y0)
   const cell = opt.cell ?? (i => ({x: x0 + i % 5 * (tw + g) + tw / 2, y: y0 + (i / 5 | 0) * (th + g) + th / 2}));
   let seed = opt.seed ?? (Math.random() * 1e9 | 0);
@@ -2410,7 +2449,7 @@ function emptyBag(st, k, tiles, opt = {}) {
     tiles.map((t, i) => `<div class="tb${t.p ? ' p-' + t.p : ''}" data-i="${i}" style="${t.p ? `--pface:${PFACE[t.p]};--pedge:${PEDGE[t.p]}` : ''}">` +
       `<span class="t${t.p ? ' p-' + t.p : ''}${typeof t.v === 'number' && t.v > 9 ? ' big' : ''}" style="--sx:${(i * 73 + 37) % 220};--sy:${(i * 151 + 91) % 220}"><span>${t.v}</span></span>` +
       `<i class="bk"></i><i class="sd sl"></i><i class="sd sr"></i><i class="sd st"></i><i class="sd sb"></i></div>`).join('') +
-    `<div class="bw" style="width:${FW}px;height:${FH}px;transform-origin:${tira.centre[0] / 2}px ${tira.centre[1] / 2}px"><img src="${base}${tira.fitxer}" alt=""></div>` +
+    `<div class="bw" style="width:${FW}px;height:${FH}px;transform-origin:${tira.centre[0] / 2}px ${tira.centre[1] / 2}px"><img src="${base}${tira.fitxer}${opt.q ?? ''}" alt=""></div>` +
     `</div>` + (opt.cap ?? '');
   const bw = st.querySelector('.bw'), bimg = bw.querySelector('img'), ob = st.querySelector('.ob');
   const TB = [...st.querySelectorAll('.tb')], SH = [...st.querySelectorAll('.sh')];
@@ -2433,11 +2472,11 @@ function emptyBag(st, k, tiles, opt = {}) {
       if (!s) { el.style.opacity = 0; SH[i].style.opacity = 0; return; }
       if (hi + 1 < hs.length && hs[hi + 1]) { const u = (t - hi * sim.step) / sim.step, s2 = hs[hi + 1]; s = s.map((v, j) => lerp(v, s2[j], clamp(u, 0, 1))); }
       let [x, y, z, rz, rx, ry] = s;
-      const ts = GA + i * GS, u = seg(t, ts, ts + GD);
+      const ts = at0(i), u = seg(t, ts, ts + GD);
       if (u > 0) {                                       // la mà: l'aixeca, la porta i la deixa
         const c = cell(i), e = eio(u);
         x = lerp(x, c.x, e); y = lerp(y, c.y, e);
-        z = z * (1 - e) + 26 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (u < .95 ? 1 : 0);
+        z = z * (1 - e) + zEnd(i) * e + 26 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (u < .95 ? 1 : 0);
         const rzn = Math.round(rz / 360) * 360; rz = lerp(rz, rzn, e); rx = lerp(rx, Math.round(rx / 360) * 360, e); ry = lerp(ry, 0, e);
       }
       el.style.opacity = 1;
@@ -2446,8 +2485,9 @@ function emptyBag(st, k, tiles, opt = {}) {
       sh.style.opacity = clamp(0.62 - z / 160, 0.12, 0.62);
       sh.style.transform = `translate3d(${x + z * 0.32 + 1.5}px,${y + z * 0.48 + 3}px,0) rotate(${rz}deg) scale(${(1 + z / 140) * (1 - Math.min(Math.abs(Math.sin(rx * Math.PI / 180)), .5) * .5)})`;
     });
+    opt.tick && opt.tick(t);
   }
-  if (opt.rm) { paint(D); st.animate([{opacity: 0}, {opacity: 1}], {duration: 220}); return {paint}; }
+  if (opt.rm) { paint(DD); st.animate([{opacity: 0}, {opacity: 1}], {duration: 200}); return {paint}; }
   if (opt.at != null) { paint(opt.at); return {paint}; }
   if (opt.sound) {
     try {
@@ -2455,11 +2495,11 @@ function emptyBag(st, k, tiles, opt = {}) {
       const evs = sim.ev.sort((a, b) => a.t - b.t); let last = -99, nn = 0;
       for (const e of evs) { if (e.t - last < 6 && nn > 2) continue; nn = e.t - last < 6 ? nn + 1 : 0; last = e.t;
         clack(e.t / 1000 / rate, clamp(e.v * 0.9, 0.03, 0.32), e.on === 'taula' ? 0.75 : 1.15); }
-      for (let i = 0; i < tiles.length; i++) clack((1300 + i * 18 + 320) / 1000 / rate, 0.06, 0.9);   // les deixa a la graella
+      for (let i = 0; i < tiles.length; i++) clack((at0(i) + 320) / 1000 / rate, 0.06, 0.9);   // les deixa a la pila
     } catch (e) {}
   }
   const t0 = performance.now();
-  const loop = now => { const t = Math.min(D, (now - t0) * rate); paint(t); if (t < D) RAF = requestAnimationFrame(loop); };
+  const loop = now => { const t = Math.min(DD, (now - t0) * rate); paint(t); if (t < DD) RAF = requestAnimationFrame(loop); };
   RAF = requestAnimationFrame(loop);
   return {paint};
 }
@@ -2467,14 +2507,58 @@ function emptyBag(st, k, tiles, opt = {}) {
 
 return {emptyBag, stop: () => cancelAnimationFrame(RAF)};
 })();
+/* bosses v2 (Steve) */
+const B6TH={senars:['Els senars',v=>v%2===1],parells:['Els parells',v=>v%2===0],primers:['Els primers',v=>[2,3,5,7,11,13,17,19].includes(v)],
+  fibonacci:['Els de Fibonacci',v=>[1,2,3,5,8,13,21].includes(v)],quadrats:['Els quadrats',v=>[1,4,9,16,25,36,49].includes(v)]};
+function b6comp(k){const B=BG[k];if(k==='atzar')return [{v:'?',n:20}];
+  const tl=(k==='classica'||B.col)?rep([1,2,3,4,5,6,7,8,9],2):bagTiles(k),m=new Map();tl.forEach(v=>m.set(v,(m.get(v)||0)+1));
+  const o=[...m].map(([v,n])=>({v,n})).sort((a,b)=>a.v-b.v);if(k==='classica'||B.col)o.push({v:'?',n:2});return o}
+function b6strip(k){
+  const B=BG[k],cs=b6comp(k),th=B6TH[k];
+  const mt=(v,c,r)=>`<span class="b6t${v==='?'?' q':''}${String(v).length>1?' w':''}${c>1?' p'+c:''}${r?' r':''}">${v}</span>`;
+  const grp=a=>{const by={};a.forEach(({v,n})=>(by[n]=by[n]||[]).push(v));return Object.keys(by).map(Number).sort((a,b)=>b-a).map(n=>by[n].map(v=>mt(v,0,th&&!th[1](v))).join('')+`<span class="b6x">×${n}</span>`).join('')};
+  let g=th?grp(cs.filter(c=>th[1](c.v)))+grp(cs.filter(c=>!th[1](c.v))):grp(cs),sub='';
+  if(B.col){g=B.col.map((n,i)=>n?mt('',i+1)+`<span class="b6x">×${n}</span>`:'').join('');sub=`<div class="b6s">Els números de la Clàssica, repartits en ${B.col.filter(Boolean).length} pedres.</div>`}
+  if(k==='atzar')sub='<div class="b6s">De l’1 al 20. Cada partida, una bossa diferent.</div>';
+  return `<div class="h"><span>Què hi ha dins</span><b>20 fitxes</b></div><div class="g">${g}</div>${sub}`}
+// el final de l'efecte: cada fitxa va a la pila del seu número
+function b6lay(k,tl){
+  const B=BG[k],th=B6TH[k],W=330,TW=46,TH=61.33,CW=TW+12,x0=(W-(5*TW+4*12))/2;
+  const vals=[...new Set(tl)].sort((a,b)=>a==='?'?1:b==='?'?-1:a-b);
+  const groups=th?[[th[0],vals.filter(v=>v!=='?'&&th[1](v))],['La resta',vals.filter(v=>v==='?'||!th[1](v))]]:[[B.col?'Els números, com la Clàssica':'',vals]];
+  let y,html,pos,cnt={};tl.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  for(const [Y0,RG,HG,ZG] of [[128,18,20,24],[120,10,14,20]]){const RH=TH+RG;y=Y0;html='<div class="b6o">';pos={};
+  html+=`<div class="b6h"><b>${esc(B.n)}</b><span>${tl.length} fitxes</span></div>`;
+  if(B.col){y+=HG;html+=`<div class="gh" style="top:${y}px">Les pedres</div>`;y+=ZG;
+    let c=0;B.col.forEach((n,i)=>{if(!n)return;const cx=x0+c*CW;c++;
+      html+=`<div class="b6p" style="left:${cx}px;top:${y}px">`+[...Array(Math.min(n,3)).keys()].map(j=>`<i class="${j<Math.min(n,3)-1?'dn':''}" style="--pf:${STNC[i+1]};transform:translateY(${-4*j}px)"></i>`).join('')+`<span class="n">${n}</span></div>`});
+    y+=TH}
+  groups.forEach(([lab,vs])=>{if(!vs.length)return;
+    if(lab){y+=HG;const n=vs.reduce((a,v)=>a+cnt[v],0);html+=`<div class="gh" style="top:${y}px">${lab}${th?`<b>${n}</b>`:''}</div>`}
+    y+=ZG;vs.forEach((v,i)=>{pos[v]={x:x0+(i%5)*CW+TW/2,y:y+Math.floor(i/5)*RH+TH/2,s:Object.keys(pos).length};
+      html+=`<span class="n" data-v="${v}" style="left:${pos[v].x+TW/2+7-18}px;top:${pos[v].y+TH/2+8-18}px" hidden>0</span>`});
+    y+=Math.ceil(vs.length/5)*RH-RG});
+  html+='</div>';if(y<=482)break}
+  const lvl=[],seen={};tl.forEach((v,i)=>{lvl[i]=seen[v]=(seen[v]??-1)+1});
+  const start=i=>1300+pos[tl[i]].s*30+lvl[i]*45;
+  let D=2000;tl.forEach((_,i)=>D=Math.max(D,start(i)+340));
+  return {html,D,C:{x:66,y:66,s:.74},start,
+    cell:i=>{const p=pos[tl[i]],l=Math.min(lvl[i],2);return {x:p.x,y:p.y-4*l}},
+    zEnd:i=>lvl[i]*1.5,
+    tick:st=>{let pills=null,tbs=null,hd=null;return t=>{
+      pills=pills||[...st.querySelectorAll('.b6o .n[data-v]')];tbs=tbs||[...st.querySelectorAll('.tb .t')];hd=hd||st.querySelector('.b6o');
+      hd.style.setProperty('--k',Math.max(0,Math.min(1,(t-1150)/250)));
+      const got={};tl.forEach((v,i)=>{const in_=t>=start(i)+300;if(in_)got[v]=(got[v]||0)+1;
+        tbs[i].style.filter=in_&&lvl[i]<cnt[v]-1&&t>=start(i)+320?'brightness(.82)':''});
+      pills.forEach(p=>{const n=got[p.dataset.v]||0;p.hidden=!n;p.textContent=n})}}}}
 function emptyBag(k){
   const B=BG[k],tl=k==='atzar'?Array(20).fill('?'):k==='classica'||B.col?[...rep([1,2,3,4,5,6,7,8,9],2).sort((a,b)=>a-b),'?','?']:bagTiles(k).sort((a,b)=>a-b);
   const cs=B.col?B.col.flatMap((n,i)=>Array(n).fill(i+1)):[];
   const st=$('bst');
-  const cap=`<div class="bcap"><b>${B.n}</b>${B.col?B.d+' Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':k==='atzar'?'20 fitxes de l’1 al 20, diferents a cada partida.':B.d}<em>Toca per tornar</em></div>`;
+  const L=b6lay(k,tl),cap=L.html+`<div class="bcap">${B.col?'Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':k==='atzar'?'20 fitxes de l’1 al 20, diferents a cada partida.':B.d}<em>Toca per tornar</em></div>`;
   $('bfx').classList.add('on');
   const fit=()=>{const s=Math.min(1,(innerWidth-24)/330,(innerHeight-24)/556);st.style.transform=s<1?`scale(${s})`:''};fit();
-  return BagFX.emptyBag(st,k,tl.map((v,i)=>({v,p:cs[i]?STN[cs[i]].slice(2):''})),{base:'bosses/',meta:{tira:TIRA[BAGIMG.has(k)?k:'classica']},cap,y0:158,rm:RM(),sound:snd,rate:1});
+  return BagFX.emptyBag(st,k,tl.map((v,i)=>({v,p:cs[i]?STN[cs[i]].slice(2):''})),{base:'bosses/',q:'?v=b2',meta:{tira:TIRA[BAGIMG.has(k)?k:'classica']},cap,rm:RM(),sound:snd,rate:1,C:L.C,D:L.D,cell:L.cell,start:L.start,zEnd:L.zEnd,tick:L.tick(st)});
 }
 $('bfx').addEventListener('click',()=>{BagFX.stop();$('bfx').classList.remove('on')});
 $('lvlDn').addEventListener('click',()=>{selLvl--;renderPick()});
