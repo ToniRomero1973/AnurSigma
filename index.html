@@ -1044,6 +1044,111 @@ body{background:var(--bg)}
 #zov .zseal p{margin:10px 0 0;text-align:center;font:800 13px Roboto,sans-serif;letter-spacing:.16em;color:#f2805f;text-transform:uppercase}
 @keyframes zseal{0%{transform:translate(-50%,-50%) scale(1.8) rotate(-16deg);opacity:0}60%{opacity:1}100%{transform:translate(-50%,-50%)}}
 @media (prefers-reduced-motion:reduce){#sEnd .zhero .zseg,#zov .zseal{animation:none}}
+
+/* Lligues: Estadístiques i Classificació (Steve) */
+#sLlig .ztop{display:flex;align-items:center;gap:22px;margin:10px 0 0;border-bottom:1px solid var(--line)}
+#sLlig .ztop span{font:500 16px Roboto;color:var(--mute);padding:10px 0 11px;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+#sLlig .ztop span.on{color:var(--ink);font-weight:700;border-bottom-color:var(--fx)}
+#sLlig .ztop .x{margin-left:auto;width:24px;height:24px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+#sLlig .zcr{display:flex;align-items:center;gap:8px;margin:16px 0 0}
+#sLlig .zch{display:flex;gap:7px;overflow:hidden;flex:1;padding:2px}
+#sLlig .zch span{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;font:600 14.5px Roboto;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
+#sLlig .zch span.on{color:var(--ink);background:color-mix(in srgb,var(--fx) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fx) 60%,transparent)}
+#sLlig .zch svg,#sLlig .zm svg,#sLlig .zl svg,#sLlig .cta svg,#sLlig .zrp svg,#sLlig .zt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sLlig .add{flex:none;width:30px;height:30px;fill:none;stroke:var(--ink2);stroke-width:1.7;stroke-linecap:round}
+#sLlig .zc{position:relative;margin:14px 0 0;padding:16px 16px 18px;border-radius:18px;background:var(--card);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 0 rgba(0,0,0,.1),0 10px 18px -10px rgba(0,0,0,.35)}
+#sLlig .zh{display:grid;grid-template-columns:44px 1fr auto;gap:0 12px;align-items:center;margin-bottom:8px}
+#sLlig .zm{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--fx);background:var(--rec);box-shadow:inset 0 2px 3px var(--rsh),0 1px 0 var(--lip)}
+#sLlig .zm svg{width:22px;height:22px}
+#sLlig .zh b{display:block;font:700 19px/1.2 Roboto;color:var(--ink)}
+#sLlig .zh small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+#sLlig .zp{display:flex;align-items:center;gap:3px;height:32px;padding:0 10px 0 13px;border-radius:999px;font:700 14px Roboto;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+#sLlig .zp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sLlig .zpm{position:absolute;right:14px;top:62px;z-index:3;display:grid;min-width:150px;padding:6px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 30px -8px rgba(0,0,0,.45)}
+#sLlig .zpm span{padding:11px 12px;border-radius:9px;font:500 15.5px Roboto;color:var(--ink)}
+#sLlig .zpm span.on{font-weight:700;background:color-mix(in srgb,var(--fx) 13%,transparent)}
+#sLlig .zgl .zr{grid-template-columns:40px 34px minmax(0,1fr) auto}
+#sLlig .zgl .zr .zq{font-size:12.5px}
+#sLlig .zr{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto;gap:0 12px;align-items:center;height:52px;padding:0 6px}
+#sLlig .zr .zq{font:800 16px Fraunces,serif;color:var(--mute);text-align:center}
+#sLlig .zr .zx{font:500 16px Roboto;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sLlig .zr .zv{font:800 17px Fraunces,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#sLlig .zr .zv.no{font:400 13px Roboto;color:var(--mute)}
+#sLlig .zr .zv small{font:400 12.5px Roboto;color:var(--mute)}
+#sLlig .zr.me{border-radius:12px;background:color-mix(in srgb,var(--fx) 12%,transparent)}
+#sLlig .zr.me .n{font-weight:800}
+#sLlig .zr.first .p{color:var(--fx)}
+#sLlig .za{width:34px;height:36px;border-radius:8px;display:grid;place-items:center;font:800 17px Fraunces,serif;color:#2a2826;background:linear-gradient(180deg,#fbf8f2,#e4ddd2);box-shadow:inset 0 1px 0 #fff,0 2px 0 #b9b1a4,0 4px 6px -3px rgba(0,0,0,.35)}
+#sLlig .zr.first .za{box-shadow:inset 0 1px 0 #fff,0 2px 0 #b9b1a4,0 0 0 2px var(--fx),0 4px 6px -3px rgba(0,0,0,.35)}
+#sLlig .zf{display:inline-block;margin-right:7px;padding:2px 4px 1px;border-radius:4px;font:700 9.5px/1.2 Roboto;letter-spacing:.06em;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);vertical-align:2px}
+#sLlig .zg{text-align:center;color:var(--mute);letter-spacing:.3em;line-height:1;padding:2px 0 6px}
+#sLlig .zn{font-size:12.5px;color:var(--mute);margin:10px 6px 0}
+#sLlig .cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:54px;margin:16px 0 0;border-radius:15px;font:700 17px Roboto,sans-serif}
+#sLlig .cta svg{width:20px;height:20px}
+#sLlig .zl{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px auto 0;color:var(--ink2);font:500 15.5px Roboto}
+#sLlig .zrp{margin-top:18px}
+#sLlig .zrp h3{margin:0 0 6px;font:700 18px Roboto;color:var(--ink)}
+#sLlig .zrp p{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
+#sLlig .zrp .zo{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:14px 0 0;padding:13px 10px;border-radius:15px;font:700 16px/1.3 Roboto;color:var(--ink);box-shadow:inset 0 0 0 1.8px var(--fx);text-align:center}
+#sLlig .zrp .zo svg{color:var(--fx);flex:none}
+#sLlig .zw{text-align:center;padding:24px 18px 20px}
+#sLlig .zw .zm{margin:0 auto 12px;width:56px;height:56px}
+#sLlig .zw h3{margin:0 0 6px;font:700 20px Roboto;color:var(--ink)}
+#sLlig .zw p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+#sLlig .zt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+#sLlig .zt span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:13px;box-shadow:inset 0 0 0 1.5px var(--line);font:600 12.5px Roboto;color:var(--ink)}
+#sLlig .zt svg{width:22px;height:22px;color:var(--ink2)}
+#sLlig .zsh{position:fixed;inset:0;z-index:30;display:grid;align-items:end;background:color-mix(in srgb,#000 50%,transparent)}
+#sLlig .zs{border-radius:22px 22px 0 0;padding:14px 20px 26px;background:var(--card);box-shadow:0 -10px 30px -10px rgba(0,0,0,.4)}
+#sLlig .zs .grip{width:40px;height:5px;border-radius:3px;margin:0 auto 14px;background:var(--groove)}
+#sLlig .zs h2{margin:0 0 6px;font:700 22px Roboto;color:var(--ink)}
+#sLlig .zs p{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--ink2)}
+#sLlig .zs .zk{margin:16px 0 0;font:700 12px Roboto;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#sLlig .zs .alt{display:block;width:100%;margin:10px 0 0;padding:14px;border-radius:14px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);font:600 15.5px Roboto;color:var(--ink);text-align:center}
+#sLlig .ysec{margin:22px 2px 8px;display:flex;align-items:baseline;justify-content:space-between;font:700 18px Roboto;color:var(--ink)}
+#sLlig .ysec small{font:700 13px Roboto;color:var(--mute)}
+#sLlig .ysec .ypl{margin-left:10px;padding:2px 7px 1px;border-radius:6px;font:800 10px Roboto;letter-spacing:.12em;color:#fff;background:#B2321B;vertical-align:2px}
+#sLlig .yres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px;text-align:center}
+#sLlig .yres b{display:block;font:800 26px/1 Fraunces,serif;color:var(--ink);font-variant-numeric:lining-nums}
+#sLlig .yres b.m{color:#B2321B}
+#sLlig .yres span{display:block;margin-top:6px;font:500 12.5px/1.25 Roboto;color:var(--mute)}
+#sLlig .ybp{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}
+#sLlig .ybp .zav{--s:44px;font-size:21px}
+#sLlig .ybl{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+#sLlig .ybl small{display:block;font:500 13px Roboto;color:var(--mute)}
+#sLlig .ybl b.p{display:block;font:700 15.5px Roboto;color:var(--ink);margin-bottom:2px}
+#sLlig .ybl .v{font:800 40px/1 Fraunces,serif;color:#B2321B;font-variant-numeric:lining-nums}
+#sLlig .ylk{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:600 14.5px Roboto;color:var(--ink)}
+#sLlig .ylk svg,#sLlig .yrow svg.ch{width:18px;height:18px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sLlig .ysg{display:flex;justify-content:space-between;margin:2px 0 0}
+#sLlig .ypr{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;margin:4px 0 10px;font:600 14.5px Roboto;color:var(--ink)}
+#sLlig .ypr i{height:8px;border-radius:4px;background:var(--groove);box-shadow:inset 0 1px 2px var(--groove);overflow:hidden}
+#sLlig .ypr i u{display:block;height:100%;border-radius:4px;background:var(--ink)}
+#sLlig .ypr span{font:700 13.5px Roboto;color:var(--mute)}
+#sLlig .yck{list-style:none;margin:0;padding:0}
+#sLlig .yck li{position:relative;padding:7px 0 7px 30px;font:500 15px/1.35 Roboto;color:var(--ink)}
+#sLlig .yck li:before{content:"";position:absolute;left:3px;top:11px;width:12px;height:6px;border-left:2.2px solid #B2321B;border-bottom:2.2px solid #B2321B;transform:rotate(-45deg)}
+#sLlig .yo{background:none!important;display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin:16px 0 0;border-radius:15px;font:700 16px Roboto;color:var(--ink);box-shadow:inset 0 0 0 1.8px var(--ink)}
+#sStart .doors{grid-template-columns:1fr 1fr 1fr}
+#sStart .doors button{flex-direction:column;justify-content:center;gap:5px;height:70px;padding:0 6px;font-size:13.5px}
+#sLlig .ztop span{cursor:pointer}
+#sLlig .ztop .x{cursor:pointer}
+#sLlig .zch{overflow-x:auto;scrollbar-width:none}
+#sLlig .zch::-webkit-scrollbar{display:none}
+#sLlig .zch span,#sLlig .add,#sLlig .zp,#sLlig .zpm span,#sLlig .zl,#sLlig .zt span,#sLlig .ylk,#sLlig .zrp .zo{cursor:pointer}
+#sLlig .zl,#sLlig .zrp .zo,#sLlig .ylk{background:none;border:0;min-height:0}
+#sLlig .ylk{width:100%;text-align:left}
+#sLlig .zr .zav{--s:34px}
+#sLlig .zr .zx small{color:var(--mute);font-size:12.5px}
+#sLlig .zn.ok{color:var(--ink2);font-weight:600}
+#sLlig .ybp{flex-wrap:wrap}
+#sLlig .yemp{margin:4px 0;font-size:14.5px;color:var(--mute)}
+#sLlig .ybl .v{white-space:nowrap}
+#sLlig .zs .zin{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;padding:14px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:none;font:700 20px Roboto;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-align:center}
+#sLlig .zs .zin.nm{text-transform:none;letter-spacing:0;font-size:17px;text-align:left}
+#sLlig .zs .main{display:block;width:100%;height:52px;margin:12px 0 0;border-radius:14px}
+#sLlig .zs .zk .plx{margin-left:8px}
+#sLlig .zs .zer{min-height:18px;margin:8px 0 0;font-size:13.5px;color:var(--fx)}
 </style>
 </head>
 <body>
@@ -1078,8 +1183,14 @@ body{background:var(--bg)}
   <div class="doors">
     <button id="bookBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Llibre</button>
     <button id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17v.3"/></svg>Com es juga</button>
+    <button id="llBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.5M17 6h2.5a2.5 2.5 0 0 1-2.6 3.5"/><path d="M12 14v3M8.5 20h7l-.8-3h-5.4z"/></svg>Lligues</button>
   </div>
   <button class="season" id="seasonBtn"></button>
+</section>
+
+<section class="screen" id="sLlig">
+  <div class="ztop" role="tablist"></div>
+  <div id="llBody"></div>
 </section>
 
 <section class="screen" id="sPlay">
@@ -1138,7 +1249,7 @@ body{background:var(--bg)}
   <div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5c-2-2-5.5-.8-5.5 3.5s3.5 5.5 5.5 3.5L15.5 8.5c2-2 5.5-.8 5.5 3.5s-3.5 5.5-5.5 3.5z"/></svg><b>Mode infinit</b><span>Quan superes el tram 6, continues fins on arribis.</span></div>
   <div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg><b>Temporades de teoremes</b><span>10 teoremes nous cada temporada: Grècia, Renaixement, Segle XX…</span></div>
   <div class="pfree"><b>Sempre gratis:</b> la partida del dia, 3 partides lliures cada dia i les lligues. Dins del joc no es compra res: ni bosses ni Σ. I sense anuncis.</div>
-  <div class="price" id="plPrice"><button class="pc on" data-plan="any" aria-pressed="true"><span class="cap">Anual</span><b>29,99 €</b><small>l'any · 2,50 €/mes</small></button><button class="pc" data-plan="mes" aria-pressed="false"><span class="cap">Mensual</span><b>3,99 €</b><small>al mes</small></button><button class="pc" data-plan="dia" aria-pressed="false" id="plDay"><span class="cap">Un dia</span><b>0,99 €</b><small>24 hores</small></button></div>
+  <div class="price" id="plPrice"><button class="pc on" data-plan="any" aria-pressed="true"><span class="cap">Anual</span><b>19,99 €</b><small>l'any · 1,67 €/mes</small></button><button class="pc" data-plan="mes" aria-pressed="false"><span class="cap">Mensual</span><b>2,99 €</b><small>al mes</small></button><button class="pc" data-plan="dia" aria-pressed="false" id="plDay"><span class="cap">Un dia</span><b>0,99 €</b><small>24 hores</small></button></div>
   <button class="main cta" id="plBuy">Fes-te Plus</button><button class="no" id="plNo">Ara no</button>
   <p class="fine">L'anual i la mensual es renoven soles; les pots cancel·lar quan vulguis des de la botiga d'aplicacions.<span id="plDayTxt"> El dia no es renova: són 24 hores de Plus.</span> · <button class="lnk" id="plRestore">Restaura la compra</button></p>
   <p class="fine" id="plProto">Prototip: la compra és simulada.</p>
@@ -1855,7 +1966,7 @@ function end(won){
   $('endHist').innerHTML=[...Array(Math.max(6,S.tram+1)).keys()].filter(t=>S.hist.some(h=>h.tram===t)).map(t=>{const hs=S.hist.filter(h=>h.tram===t),f=!won&&t===S.tram;
     return `<h4${f?' class="fell"':''}>Tram ${t+1}<span>${fmt(hs.reduce((a,h)=>a+h.v,0))}${f?' · no arriba':''}</span></h4><ul class="hist">${hs.map(h=>`<li><span class="tl">${h.t.join(' ')}</span><span class="pt${h.p?'':' no'}">${lbl(h)}</span><span class="v">${fmt(h.v)}</span><span class="eqs">${h.s} × ${fm(h.m)} = ${fmt(h.v)}</span></li>`).join('')}</ul>`}).join('');
   document.querySelector('#sEnd .allh').hidden=!S.hist.length;
-  $('copyMsg').textContent='';zEndInf(won);
+  $('copyMsg').textContent='';zEndInf(won);llEnd();
   {const ib=$('infBtn'),can=won&&!S.daily&&!S.inf;ib.hidden=!can;if(can)ib.innerHTML=IC_INF+'Continua: mode infinit'+(isPlus()?'':'<span class="plx">PLUS</span>')}
   show('sEnd');
 }
@@ -2549,6 +2660,169 @@ function zEndInf(won){const sc=$('sEnd'),inf=!!S.inf;sc.classList.toggle('zinf',
     setTimeout(()=>{const W=innerWidth,sg=sc.querySelector('.zhero .zseg');if(!sg)return;const r=sg.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
       FXCAP=600;FXP.burst(x,y,150,Math.min(W,375),1.6);FXP.ring(x,y,50,520);FXP.rain(3000);zWave(x,y);zWave(x,y,140);zWave(x,y,300);zFlash(260,.8,'rgb(255,246,228)');
       buzz([60,40,460]);try{if(ac()){tone(55,1.4,'sine',.4);[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,2.5,'triangle',.06,.05+i*.04));[2637,3136,3520,4186].forEach((f,i)=>tone(f,.9,'sine',.02,.3+i*.09))}}catch(e){}},420)}}
+
+// ---------- Lligues: Estadístiques i Classificació (Steve) ----------
+function llEnd(){
+  if(S.best&&(!P.bj||S.best.v>P.bj.h.v))P.bj={h:S.best,inf:!!S.inf,daily:!!S.daily,tot:S.total,para:S.para,level:S.level,bagKey:S.bagKey,d:(S.dd instanceof Date?S.dd:new Date()).getTime()};
+  if(S.daily){P.days=P.days||{};P.days[S.seed]=Math.max(P.days[S.seed]||0,S.total)}
+  P.last=S.total;saveP()}
+const LL=(()=>{
+  const I=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+  const IC={
+    ami:I('<path d="M8 3v5a2 2 0 0 0 4 0V3M10 10v11M16 3c-1.5 2-2 4-2 6s1 2.5 2 2.5V21"/>'),
+    fam:I('<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>'),
+    glo:I('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.4 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.4-3.6-8.5s1-6.1 3.6-8.5z"/>'),
+    map:I('<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>'),
+    pin:I('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+    vil:I('<path d="M3 20h18M5 20v-7l4-3 4 3v7M13 20V9l3.5-3L20 9v11"/><path d="M8 20v-3h2v3"/>'),
+    esc:I('<path d="M3 9l9-4.5L21 9l-9 4.5z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"/><path d="M21 9v5"/>'),
+    par:I('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>'),
+    fei:I('<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/>'),
+    clu:I('<path d="M4 20V10l8-5 8 5v10"/><path d="M9 20v-6h6v6"/>'),
+    alt:I('<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4-4.9-2.8-4.9 2.8 1.1-5.4-4-3.7 5.4-.6z"/>'),
+    car:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    shr:I('<path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M6 11H5v9h14v-9h-1"/>'),
+    key:I('<circle cx="7.5" cy="14.5" r="3.5"/><path d="M10 12l9-9M16 6l2.5 2.5M14 8l2 2"/>'),
+    bol:I('<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'),
+    ch:'<svg class="ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+    x:'<svg class="x" viewBox="0 0 24 24" role="button" aria-label="Tanca"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    add:'<svg class="add" viewBox="0 0 24 24" role="button" aria-label="Afegeix una lliga"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'};
+  const TY={fam:'Família',ami:'Amics',esc:'Escola',par:'Parella',fei:'Feina',clu:'Club',alt:'Una altra'};
+  const PUB=[['global','glo','Global',10032],['pais','map','Espanya',1874],['regio','pin','Catalunya',412],['zona','vil','Maresme',38]];
+  const NAMES=['Mercè','Jordi','Rosa','Pere','Quim','Aina','Marc','Laia','Pol','Núria','Oriol','Carla','Biel','Júlia'];
+  const GN=[['Ilse','AT'],['Kenji','JP'],['Núria R.','ES'],['Espiral','NL'],['GiraSol_77','FR'],['Lukas','DE'],['Marta','PT'],['Sofia','IT'],['Hugo','FR'],['Aina','ES'],['Oskar','SE']];
+  const LN=[['La colla del cafè','ami'],['Els de la feina','fei'],['Família Puig','fam'],['Club d\'escacs','clu'],['Els cosins','fam'],['Classe de 4t','esc']];
+  const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',BASE=TARGETS.reduce((a,b)=>a+b,0);
+  let tab='st',cur=null,per='Diari',menu=false;
+  const hs=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  const lgs=()=>P.lg||[{id:'KWPRTE',n:'La colla del dijous',t:'ami',ex:1}];
+  const keyOf=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  const dOf=k=>new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100);
+  // dies del període: Diari = avui; Mensual = de l'1 fins avui; Sempre = els últims 120 dies
+  function days(){const t=dOf(today()),out=[];const n=per==='Diari'?1:per==='Mensual'?t.getDate():120;
+    for(let i=0;i<n;i++){const d=new Date(t);d.setDate(t.getDate()-i);out.push(keyOf(d))}return out}
+  // un jugador d'exemple: la partida del dia k (o null si no l'ha jugat)
+  function simDay(who,k,lvl=1){const r=mulberry(hs(who)^(k*2654435761>>>0)),a=r(),b=r();
+    if(k===today()?a<.18:a<.12)return null;return Math.round(BASE*lvl*(.45+1.15*b)/5)*5}
+  // el millor del període: {v,k}
+  function best(fn){let o={v:null,k:0};for(const k of days()){const v=fn(k);if(v!=null&&(o.v==null||v>o.v))o={v,k}}return o}
+  const meBest=()=>best(k=>P.days&&P.days[k]!=null?P.days[k]:null);
+  const when=k=>per==='Diari'?'':per==='Mensual'?` <small>· dia ${k%100}</small>`:` <small>· ${dstr(dOf(k)).replace(/ \d{4}$/,'')}</small>`;
+  function row(p,n,o,me,first,fl){const v=o.v;
+    return `<div class="zr${me?' me':''}${first?' first':''}"><span class="zq">${p}</span>${me?avHTML(ME(),34):`<span class="za">${esc(n[0])}</span>`}`+
+      `<span class="zx">${fl?`<span class="zf">${fl}</span>`:''}${me?'Tu':esc(n)}</span>`+
+      `<span class="zv${v==null?' no':''}">${v==null?(me?'Encara no has jugat':'Encara no ha jugat'):fmt(v)+when(o.k)}</span></div>`}
+  const perBox=()=>`<span class="zp" data-a="per">${per}${IC.car}</span>${menu?`<div class="zpm">${['Diari','Mensual','Sempre'].map(x=>`<span data-per="${x}" class="${x===per?'on':''}">${x}</span>`).join('')}</div>`:''}`;
+  const perNote=()=>per==='Diari'?`La partida del dia, ${dstr(dOf(today()))}.`:per==='Mensual'?'La millor partida del dia de cada jugador aquest mes.':'La millor partida del dia de cada jugador.';
+  function members(l){if(l.mine)return [];const n=l.ex?5:3+hs(l.id)%5,s=l.ex?0:hs(l.id)%NAMES.length;return [...Array(n)].map((_,i)=>NAMES[(s+i)%NAMES.length])}
+  function own(l){
+    const ms=members(l),rs=ms.map(n=>({n,o:best(k=>simDay(n+l.id,k))})).concat([{me:1,o:meBest()}]);
+    rs.sort((a,b)=>(b.o.v??-1)-(a.o.v??-1));let pos=0;
+    const rows=rs.map((r,i)=>{if(r.o.v!=null)pos=i+1;return row(r.o.v==null?'–':pos,r.n,r.o,r.me,i===0&&r.o.v!=null)}).join('');
+    return `<div class="zc"><div class="zh"><span class="zm">${IC[l.t]||IC.alt}</span><span><b>${esc(l.n)}</b><small>${TY[l.t]||'Lliga'} · ${ms.length+1} ${ms.length?'membres':'membre'} · Codi: ${l.id}</small></span>${perBox()}</div>
+      ${rows}<p class="zn">${perNote()}${ms.length?' Els altres jugadors són d\'exemple.':' Convida la teva gent amb el codi.'}</p><p class="zn ok" id="llMsg" hidden></p>
+      <button class="main cta" data-a="inv">${IC.shr}Convidar a la lliga</button></div>
+      <button class="zl" data-a="join">${IC.key}Unir-me amb un codi</button>`}
+  function pub(p){const [k,ic,n,N]=p,gl=k==='global',me=meBest();
+    const top=[...Array(5)].map((_,i)=>({n:gl?GN[(hs(k)+i)%GN.length]:[NAMES[(hs(k)+i)%NAMES.length]],v:Math.round(BASE*(3.1-.22*i-.05*(hs(k+i)%3))/5)*5}));
+    let rows=top.map((r,i)=>row(i+1,r.n[0],{v:r.v,k:today()},0,i===0,r.n[1])).join(''),note='';
+    if(me.v!=null){const f=Math.min(.97,Math.max(6/N,Math.exp(-2.4*me.v/BASE))),rk=Math.max(6,Math.round(N*f));
+      const nb=(d,j)=>({n:GN[(hs(k)+j+5)%GN.length],v:Math.max(5,me.v+d)});const a=nb(35,0),b=nb(-15,1);
+      rows+=(rk>7?'<div class="zg">· · ·</div>':'')+row(rk-1,a.n[0],{v:a.v,k:me.k},0,0,gl?a.n[1]:0)+row(rk,'Tu',me,1,0,gl?'ES':0)+(rk<N?row(rk+1,b.n[0],{v:b.v,k:me.k},0,0,gl?b.n[1]:0):'');
+      note=`Ets el ${rk.toLocaleString('ca-ES')} de ${N.toLocaleString('ca-ES')} · top ${Math.max(1,Math.ceil(100*rk/N))} %. `}
+    else rows+='<div class="zg">· · ·</div>'+row('–','Tu',me,1,0,gl?'ES':0);
+    return `<div class="zc${gl?' zgl':''}"><div class="zh"><span class="zm">${IC[ic]}</span><span><b>${n}</b><small>${N.toLocaleString('ca-ES')} jugadors</small></span>${perBox()}</div>
+      ${rows}<p class="zn">${note}${perNote()} Les classificacions obertes hi són sempre: Global, Espanya, Catalunya i Maresme. Els altres jugadors són d'exemple.</p></div>`}
+  function classif(){const L=lgs();if(!cur)cur=L[0]?L[0].id:'global';
+    const p=PUB.find(x=>x[0]===cur),l=L.find(x=>x.id===cur);
+    const chips=`<div class="zcr"><div class="zch">${L.map(x=>`<span data-lg="${x.id}" class="${x.id===cur?'on':''}">${IC[x.t]||IC.alt}${esc(x.n)}</span>`).join('')}${PUB.map(([k,i,n])=>`<span data-lg="${k}" class="${k===cur?'on':''}">${IC[i]}${n}</span>`).join('')}</div><span data-a="add">${IC.add}</span></div>`;
+    const reptes=`<div class="zc zrp"><h3>Reptes</h3><p>Desafia algú: qui faci el número més alt, guanya.</p>
+      <button class="zo" data-a="rep">${IC.bol}${P.last!=null?`Repta amb la teva última partida (${fmt(P.last)})`:'Juga una partida i repta algú'}</button></div>`;
+    return chips+(p?pub(p):l?own(l):'')+reptes}
+  function stats(){
+    const fites=P.fites||[],nTh=THEOS.filter(t=>t.k in P.th).length,nCb=COMBOS.filter(c=>combosSeen.includes(c.k)).length;
+    const st=P.lastDay===today()||P.lastDay===prevDay(today())?P.streak:0;
+    const bj=P.bj&&(!P.bestPlay||P.bj.h.v>=P.bestPlay.v)?P.bj:null,bp=P.bestPlay;
+    const tile=(v,c)=>avHTML({name:''},44,{k:'num',n:v,st:Math.max(0,(c||1)-1)}).replace('style="',`style="${String(v).length>2?'font-size:'+(String(v).length>3?13:16)+'px;':''}`);
+    let jug;
+    if(bj){const x=bj.h,d=new Date(bj.d);
+      jug=`<div class="ybp">${x.t.map((v,i)=>tile(v,x.c&&x.c[i])).join('')}</div>
+      <div class="ybl"><div><b class="p">${esc(label(x))}</b><small>Tram ${x.tram+1} · ${bj.inf?'mode infinit':bj.daily?'partida del dia':'partida lliure'} · ${dstr(d).replace(/ \d{4}$/,'')}</small></div><span class="v">${fmt(x.v)}</span></div>
+      <button class="ylk" data-a="vid">Mira el vídeo${IC.ch}</button>`}
+    else if(bp)jug=`<div class="ybp">${bp.t.map(v=>tile(v,1)).join('')}</div><div class="ybl"><div><small>La pròxima millor jugada ja tindrà vídeo.</small></div><span class="v">${fmt(bp.v)}</span></div>`;
+    else jug='<p class="yemp">Encara no has jugat cap partida. Aquí hi sortirà la teva millor jugada.</p>';
+    return `<div class="ysec">Resum</div>
+<div class="zc"><div class="yres">
+ <div><b>${P.games}</b><span>Partides jugades</span></div><div><b>${P.wins}</b><span>Pujades completes</span></div><div><b>${st}</b><span>${st===1?'Dia seguit':'Dies seguits'}</span></div>
+ <div><b class="m">${P.bestGame?fmt(P.bestGame):'–'}</b><span>Millor partida</span></div><div><b>${P.infMax?'▲'+P.infMax:'–'}</b><span>Tram més alt</span></div><div><b>${P.forged}</b><span>Fitxes forjades</span></div>
+</div></div>
+<div class="ysec">La millor jugada</div><div class="zc">${jug}</div>
+<div class="ysec">Fites del mode infinit <small>${fites.length} de 5</small></div>
+<div class="zc"><div class="ysg">${[10,15,20,25].map(f=>SEG(f,{on:fites.includes(f),size:56})).join('')}${SEG(30,{cim:true,on:fites.includes(30),size:56})}</div></div>
+<div class="ysec">El Llibre</div>
+<div class="zc">
+ <div class="ypr">Teoremes<i><u style="width:${(100*nTh/THEOS.length).toFixed(1)}%"></u></i><span>${nTh} de ${THEOS.length}</span></div>
+ <div class="ypr">Combos<i><u style="width:${(100*nCb/COMBOS.length).toFixed(1)}%"></u></i><span>${nCb} de ${COMBOS.length}</span></div>
+ <button class="ylk" style="margin-top:6px" data-a="book">Obre el Llibre${IC.ch}</button>
+</div>
+<div class="ysec"><span>Estadístiques completes<span class="ypl">PLUS</span></span></div>
+<div class="zc"><ul class="yck">
+ <li>Els punts, partida a partida</li><li>Els patrons que més fas i quins combos et surten</li><li>Fins on arribes al mode infinit, tram a tram</li><li>Els teoremes que més et fan guanyar</li><li>Cada dia que jugues i les ratxes</li>
+</ul><button class="yo" data-a="full">Veure totes les estadístiques</button><p class="zn ok" id="llFull" hidden>Les estadístiques completes arribaran amb l'app.</p></div>`}
+  function draw(){const sc=$('sLlig');
+    sc.querySelector('.ztop').innerHTML=[['st','Estadístiques'],['cl','Classificació']].map(([k,t])=>`<span role="tab" data-tab="${k}" aria-selected="${k===tab}" class="${k===tab?'on':''}">${t}</span>`).join('')+IC.x;
+    $('llBody').innerHTML=tab==='st'?stats():classif();
+    const c=sc.querySelector('.zch'),o=c&&c.querySelector('.on');if(o&&o.offsetLeft+o.offsetWidth>c.clientWidth)c.scrollLeft=o.offsetLeft-c.offsetLeft-60}
+  const code=()=>[...Array(6)].map(()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
+  function sheet(html,wire){closeSheet();const d=document.createElement('div');d.className='zsh';d.id='llSh';
+    d.innerHTML=`<div class="zs"><div class="grip"></div>${html}</div>`;$('sLlig').appendChild(d);
+    d.addEventListener('click',e=>{if(e.target===d)closeSheet()});wire&&wire(d)}
+  function closeSheet(){$('llSh')?.remove()}
+  function addSheet(){const pl=isPlus();
+    sheet(`<h2>Afegir una lliga</h2><p>Pots estar a tantes lligues com vulguis.</p>
+      <div class="zk">Crea'n una per a la teva gent${pl?'':'<span class="plx">PLUS</span>'}</div><div class="zt">${Object.entries(TY).map(([k,n])=>`<span data-ty="${k}">${IC[k]}${n}</span>`).join('')}</div>
+      ${pl?'':'<p style="margin-top:8px">Crear una lliga és d\'Anur Plus. Unir-te a una lliga amb un codi és gratis.</p>'}
+      <button class="alt" data-a="join">Unir-me amb un codi</button>`,d=>d.addEventListener('click',e=>{
+        const t=e.target.closest('[data-ty]');if(t){if(!isPlus()){closeSheet();openOffer();return}nameSheet(t.dataset.ty)}
+        if(e.target.closest('[data-a="join"]'))joinSheet()}))}
+  function nameSheet(t){
+    sheet(`<h2>${IC[t]?'':''}Nova lliga: ${TY[t]}</h2><p>Posa-li un nom. Després convida la teva gent amb el codi.</p>
+      <input class="zin nm" id="llName" maxlength="28" value="${TY[t]}" aria-label="Nom de la lliga"><button class="main" id="llMk">Crea la lliga</button>`,d=>{
+        const inp=$('llName');inp.focus();inp.select();
+        $('llMk').addEventListener('click',()=>{const n=inp.value.trim()||TY[t],l={id:code(),n,t,mine:1};P.lg=[...lgs(),l];saveP();cur=l.id;closeSheet();draw()})})}
+  function joinSheet(){
+    sheet(`<h2>Unir-me amb un codi</h2><p>Escriu el codi de 6 lletres que t'han enviat.</p>
+      <input class="zin" id="llCode" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="Codi de la lliga"><p class="zer" id="llErr"></p><button class="main" id="llGo">Uneix-me</button>`,d=>{
+        const inp=$('llCode');inp.focus();
+        $('llGo').addEventListener('click',()=>{const c=inp.value.trim().toUpperCase();
+          if(!/^[A-Z]{6}$/.test(c)){$('llErr').textContent='El codi té 6 lletres.';return}
+          const L=lgs();if(!L.some(x=>x.id===c)){P.lg=[...L,{id:c,n:LN[hs(c)%LN.length][0],t:LN[hs(c)%LN.length][1]}];saveP()}
+          cur=c;closeSheet();draw()})})}
+  async function shareTxt(text,el){
+    try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text);if(el){el.hidden=false;el.textContent='Copiat. Enganxa-ho on vulguis.'}}catch(e){if(el){el.hidden=false;el.textContent=text}}}
+  function video(){const b=P.bj;if(!b)return;const keep=S;
+    S=Object.assign({},keep||{},{best:b.h,inf:b.inf,total:b.tot,dd:new Date(b.d),para:b.para||{},level:b.level||1,bagKey:b.bagKey||'classica'});CLIP.open();
+    const back=()=>{S=keep;$('clipClose').removeEventListener('click',back)};$('clipClose').addEventListener('click',back)}
+  $('sLlig').addEventListener('click',e=>{
+    const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;menu=false;draw();return}
+    if(e.target.closest('.ztop .x')){closeSheet();renderPick();show('sStart');return}
+    const g=e.target.closest('[data-lg]');if(g){cur=g.dataset.lg;menu=false;draw();return}
+    const pp=e.target.closest('[data-per]');if(pp){per=pp.dataset.per;menu=false;draw();return}
+    const a=e.target.closest('[data-a]')?.dataset.a;
+    if(a==='per'){menu=!menu;draw()}
+    else if(a==='add')addSheet();
+    else if(a==='join'&&!e.target.closest('#llSh'))joinSheet();
+    else if(a==='inv'){const l=lgs().find(x=>x.id===cur);if(l)shareTxt(`Juga a Sigma amb mi, a la lliga «${l.n}». Codi: ${l.id}\n${location.origin}${location.pathname}`,$('llMsg'))}
+    else if(a==='rep'){if(P.last==null){renderPick();show('sStart');return}shareTxt(`He fet ${fmt(P.last)} a Sigma. Te'n veus capaç?\n${location.origin}${location.pathname}`,null)}
+    else if(a==='vid')video();
+    else if(a==='book'){renderBook();show('sBook')}
+    else if(a==='full'){if(isPlus())$('llFull').hidden=false;else openOffer()}
+    else if(menu&&!e.target.closest('.zpm')){menu=false;draw()}});
+  function open(t){tab=t||tab;menu=false;closeSheet();draw();show('sLlig')}
+  return {open,draw};
+})();
+$('llBtn').addEventListener('click',()=>LL.open());
 }
 </script>
 </body>
