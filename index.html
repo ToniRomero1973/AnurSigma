@@ -1189,6 +1189,43 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
 #sShop .r3bar #nextBtn{display:block;width:auto;margin:0;padding:0 22px;height:52px}
 /* 7. xips de Lligues que s'esvaeixen */
 #sLlig .zch{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:30px}
+
+/* l'ajuda airejada (Steve) */
+#sHelp .big1{margin-bottom:4px}
+#sHelp .ajsub{margin:0 0 18px;font:500 15px/1.4 Roboto;color:var(--ink2)}
+#sHelp .ajcap{display:block;margin:26px 0 10px;font:800 11px Roboto;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* la fórmula */
+#sHelp .ajf{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;padding:16px 10px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:center}
+#sHelp .ajf b{display:block;font:800 26px/1 Fraunces,serif;color:var(--ink);font-variant-numeric:lining-nums}
+#sHelp .ajf b.r{color:#B2321B}
+#sHelp .ajf span{display:block;margin-top:6px;font:700 10.5px Roboto;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#sHelp .ajf i{font:500 20px Fraunces,serif;font-style:normal;color:var(--mute)}
+/* els 6 patrons */
+#sHelp .ajp{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:0 10px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+#sHelp .ajp:first-of-type{border-top:2px solid var(--ink)}
+#sHelp .ajp b{display:block;font:700 16.5px Roboto;color:var(--ink)}
+#sHelp .ajp small{display:block;margin-top:2px;font:500 13px/1.3 Roboto;color:var(--mute)}
+#sHelp .ajp .tl{display:flex;gap:3px}
+#sHelp .ajp .tl u{width:23px;height:27px;border-radius:5px;display:grid;place-items:center;text-decoration:none;font:800 13.5px Fraunces,serif;color:#2a2826;background:linear-gradient(180deg,#fbf8f2,#e4ddd2);box-shadow:inset 0 1px 0 #fff,0 1.5px 0 #b9b1a4,0 3px 4px -2px rgba(0,0,0,.3)}
+#sHelp .ajp .tl u.w{width:27px;font-size:12px}
+#sHelp .ajp em{font:800 22px Fraunces,serif;font-style:normal;color:#B2321B;text-align:right}
+#sHelp .ajn{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,#B2321B 8%,transparent);font:500 14px/1.35 Roboto;color:var(--ink)}
+#sHelp .ajn u{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#B2321B;color:#fff;font:800 14px Fraunces,serif;text-decoration:none}
+/* més regles: plegades */
+#sHelp details.ajd{border-top:1px solid var(--line)}
+#sHelp details.ajd:first-of-type{border-top:2px solid var(--ink)}
+#sHelp details.ajd summary{display:grid;grid-template-columns:1fr 20px;gap:10px;align-items:center;padding:14px 0;list-style:none;cursor:pointer}
+#sHelp details.ajd summary::-webkit-details-marker{display:none}
+#sHelp details.ajd summary b{display:block;font:700 16.5px Roboto;color:var(--ink)}
+#sHelp details.ajd summary small{display:block;margin-top:2px;font:500 13.5px/1.3 Roboto;color:var(--mute)}
+#sHelp details.ajd summary svg{width:20px;height:20px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#sHelp details.ajd[open] summary svg{transform:rotate(180deg)}
+#sHelp details.ajd p{margin:0 0 16px;font:400 15px/1.5 Roboto;color:var(--ink2)}
+#sHelp details.ajd p+p{margin-top:-6px}
+#sHelp details.ajd p.sm{font-size:12px;line-height:1.45;color:var(--mute)}
+#sHelp .row{margin-top:24px}
+#sHelp #credits,#sHelp .ver{text-align:left}
+#sHelp details.ajd p.sm b{font-weight:700}
 </style>
 </head>
 <body>
@@ -1333,16 +1370,19 @@ main:has(#sShop.on) .foot{margin-bottom:calc(104px + env(safe-area-inset-bottom)
 <section class="screen" id="sHelp">
   <button class="r3x" id="helpX" aria-label="Tanca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p class="big1">Patrons</p>
-  <div class="patsb"><span class="cap">Els 6 patrons</span><div id="patList"></div></div>
-  <p class="lead">Cada fitxa per sobre del mínim suma +1 al multiplicador.</p>
-  <p class="lead"><b>Combo:</b> si una jugada compleix dos patrons alhora, els multiplicadors es multipliquen. Per exemple, 1 3 5 7 9 és Progressió (×6) i Senars (×2): ×12. Els combos no s'expliquen: es descobreixen.</p>
-  <p class="lead"><b>Teoremes de patró:</b> +2 en comprar-los, i cada cop que jugues el seu patró guanyen +1 i la seva potència es multiplica per 1,25.</p>
-  <p class="lead"><b>30 teoremes:</b> 6 de patró, 10 comuns, 8 rars generals, 4 llegendaris (es compren amb Σ) i 2 de risc, que tenen un premi i un preu.</p>
-  <p class="lead"><b>Σ:</b> en superar un tram guanyes 3 Σ, 1 més per cada jugada que no has fet i 1 d'interès per cada 5 Σ que guardes (3 com a màxim). Amb Σ remenes teoremes, compres llegendaris o forges més.</p>
-  <p class="lead"><b>Paradoxa:</b> el tram 3 i el tram 6 tenen una regla que et canvia el pla. La veus al taller abans d'entrar-hi.</p>
+  <p class="ajsub">Tria de 3 a 5 fitxes que facin un patró. El patró multiplica la suma.</p>
+  <div class="ajf"><div><b>17</b><span>la suma</span></div><i>×</i><div><b>4</b><span>el patró</span></div><i>=</i><div><b class="r">68</b><span>punts</span></div></div>
+  <span class="ajcap">Els 6 patrons</span>
+  <div id="patList"></div>
+  <div class="ajn"><u>+1</u><span>Cada fitxa per sobre del mínim suma +1 al multiplicador.</span></div>
+  <span class="ajcap">Més regles</span>
+  <details class="ajd"><summary><div><b>Combo</b><small>Dos patrons alhora: els multiplicadors es multipliquen.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Si una jugada compleix dos patrons alhora, els multiplicadors es multipliquen. Per exemple, 1 3 5 7 9 és Progressió (×6) i Senars (×2): ×12. Els combos no s'expliquen: es descobreixen.</p></details>
+  <details class="ajd"><summary><div><b>Teoremes</b><small>Cartes que tries al taller i que canvien les regles.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><b>De patró:</b> +2 en comprar-los, i cada cop que jugues el seu patró guanyen +1 i la seva potència es multiplica per 1,25.</p><p><b>N’hi ha 30:</b> 6 de patró, 10 comuns, 8 rars generals, 4 llegendaris (es compren amb Σ) i 2 de risc, que tenen un premi i un preu.</p></details>
+  <details class="ajd"><summary><div><b>Σ</b><small>La moneda del taller: la guanyes en superar cada tram.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>En superar un tram guanyes 3 Σ, 1 més per cada jugada que no has fet i 1 d'interès per cada 5 Σ que guardes (3 com a màxim). Amb Σ remenes teoremes, compres llegendaris o forges més.</p></details>
+  <details class="ajd"><summary><div><b>Paradoxa</b><small>Als trams 3 i 6, una regla et canvia el pla.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>El tram 3 i el tram 6 tenen una regla que et canvia el pla. La veus al taller abans d'entrar-hi.</p></details>
+  <details class="ajd"><summary><div><b>Mode infinit</b><small>Després del tram 6, continues fins al cim: el tram 30.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Amb Anur Plus, quan superes el tram 6 pots continuar. Cada tram demana més punts i porta una paradoxa. Als trams 10, 15, 20 i 25 hi ha una fita: guanyes un segell i un teorema llegendari de regal. El tram 30 és el cim.</p></details>
+  <details class="ajd"><summary><div><b>Crèdits</b><small>Retrats, tipografia i versió.</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="sm" id="credits">Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Retrat de Gottfried Wilhelm Leibniz: a partir d'un gravat al burí de la Wellcome Collection (V0003477), CC BY 4.0. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p><p class="sm ver">prototip v0.19</p></details>
   <div class="row"><button class="main" id="helpBack">Tornar</button></div>
-  <p id="credits"><b>Crèdits.</b> Retrat de Maryam Mirzakhani: gravat a buril a partir d'una fotografia d'autor desconegut (font: Simons Laufer Mathematical Sciences Institute); drets dels seus titulars. Retrat de Gottfried Wilhelm Leibniz: a partir d'un gravat al burí de la Wellcome Collection (V0003477), CC BY 4.0. Números: Fraunces, d'Undercase Type (SIL Open Font License).</p>
-  <p class="ver">prototip v0.12</p>
 </section>
 
 <div class="foot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#000"/><polygon points="11.06,12.02 18.28,17.00 18.28,20.44" fill="#F7F7F7"/><polygon points="32.94,12.02 25.72,17.00 25.72,20.44" fill="#F7F7F7"/><polygon points="11.06,31.98 18.28,27.00 18.28,23.56" fill="#F7F7F7"/><polygon points="32.94,31.98 25.72,27.00 25.72,23.56" fill="#F7F7F7"/><polygon points="11.06,12.02 18.28,20.44 17.41,21.02 12.92,18.61" fill="#CFCFCF"/><polygon points="32.94,12.02 25.72,20.44 26.59,21.02 31.08,18.61" fill="#CFCFCF"/><polygon points="11.06,31.98 18.28,23.56 17.41,22.98 12.92,25.39" fill="#CFCFCF"/><polygon points="32.94,31.98 25.72,23.56 26.59,22.98 31.08,25.39" fill="#CFCFCF"/></svg></div>
@@ -2348,7 +2388,7 @@ let back='sStart';
 $('helpBtn').addEventListener('click',()=>{const on=document.querySelector('.screen.on').id;if(on==='sHelp')return;back=on;show('sHelp')});
 $('helpBack').addEventListener('click',()=>{show(back);if(back==='sPlay')render()});
 const pl=PATS.map(p=>`<b>${p.n}</b><i>${p.ex} · ${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`} · teorema: ${THEOS.find(t=>t.p===p.k).k}</i><span>×${p.m}</span>`).join('');
-$('patList').innerHTML=PATS.map(p=>`<div class="pr"><b>${p.n}</b><span class="ex">${p.ex}</span><span class="m">×${p.m}</span><span class="d">${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</span></div>`).join('');
+$('patList').innerHTML=PATS.map(p=>`<div class="ajp"><div><b>${p.n}</b><small>${p.d}${p.k==='paritat'?'':`, mínim ${p.min}`}</small></div><span class="tl">${String(p.ex).trim().split(/\s+/).map(v=>`<u class="${v.length>1?'w':''}">${v}</u>`).join('')}</span><em>×${p.m}</em></div>`).join('');
 const splOff=()=>{const s=$('spl');if(!s||s.classList.contains('off'))return;s.classList.add('off');setTimeout(()=>s.remove(),900)};
 $('spl').addEventListener('click',splOff);setTimeout(splOff,matchMedia('(prefers-reduced-motion: reduce)').matches?1200:2000);
 
