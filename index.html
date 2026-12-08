@@ -2722,7 +2722,7 @@ const CLIP=(()=>{
       t0=a.currentTime+.15;T.t0=t0;music(a,out,T,g)}
     const tp=performance.now()+150;let useA=!!a;
     const now=()=>{const w=(performance.now()-tp)/1000;if(useA&&w>.6&&a.currentTime-t0<w-.4)useA=false;return useA?a.currentTime-t0:w};
-    rec.start(250);
+    const CUA=/^((?!chrome|android).)*safari/i.test(navigator.userAgent)?1.2:0;rec.start(250);
     const frame=()=>{const t=now();onProg&&onProg(cl(t/D,0,1));
       x.setTransform(1,0,0,1,0,0);x.fillStyle='#121110';x.fillRect(0,0,W,H);
       // llum de fons
@@ -2772,7 +2772,7 @@ const CLIP=(()=>{
           x.fillStyle=seal.ink;x.textAlign='center';x.font=`700 ${sw*(fitaN===30?.22:.3)}px Fraunces,Georgia,serif`;x.fillText(fitaN,0,sw*(fitaN===30?.135:.105));x.restore();
           x.fillStyle='#f2805f';x.font='800 30px Roboto,sans-serif';x.fillText((fitaN===30?'EL CIM DEL MODE INFINIT':'FITA '+fitaN).split('').join(String.fromCharCode(8202)),W/2,H*.45+sw/2+70)}
         else if(logo&&logo.complete){const lw=W*.9,lh=lw*560/440,s2=1.06-.06*ez((t-T.logo)/2);x.save();x.translate(W/2,H/2);x.scale(s2,s2);x.drawImage(logo,-lw/2,-lh/2,lw,lh);x.restore()}x.globalAlpha=1}
-      if(t<D)requestAnimationFrame(frame);else setTimeout(()=>rec.stop(),120)};
+      if(t<D+CUA)requestAnimationFrame(frame);else{try{rec.requestData()}catch(e){}setTimeout(()=>rec.stop(),200)}};/* clip-cua */
     requestAnimationFrame(frame);
   })}
   let blob=null,busy=false;
