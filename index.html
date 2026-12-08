@@ -1698,7 +1698,7 @@ function evaluate(tiles){
 }
 const SUP=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 const fmt=n=>{n=Math.round(n);const a=Math.abs(n),d1=x=>x.toLocaleString('ca-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
-  if(a<1e6)return n.toLocaleString('ca-ES');if(a<1e9)return d1(n/1e6)+' M';if(a<1e12)return d1(n/1e9)+' mil M';
+  if(a<1e6)return n.toLocaleString('ca-ES');if(a<999.95e6)return d1(n/1e6)+' M';if(a<1e12)return Math.round(n/1e6).toLocaleString('ca-ES')+' M';
   let e=Math.floor(Math.log10(a)),m=n/10**e;if(Math.abs(m)>=9.95){m/=10;e++}return d1(m)+' · 10'+SUP(e)};
 const fm=m=>m>=100||Number.isInteger(m)?fmt(m):m.toFixed(1).replace('.',',');
 const label=e=>e.p?e.ps.map(p=>PAT[p].n).join(' × ')+' ×'+fm(e.m):'Sense patró';
@@ -2018,6 +2018,7 @@ function end(won){
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.share);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent='No s’ha pogut copiar: selecciona el text de la targeta.'}});
 $('againBtn').addEventListener('click',()=>{renderPick();show('sStart')});
 const prevDay=d=>{const x=new Date(Math.floor(d/1e4),Math.floor(d/100)%100-1,d%100-1);return x.getFullYear()*1e4+(x.getMonth()+1)*100+x.getDate()};
+const RATXA=()=>{const d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();return P.lastDay===k||P.lastDay===prevDay(k)?P.streak:0};
 let selBag='classica',selLvl=1;
 function renderPick(){
   r3Start();
@@ -2025,7 +2026,7 @@ function renderPick(){
   {const n=BAGS.filter(b=>P.unl.includes(b.k)).length;$('bagsOpen').textContent=`${n} de ${BAGS.length} ${n===1?'oberta':'obertes'}`}
   $('selName').innerHTML=esc(BG[selBag].n)+(P.lv[selBag]?`<small>Σ${P.lv[selBag]} guanyat</small>`:'');
   {const d=new Date(),DS=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'],MS=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];$('dDate').textContent=`${DS[d.getDay()]} ${d.getDate()} ${/^[aeiou]/.test(MS[d.getMonth()])?"d'":'de '}${MS[d.getMonth()]}`;
-   $('dStreak').innerHTML=P.streak>0?`Ratxa: <b>${P.streak} ${P.streak===1?'dia':'dies'}</b>`:''}
+   {const st=RATXA();$('dStreak').innerHTML=st>0?`Ratxa: <b>${st} ${st===1?'dia':'dies'}</b>`:''}}
   const B=BG[selBag],u=P.unl.includes(selBag),mx=Math.min(8,(P.lv[selBag]||0)+1);
   $('bagDesc').textContent=u?''+(B.col?'Monocrom: 4 fitxes o més de la mateixa pedra, amb patró, ×1,5.':'')+(B.f>1?`${B.col?' ':''}Objectius ×${String(B.f).replace('.',',')}.`:''):`Tancada. ${B.u}.`;
   selLvl=Math.max(1,Math.min(selLvl,mx));
@@ -2299,7 +2300,7 @@ function renderBook(){
       `<div class="w"><span class="cap">Millor jugada</span>${bp?`<div class="tiles">${tiles(bp.t.join(' '))}<span class="fq">= <em>${fmt(bp.v)}</em></span></div>`:`<b>${bestEver?fmt(bestEver):'–'}</b>`}</div>`+
       `<div class="w infr"><span class="cap">Mode infinit</span><b>${P.infMax?'Tram '+P.infMax:'–'}${(P.fites||[]).includes(30)?'<small>el cim</small>':''}</b>`+
       `<div class="segs zsegs">${FITES.map(f=>SEG(f,{on:(P.fites||[]).includes(f),size:52})).join('')}${SEG(30,{cim:true,on:(P.fites||[]).includes(30),size:52})}</div></div>`+
-      `<div><span class="cap">Ratxa del dia</span><b>${P.streak}<small>${P.streak===1?'dia':'dies'}</small></b></div>`+
+      `<div><span class="cap">Ratxa del dia</span><b>${RATXA()}<small>${RATXA()===1?'dia':'dies'}</small></b></div>`+
       `<div><span class="cap">Fitxes forjades</span><b>${P.forged}</b></div>`+
       `<div class="w"><span class="cap">Partides guanyades</span><b>${P.wins}<small>de ${P.games}</small></b><div class="mini"><i style="width:${P.games?(100*P.wins/P.games).toFixed(1):0}%"></i></div></div></div>`+
       `<div class="shelf"><span class="cap">Bosses · ${nU} de ${BAGS.length} ${nU===1?'oberta':'obertes'}</span><div class="bgs">`+
@@ -2770,11 +2771,12 @@ const LL=(()=>{
       <button class="main cta" data-a="inv">${IC.shr}Convidar a la lliga</button></div>
       <button class="zl" data-a="join">${IC.key}Unir-me amb un codi</button>`}
   function pub(p){const [k,ic,n,N]=p,gl=k==='global',me=meBest();
+    const dk=nm=>{if(per==='Diari')return today();const t=dOf(today()),m=per==='Mensual'?0:hs(nm+k)%4,mm=new Date(t.getFullYear(),t.getMonth()-m,1);const last=m?new Date(mm.getFullYear(),mm.getMonth()+1,0).getDate():t.getDate();return keyOf(new Date(mm.getFullYear(),mm.getMonth(),1+hs(nm+k+mm.getMonth())%last))};
     const top=[...Array(5)].map((_,i)=>({n:gl?GN[(hs(k)+i)%GN.length]:[NAMES[(hs(k)+i)%NAMES.length]],v:Math.round(BASE*(3.1-.22*i-.05*(hs(k+i)%3))/5)*5}));
-    let rows=top.map((r,i)=>row(i+1,r.n[0],{v:r.v,k:today()},0,i===0,r.n[1])).join(''),note='';
+    let rows=top.map((r,i)=>row(i+1,r.n[0],{v:r.v,k:dk(r.n[0])},0,i===0,r.n[1])).join(''),note='';
     if(me.v!=null){const f=Math.min(.97,Math.max(6/N,Math.exp(-2.4*me.v/BASE))),rk=Math.max(6,Math.round(N*f));
       const nb=(d,j)=>({n:GN[(hs(k)+j+5)%GN.length],v:Math.max(5,me.v+d)});const a=nb(35,0),b=nb(-15,1);
-      rows+=(rk>7?'<div class="zg">· · ·</div>':'')+row(rk-1,a.n[0],{v:a.v,k:me.k},0,0,gl?a.n[1]:0)+row(rk,'Tu',me,1,0,gl?'ES':0)+(rk<N?row(rk+1,b.n[0],{v:b.v,k:me.k},0,0,gl?b.n[1]:0):'');
+      rows+=(rk>7?'<div class="zg">· · ·</div>':'')+row(rk-1,a.n[0],{v:a.v,k:dk(a.n[0])},0,0,gl?a.n[1]:0)+row(rk,'Tu',me,1,0,gl?'ES':0)+(rk<N?row(rk+1,b.n[0],{v:b.v,k:dk(b.n[0])},0,0,gl?b.n[1]:0):'');
       note=`Ets el ${rk.toLocaleString('ca-ES')} de ${N.toLocaleString('ca-ES')} · top ${Math.max(1,Math.ceil(100*rk/N))} %. `}
     else rows+='<div class="zg">· · ·</div>'+row('–','Tu',me,1,0,gl?'ES':0);
     return `<div class="zc${gl?' zgl':''}"><div class="zh"><span class="zm">${IC[ic]}</span><span><b>${n}</b><small>${N.toLocaleString('ca-ES')} jugadors</small></span>${perBox()}</div>
@@ -2787,7 +2789,7 @@ const LL=(()=>{
     return chips+(p?pub(p):l?own(l):'')+reptes}
   function stats(){
     const fites=P.fites||[],nTh=THEOS.filter(t=>t.k in P.th).length,nCb=COMBOS.filter(c=>combosSeen.includes(c.k)).length;
-    const st=P.lastDay===today()||P.lastDay===prevDay(today())?P.streak:0;
+    const st=RATXA();
     const bj=P.bj&&(!P.bestPlay||P.bj.h.v>=P.bestPlay.v)?P.bj:null,bp=P.bestPlay;
     const tile=(v,c)=>avHTML({name:''},44,{k:'num',n:v,st:Math.max(0,(c||1)-1)}).replace('style="',`style="${String(v).length>2?'font-size:'+(String(v).length>3?13:16)+'px;':''}`);
     let jug;
@@ -2875,7 +2877,7 @@ function r3Start(){try{
   const on=P.games>=1,b=$('r3me');$('sStart').classList.toggle('r3',on);b.hidden=!on;if(!on)return;
   const m=ME();
   b.innerHTML=`${avHTML(m,54)}<div><b>Hola, ${esc(m.name)}</b><small>Millor partida <em>${P.bestGame?fmt(P.bestGame):'–'}</em>${P.infMax?' · ▲'+P.infMax:''}</small></div>`+
-    (P.streak>0?`<div class="rx"><i>${P.streak}</i><span>${P.streak===1?'dia':'dies'}</span></div>`:'');
+    (RATXA()>0?`<div class="rx"><i>${RATXA()}</i><span>${RATXA()===1?'dia':'dies'}</span></div>`:'');
   b.setAttribute('aria-label','Les teves estadístiques')}catch(e){}}
 function r3Hud(){const inf=!!S.inf,a=$('vAlt'),t=$('vT30');$('sPlay').classList.toggle('r3',inf);
   const n=inf?ALTN[ALT(S.tram)]:'';a.hidden=!n;a.textContent=n;t.hidden=!inf;
