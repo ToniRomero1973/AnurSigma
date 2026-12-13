@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anur Sigma · Repte</title>
+<meta property="og:title" content="Un repte d'Anur Sigma">
+<meta property="og:description" content="La mateixa partida, amb les mateixes fitxes. Si fas més punts, guanyes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Schibsted+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* La pàgina dels enllaços de repte de l'app Anur Sigma: obre l'app amb anursigma://repte/CODI;
+   si no s'obre, mostra el codi per escriure'l a «Accepta un repte». Els colors i les lletres són els de l'app. */
+:root{color-scheme:dark;--bg:#1c1b1a;--card:#262422;--ink:#ece7e0;--mute:#a39d95;--line:#3a3631;--acc:#e8735a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(120% 70% at 50% -10%,rgba(232,115,90,.16),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;padding:24px 18px}
+main{width:100%;max-width:420px;text-align:center}
+.brand{font:900 15px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.32em;color:var(--mute);margin-bottom:22px}
+.brand b{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+h1{font:900 26px/1.15 "Schibsted Grotesk",system-ui,sans-serif;margin:0 0 8px}
+.what{color:var(--mute);margin:0 0 18px}
+.score{font:900 44px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--acc)}
+.score small{display:block;font:700 12px/1.6 Roboto,sans-serif;letter-spacing:.14em;color:var(--mute);margin-top:4px}
+.bag{display:inline-block;margin:14px 0 20px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);font-weight:700}
+a.btn,button{display:block;width:100%;font:700 17px/1 Roboto,sans-serif;border:0;border-radius:14px;padding:16px;cursor:pointer;text-decoration:none}
+a.btn{background:var(--acc);color:#1c1b1a}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0 16px}
+.how{color:var(--mute);font-size:14px;margin:0 0 10px}
+.code{font:800 22px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;padding:14px 8px;border-radius:12px;background:#1c1b1a;border:1px dashed var(--line);word-break:break-all;user-select:all}
+.bad h1{color:var(--acc)}
+.foot{margin-top:18px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">ANUR <b>Σ</b> SIGMA</div>
+  <div class="card" id="card"></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+// Ha de coincidir amb lib/engine/challenge.dart de l'app: R-llavor-bossa+nivell-punts, en base 36.
+const BAGS = [
+  ['Clàssica', 'Clásica', 'Classic'], ['Senars', 'Impares', 'Odds'], ['Parells', 'Pares', 'Evens'], ['Primers', 'Primos', 'Primes'],
+  ['Fibonacci', 'Fibonacci', 'Fibonacci'], ['Quadrats', 'Cuadrados', 'Squares'], ['Dues xifres', 'Dos cifras', 'Two digits'],
+  ['Atzar', 'Azar', 'Random'], ['Dues pedres', 'Dos piedras', 'Two stones'], ['Tres pedres', 'Tres piedras', 'Three stones'],
+  ['Quatre pedres', 'Cuatro piedras', 'Four stones'], ['Pedres desiguals', 'Piedras desiguales', 'Uneven stones'],
+];
+const T = {
+  '{0} et repta': ['{0} te reta', '{0} challenges you'],
+  'Et reten a Anur Sigma': ['Te retan en Anur Sigma', 'You’ve been challenged in Anur Sigma'],
+  'La mateixa partida, amb les mateixes fitxes. Si fas més punts, guanyes.': ['La misma partida, con las mismas fichas. Si haces más puntos, ganas.', 'The same game, with the same tiles. Score more and you win.'],
+  'punts per superar': ['puntos que superar', 'points to beat'],
+  'Obre l’app i juga': ['Abre la app y juega', 'Open the app and play'],
+  'Copia el codi': ['Copia el código', 'Copy the code'],
+  'Copiat!': ['¡Copiado!', 'Copied!'],
+  'Si no s’obre: a Anur Sigma, toca «Accepta un repte» i enganxa aquest codi.': ['Si no se abre: en Anur Sigma, toca «Acepta un reto» y pega este código.', 'If it doesn’t open: in Anur Sigma, tap “Accept a challenge” and paste this code.'],
+  'Aquest enllaç de repte no és vàlid': ['Este enlace de reto no es válido', 'This challenge link isn’t valid'],
+  'Demana a qui t’ha reptat que te’l torni a enviar.': ['Pide a quien te ha retado que te lo vuelva a enviar.', 'Ask whoever challenged you to send it again.'],
+  'Encara no tens l’app? Prova el <a href="../">joc al navegador</a>.': ['¿Aún no tienes la app? Prueba el <a href="../">juego en el navegador</a>.', 'Don’t have the app yet? Try the <a href="../">game in your browser</a>.'],
+};
+const lang = (navigator.language || 'ca').slice(0, 2), li = lang === 'es' ? 0 : lang === 'en' ? 1 : -1;
+document.documentElement.lang = li === 0 ? 'es' : li === 1 ? 'en' : 'ca';
+const L = (s, ...a) => (li < 0 ? s : (T[s] || [s, s])[li]).replace(/\{(\d)\}/g, (_, i) => a[+i]);
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function parse(s) {
+  const m = /\bR-([0-9A-Z]+)-([0-9A-Z])([1-8])-([0-9A-Z]+)\b/.exec((s || '').toUpperCase());
+  if (!m) return null;
+  const b = parseInt(m[2], 36), sc = parseInt(m[4], 36);
+  if (!(b < BAGS.length) || isNaN(sc) || parseInt(m[1], 36) >= 1e9) return null;
+  return { code: m[0], bag: BAGS[b][li < 0 ? 0 : li + 1], level: +m[3], score: sc };
+}
+
+const q = new URLSearchParams(location.search), ch = parse(q.get('c')), from = (q.get('n') || '').trim().slice(0, 24);
+const card = document.getElementById('card');
+document.getElementById('foot').innerHTML = L('Encara no tens l’app? Prova el <a href="../">joc al navegador</a>.');
+
+if (!ch) {
+  card.className = 'card bad';
+  card.innerHTML = `<h1>${L('Aquest enllaç de repte no és vàlid')}</h1><p class="what">${L('Demana a qui t’ha reptat que te’l torni a enviar.')}</p>`;
+} else {
+  const app = 'anursigma://repte/' + ch.code + (from ? '?n=' + encodeURIComponent(from) : '');
+  // Android: Chrome no obre un esquema propi sense un toc; un enllaç «intent» sí, i si no hi ha l'app torna aquí (app=0: no ho torna a provar)
+  const android = /android/i.test(navigator.userAgent);
+  const u = new URL(location.href);
+  u.searchParams.set('app', '0');
+  const back = u.toString();
+  const open = android
+    ? `intent://repte/${ch.code}${from ? '?n=' + encodeURIComponent(from) : ''}#Intent;scheme=anursigma;S.browser_fallback_url=${encodeURIComponent(back)};end`
+    : app;
+  const fmt = n => n.toLocaleString(li === 1 ? 'en' : li === 0 ? 'es' : 'ca');
+  card.innerHTML = `
+    <h1>${from ? L('{0} et repta', esc(from)) : L('Et reten a Anur Sigma')}</h1>
+    <p class="what">${L('La mateixa partida, amb les mateixes fitxes. Si fas més punts, guanyes.')}</p>
+    <div class="score">${fmt(ch.score)}<small>${L('punts per superar').toUpperCase()}</small></div>
+    <div class="bag">${esc(ch.bag)} Σ${ch.level}</div>
+    <a class="btn" id="open" href="${open}">${L('Obre l’app i juga')}</a>
+    <hr>
+    <p class="how">${L('Si no s’obre: a Anur Sigma, toca «Accepta un repte» i enganxa aquest codi.')}</p>
+    <div class="code">${ch.code}</div>
+    <button id="copy" type="button">${L('Copia el codi')}</button>`;
+  document.getElementById('copy').onclick = async e => {
+    try { await navigator.clipboard.writeText(ch.code); e.target.textContent = L('Copiat!'); } catch (_) {}
+  };
+  // una sola prova automàtica en obrir la pàgina (a iOS, si no hi ha l'app, Safari diu que l'adreça no és vàlida: per això no hi insistim)
+  if (q.get('app') !== '0' && !android) setTimeout(() => { location.href = app; }, 300);
+  if (q.get('app') !== '0' && android) setTimeout(() => { location.href = open; }, 300);
+}
+</script>
+</body>
+</html>
