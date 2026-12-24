@@ -42,7 +42,8 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0 16px}
   <p class="foot" id="foot"></p>
 </main>
 <script>
-// Ha de coincidir amb lib/engine/challenge.dart de l'app: R-llavor-bossa+nivell-punts, en base 36.
+// Ha de coincidir amb lib/engine/challenge.dart de l'app: R-llavor-bossa+nivell-punts, en base 36. Un repte de temporada
+// comença per RG- i demana la versió 0.29 (les d'abans no l'entenen: per això es diu aquí).
 const BAGS = [
   ['Clàssica', 'Clásica', 'Classic'], ['Senars', 'Impares', 'Odds'], ['Parells', 'Pares', 'Evens'], ['Primers', 'Primos', 'Primes'],
   ['Fibonacci', 'Fibonacci', 'Fibonacci'], ['Quadrats', 'Cuadrados', 'Squares'], ['Dues xifres', 'Dos cifras', 'Two digits'],
@@ -55,6 +56,7 @@ const T = {
   'La mateixa partida, amb les mateixes fitxes. Si fas més punts, guanyes.': ['La misma partida, con las mismas fichas. Si haces más puntos, ganas.', 'The same game, with the same tiles. Score more and you win.'],
   'punts per superar': ['puntos que superar', 'points to beat'],
   'Obre l’app i juga': ['Abre la app y juega', 'Open the app and play'],
+  'És un repte amb els teoremes de Grècia: cal la versió 0.29 de l’app o una de més nova.': ['Es un reto con los teoremas de Grecia: hace falta la versión 0.29 de la app o una más nueva.', 'This challenge uses the theorems of Greece: it needs version 0.29 of the app or newer.'],
   'Copia el codi': ['Copia el código', 'Copy the code'],
   'Copiat!': ['¡Copiado!', 'Copied!'],
   'Si no s’obre: a Anur Sigma, toca «Accepta un repte» i enganxa aquest codi.': ['Si no se abre: en Anur Sigma, toca «Acepta un reto» y pega este código.', 'If it doesn’t open: in Anur Sigma, tap “Accept a challenge” and paste this code.'],
@@ -68,14 +70,14 @@ const L = (s, ...a) => (li < 0 ? s : (T[s] || [s, s])[li]).replace(/\{(\d)\}/g, 
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function parse(s) {
-  const m = /\bR-([0-9A-Z]+)-([0-9A-Z])([1-8])-([0-9A-Z]+)\b/.exec((s || '').toUpperCase());
+  const m = /\bRG?-([0-9A-Z]+)-([0-9A-Z])([1-8])-([0-9A-Z]+)\b/.exec((s || '').toUpperCase());
   if (!m) return null;
   const b = parseInt(m[2], 36), sc = parseInt(m[4], 36);
   if (!(b < BAGS.length) || isNaN(sc) || parseInt(m[1], 36) >= 1e9) return null;
-  return { code: m[0], bag: BAGS[b][li < 0 ? 0 : li + 1], level: +m[3], score: sc };
+  return { code: m[0], season: m[0].startsWith('RG'), bag: BAGS[b][li < 0 ? 0 : li + 1], level: +m[3], score: sc };
 }
 
-const q = new URLSearchParams(location.search), ch = parse(q.get('c')), from = (q.get('n') || '').trim().slice(0, 24);
+const q = new URLSearchParams(location.search), ch = parse(q.get('c')), from = Array.from((q.get('n') || '').trim()).filter(c => !/^[\uD800-\uDFFF]$/.test(c)).slice(0, 24).join('');
 const card = document.getElementById('card');
 document.getElementById('foot').innerHTML = L('Encara no tens l’app? <a href="../">Instal·la-la</a>.');
 
@@ -99,7 +101,8 @@ if (!ch) {
     <div class="score">${fmt(ch.score)}<small>${L('punts per superar').toUpperCase()}</small></div>
     <div class="bag">${esc(ch.bag)} Σ${ch.level}</div>
     <a class="btn" id="open" href="${open}">${L('Obre l’app i juga')}</a>
-    <hr>
+    <hr>${ch.season ? `
+    <p class="how" id="versio">${L('És un repte amb els teoremes de Grècia: cal la versió 0.29 de l’app o una de més nova.')}</p>` : ''}
     <p class="how">${L('Si no s’obre: a Anur Sigma, toca «Accepta un repte» i enganxa aquest codi.')}</p>
     <div class="code">${ch.code}</div>
     <button id="copy" type="button">${L('Copia el codi')}</button>`;
