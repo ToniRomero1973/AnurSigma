@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anur Sigma · Lliga</title>
+<meta property="og:title" content="Juga amb mi a Anur Sigma">
+<meta property="og:description" content="Entra a la lliga amb el codi i, cada dia, a veure qui fa més punts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Schibsted+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* La pàgina de les invitacions a les lligues de l'app Anur Sigma (norma comuna d'Anur): obre l'app amb
+   anursigma://lliga/CODI; si no s'obre, mostra el codi per escriure'l a Classificació › ＋ › Entrar amb un codi. */
+:root{color-scheme:dark;--bg:#1c1b1a;--card:#262422;--ink:#ece7e0;--mute:#a39d95;--line:#3a3631;--acc:#e8735a;--cream:#f4eedf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(120% 70% at 50% -10%,rgba(25,195,166,.16),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;padding:24px 18px}
+main{width:100%;max-width:420px;text-align:center}
+.brand{font:900 15px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.32em;color:var(--mute);margin-bottom:22px}
+.brand b{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+h1{font:900 26px/1.15 "Schibsted Grotesk",system-ui,sans-serif;margin:0 0 8px}
+.what{color:var(--mute);margin:0 0 18px}
+a.btn,button{display:block;width:100%;font:800 16px/1 "Schibsted Grotesk",Roboto,sans-serif;border:0;border-radius:16px;padding:18px;cursor:pointer;text-decoration:none}
+a.btn{background:var(--cream);color:#1a1917}
+button{background:transparent;color:var(--ink);border:1.5px solid rgba(236,231,224,.6);margin-top:10px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0 16px}
+.how{color:var(--mute);font-size:14px;margin:0 0 10px}
+.code{font:800 28px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;padding:14px 8px;border-radius:12px;background:#1c1b1a;border:1px dashed var(--line);user-select:all}
+.bad h1{color:var(--acc)}
+.foot{margin-top:18px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">ANUR <b>Σ</b> SIGMA</div>
+  <div class="card" id="card"></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+const T = {
+  'Juga amb mi a Anur Sigma': ['Juega conmigo a Anur Sigma', 'Play Anur Sigma with me'],
+  'Entra a la lliga amb el codi i, cada dia, a veure qui fa més punts.': ['Entra en la liga con el código y, cada día, a ver quién hace más puntos.', 'Join the league with the code and see who scores most every day.'],
+  'Obre l’app i entra': ['Abre la app y entra', 'Open the app and join'],
+  'Copia el codi': ['Copia el código', 'Copy the code'],
+  'Copiat!': ['¡Copiado!', 'Copied!'],
+  'Si no s’obre: a Anur Sigma, ves a Classificació › ＋ › Entrar amb un codi i escriu aquest codi.': ['Si no se abre: en Anur Sigma, ve a Clasificación › ＋ › Entrar con un código y escribe este código.', 'If it doesn’t open: in Anur Sigma, go to Leaderboard › ＋ › Join with a code and type this code.'],
+  'Aquest enllaç de lliga no és vàlid': ['Este enlace de liga no es válido', 'This league link isn’t valid'],
+  'Demana a qui t’ha convidat que te’l torni a enviar.': ['Pide a quien te ha invitado que te lo vuelva a enviar.', 'Ask whoever invited you to send it again.'],
+  'Encara no tens l’app? <a href="../">Instal·la-la</a>.': ['¿Aún no tienes la app? <a href="../">Instálala</a>.', 'Don’t have the app yet? <a href="../">Install it</a>.'],
+};
+const lang = (navigator.language || 'ca').slice(0, 2), li = lang === 'es' ? 0 : lang === 'en' ? 1 : -1;
+document.documentElement.lang = li === 0 ? 'es' : li === 1 ? 'en' : 'ca';
+const L = s => (li < 0 ? s : (T[s] || [s, s])[li]);
+
+// el codi d'una lliga: 6 lletres, sense I ni O (com a l'app, lib/net/api.dart)
+const q = new URLSearchParams(location.search);
+const raw = (q.get('codi') || '').replace(/\s/g, '').toUpperCase();
+const code = /^[A-HJ-NP-Z]{6}$/.test(raw) ? raw : null;
+const card = document.getElementById('card');
+document.getElementById('foot').innerHTML = L('Encara no tens l’app? <a href="../">Instal·la-la</a>.');
+
+if (!code) {
+  card.className = 'card bad';
+  card.innerHTML = `<h1>${L('Aquest enllaç de lliga no és vàlid')}</h1><p class="what">${L('Demana a qui t’ha convidat que te’l torni a enviar.')}</p>`;
+} else {
+  const app = 'anursigma://lliga/' + code;
+  // Android: Chrome no obre un esquema propi sense un toc; un enllaç «intent» sí, i si no hi ha l'app torna aquí (app=0)
+  const android = /android/i.test(navigator.userAgent);
+  const u = new URL(location.href);
+  u.searchParams.set('app', '0');
+  const open = android ? `intent://lliga/${code}#Intent;scheme=anursigma;S.browser_fallback_url=${encodeURIComponent(u.toString())};end` : app;
+  card.innerHTML = `
+    <h1>${L('Juga amb mi a Anur Sigma')}</h1>
+    <p class="what">${L('Entra a la lliga amb el codi i, cada dia, a veure qui fa més punts.')}</p>
+    <a class="btn" id="open" href="${open}">${L('Obre l’app i entra')}</a>
+    <hr>
+    <p class="how">${L('Si no s’obre: a Anur Sigma, ves a Classificació › ＋ › Entrar amb un codi i escriu aquest codi.')}</p>
+    <div class="code">${code}</div>
+    <button id="copy" type="button">${L('Copia el codi')}</button>`;
+  document.getElementById('copy').onclick = async e => {
+    try { await navigator.clipboard.writeText(code); e.target.textContent = L('Copiat!'); } catch (_) {}
+  };
+  // una sola prova automàtica en obrir la pàgina
+  if (q.get('app') !== '0') setTimeout(() => { location.href = open; }, 300);
+}
+</script>
+</body>
+</html>
